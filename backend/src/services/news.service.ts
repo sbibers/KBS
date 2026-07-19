@@ -1,0 +1,133 @@
+import { Prisma } from "@prisma/client";
+import { prisma } from "../config/database";
+import { AppError } from "../utils/AppError";
+import { createAuditLog } from "./auditLog.service";
+
+
+export const getAllNewsItems = async (
+    includeInactive: boolean
+) => {
+
+    return await prisma.news.findMany({
+        where: includeInactive ? {} : { status: "PUBLISHED" },
+        orderBy: {
+            createdAt: "desc"
+        },
+        include: {
+            author: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true
+                }
+            },
+            image: true
+        }
+    });
+
+};
+
+
+
+export const getNewsById = async (
+    id: number,
+    includeInactive: boolean
+) => {
+
+    const news = await prisma.news.findUnique({
+        where: {
+            id
+        },
+        include: {
+            author: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true
+                }
+            },
+            image: true
+        }
+    });
+
+    if (!news || (!includeInactive && news.status !== "PUBLISHED")) {
+        throw new AppError("News not found", 404);
+    }
+
+    return news;
+
+};
+
+
+
+export const createNews = async (
+    data: Prisma.NewsUncheckedCreateInput
+) => {
+
+    const news = await prisma.news.create({
+        data
+    });
+
+    await createAuditLog(data.authorId, "CREATE", "NEWS", news.id);
+
+    return news;
+
+};
+
+
+
+export const updateNews = async (
+    id: number,
+    data: Prisma.NewsUncheckedUpdateInput,
+    adminId: number
+) => {
+
+    const news = await prisma.news.findUnique({
+        where: {
+            id
+        }
+    });
+
+    if (!news) {
+        throw new AppError("News not found", 404);
+    }
+
+    const updated = await prisma.news.update({
+        where: {
+            id
+        },
+        data
+    });
+
+    await createAuditLog(adminId, "UPDATE", "NEWS", updated.id);
+
+    return updated;
+
+};
+
+
+
+export const deleteNews = async (
+    id: number,
+    adminId: number
+) => {
+
+    const news = await prisma.news.findUnique({
+        where: {
+            id
+        }
+    });
+
+    if (!news) {
+        throw new AppError("News not found", 404);
+    }
+
+    await prisma.news.delete({
+        where: {
+            id
+        }
+    });
+
+    await createAuditLog(adminId, "DELETE", "NEWS", id);
+
+};

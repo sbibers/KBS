@@ -1,0 +1,280 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ======================
+// ROLES
+// ======================
+
+model Role {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique @db.VarChar(50)
+  createdAt DateTime @default(now())
+
+  admins Admin[]
+}
+
+// ======================
+// ADMINS
+// ======================
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  roleId       Int
+  name         String   @db.VarChar(100)
+  email        String   @unique @db.VarChar(150)
+  passwordHash String   @db.VarChar(255)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  role Role @relation(fields: [roleId], references: [id])
+
+  images    Image[]
+  news      News[]
+  auditLogs AuditLog[]
+}
+
+// ======================
+// IMAGES
+// ======================
+
+model Image {
+  id           Int      @id @default(autoincrement())
+  filename     String   @db.VarChar(255)
+  url          String   @db.VarChar(500)
+  fileType     String?  @db.VarChar(50)
+  fileSize     Int?
+  uploadedById Int
+  createdAt    DateTime @default(now())
+
+  uploadedBy Admin @relation(fields: [uploadedById], references: [id])
+
+  services Service[]
+  projects Project[]
+  news     News[]
+
+  settings Settings?
+  sections Section[]
+}
+
+// ======================
+// SERVICES
+// ======================
+
+model Service {
+  id            Int      @id @default(autoincrement())
+  titleEn       String   @db.VarChar(255)
+  titleAr       String   @db.VarChar(255)
+  descriptionEn String
+  descriptionAr String
+  imageId       Int?
+  status        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  image Image? @relation(fields: [imageId], references: [id])
+}
+
+// ======================
+// PROJECT CATEGORIES
+// ======================
+
+model ProjectCategory {
+  id        Int      @id @default(autoincrement())
+  nameEn    String   @db.VarChar(100)
+  nameAr    String   @db.VarChar(100)
+  createdAt DateTime @default(now())
+
+  projects Project[]
+}
+
+// ======================
+// PROJECTS
+// ======================
+
+model Project {
+  id            Int      @id @default(autoincrement())
+  categoryId    Int
+  titleEn       String   @db.VarChar(255)
+  titleAr       String   @db.VarChar(255)
+  descriptionEn String
+  descriptionAr String
+  imageId       Int?
+  status        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  category ProjectCategory @relation(fields: [categoryId], references: [id])
+  image    Image?          @relation(fields: [imageId], references: [id])
+}
+
+// ======================
+// NEWS
+// ======================
+
+enum NewsStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model News {
+  id          Int        @id @default(autoincrement())
+  authorId    Int
+  imageId     Int?
+  titleEn     String     @db.VarChar(255)
+  titleAr     String     @db.VarChar(255)
+  contentEn   String
+  contentAr   String
+  status      NewsStatus @default(DRAFT)
+  publishedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  author Admin  @relation(fields: [authorId], references: [id])
+  image  Image? @relation(fields: [imageId], references: [id])
+}
+
+// ======================
+// JOBS
+// ======================
+
+enum JobStatus {
+  OPEN
+  CLOSED
+}
+
+model Job {
+  id             Int       @id @default(autoincrement())
+  titleEn        String    @db.VarChar(255)
+  titleAr        String    @db.VarChar(255)
+  descriptionEn  String
+  descriptionAr  String
+  location       String?   @db.VarChar(100)
+  employmentType String?   @db.VarChar(50)
+  status         JobStatus @default(OPEN)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  applications Application[]
+}
+
+// ======================
+// APPLICATIONS
+// ======================
+
+enum ApplicationStatus {
+  NEW
+  REVIEWED
+  ACCEPTED
+  REJECTED
+}
+
+model Application {
+  id        Int               @id @default(autoincrement())
+  jobId     Int
+  fullName  String            @db.VarChar(150)
+  email     String            @db.VarChar(150)
+  phone     String            @db.VarChar(50)
+  cvUrl     String            @db.VarChar(500)
+  message   String?
+  status    ApplicationStatus @default(NEW)
+  createdAt DateTime          @default(now())
+
+  job Job @relation(fields: [jobId], references: [id])
+}
+
+// ======================
+// CONTACT MESSAGES
+// ======================
+
+enum MessageStatus {
+  NEW
+  READ
+  REPLIED
+}
+
+model Message {
+  id        Int           @id @default(autoincrement())
+  name      String        @db.VarChar(150)
+  email     String        @db.VarChar(150)
+  phone     String?       @db.VarChar(50)
+  subject   String?       @db.VarChar(255)
+  message   String
+  status    MessageStatus @default(NEW)
+  createdAt DateTime      @default(now())
+}
+
+// ======================
+// SETTINGS
+// ======================
+
+model Settings {
+  id            Int      @id @default(autoincrement())
+  companyNameEn String   @db.VarChar(255)
+  companyNameAr String   @db.VarChar(255)
+  logoId        Int?     @unique
+  email         String?  @db.VarChar(150)
+  phone         String?  @db.VarChar(50)
+  whatsapp      String?  @db.VarChar(50)
+  addressEn     String?
+  addressAr     String?
+  linkedin      String?  @db.VarChar(255)
+  facebook      String?  @db.VarChar(255)
+  instagram     String?  @db.VarChar(255)
+  updatedAt     DateTime @updatedAt
+
+  logo Image? @relation(fields: [logoId], references: [id])
+}
+
+// ======================
+// WEBSITE SECTIONS
+// ======================
+
+model Section {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  titleEn   String   @db.VarChar(255)
+  titleAr   String   @db.VarChar(255)
+  contentEn String
+  contentAr String
+  imageId   Int?
+  status    Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+
+  image Image? @relation(fields: [imageId], references: [id])
+}
+
+// ======================
+// STATISTICS
+// ======================
+
+model Statistic {
+  id        Int      @id @default(autoincrement())
+  titleEn   String   @db.VarChar(100)
+  titleAr   String   @db.VarChar(100)
+  value     String   @db.VarChar(50)
+  icon      String?  @db.VarChar(100)
+  status    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+// ======================
+// AUDIT LOGS
+// ======================
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  adminId   Int
+  action    String   @db.VarChar(255)
+  tableName String   @db.VarChar(100)
+  recordId  Int
+  createdAt DateTime @default(now())
+
+  admin Admin @relation(fields: [adminId], references: [id])
+}

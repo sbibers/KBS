@@ -1,0 +1,57 @@
+import multer from "multer";
+import path from "path";
+import crypto from "crypto";
+import fs from "fs";
+import { Request } from "express";
+import { AppError } from "../utils/AppError";
+
+import {
+    ALLOWED_IMAGE_MIME_TYPES,
+    ALLOWED_IMAGE_EXTENSIONS,
+    MAX_IMAGE_SIZE_BYTES
+} from "../validation/image.validation";
+
+
+export const UPLOAD_DIR = path.join(process.cwd(), "uploads", "images");
+
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
+
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, UPLOAD_DIR);
+    },
+    filename: (req, file, cb) => {
+        const ext = path.extname(file.originalname).toLowerCase();
+        cb(null, `${crypto.randomUUID()}${ext}`);
+    }
+});
+
+
+const fileFilter = (
+    req: Request,
+    file: Express.Multer.File,
+    cb: multer.FileFilterCallback
+) => {
+
+    const ext = path.extname(file.originalname).toLowerCase();
+
+    if (
+        !ALLOWED_IMAGE_MIME_TYPES.includes(file.mimetype) ||
+        !ALLOWED_IMAGE_EXTENSIONS.includes(ext)
+    ) {
+        return cb(new AppError("Only jpg, jpeg, png, and webp images are allowed", 400));
+    }
+
+    cb(null, true);
+
+};
+
+
+export const uploadImage = multer({
+    storage,
+    fileFilter,
+    limits: {
+        fileSize: MAX_IMAGE_SIZE_BYTES
+    }
+}).single("image");

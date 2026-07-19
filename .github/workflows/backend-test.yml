@@ -1,0 +1,70 @@
+name: Backend Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    # Ephemeral Postgres container created fresh for this workflow run only.
+    # There is no production database reachable from this job at all.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      # Test-only connection string for the ephemeral service above.
+      # This workflow never references a production DATABASE_URL secret.
+      DATABASE_URL_TEST: postgresql://postgres:postgres@localhost:5432/kbs_test
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kbs_test
+      JWT_SECRET: ci_only_test_secret_key_never_used_in_production
+      FRONTEND_URL: http://localhost:3000
+      NODE_ENV: test
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Create test database
+        run: PGPASSWORD=postgres createdb -h localhost -U postgres kbs_test
+        env:
+          PGPASSWORD: postgres
+
+      - name: Push Prisma schema to test database (also generates the client)
+        run: npx prisma db push
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL_TEST }}
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Run tests
+        run: npm test
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL_TEST }}

@@ -1,0 +1,15 @@
+import { z } from "zod";
+
+export const createServiceSchema = z.object({
+    titleEn: z.string().min(1),
+    titleAr: z.string().min(1),
+    descriptionEn: z.string().min(1),
+    descriptionAr: z.string().min(1),
+    imageId: z.number().int().positive().optional(),
+    status: z.boolean().optional()
+});
+
+export const updateServiceSchema = createServiceSchema.partial();
+
+export type CreateServiceInput = z.infer<typeof createServiceSchema>;
+export type UpdateServiceInput = z.infer<typeof updateServiceSchema>;

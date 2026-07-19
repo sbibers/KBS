@@ -1,0 +1,18 @@
+import { z } from "zod";
+import { ApplicationStatus } from "@prisma/client";
+
+export const createApplicationSchema = z.object({
+    jobId: z.number().int().positive(),
+    fullName: z.string().min(1),
+    email: z.string().email(),
+    phone: z.string().min(1),
+    cvUrl: z.string().min(1),
+    message: z.string().min(1).optional()
+});
+
+export const updateApplicationStatusSchema = z.object({
+    status: z.nativeEnum(ApplicationStatus)
+});
+
+export type CreateApplicationInput = z.infer<typeof createApplicationSchema>;
+export type UpdateApplicationStatusInput = z.infer<typeof updateApplicationStatusSchema>;

@@ -1,0 +1,173 @@
+/// <reference path="./types/express.d.ts" />
+
+import { env } from "./config/env";
+
+import path from "path";
+import express from "express";
+import cors from "cors";
+
+import authRoutes from "./routes/auth/auth.routes";
+import serviceRoutes from "./routes/service/service.routes";
+import { projectRouter, projectCategoryRouter } from "./routes/project/project.routes";
+import newsRoutes from "./routes/news/news.routes";
+import jobRoutes from "./routes/job/job.routes";
+import applicationRoutes from "./routes/application/application.routes";
+import imageRoutes from "./routes/image/image.routes";
+import sectionRoutes from "./routes/section/section.routes";
+import settingsRoutes from "./routes/settings/settings.routes";
+import messageRoutes from "./routes/message/message.routes";
+import statisticsRoutes from "./routes/statistics/statistics.routes";
+import auditLogRoutes from "./routes/auditLog/auditLog.routes";
+import { authenticate } from "./middleware/auth.middleware";
+import { notFoundHandler, errorHandler } from "./middleware/error.middleware";
+
+
+const app = express();
+
+
+// Middlewares
+app.use(cors({
+    origin: env.FRONTEND_URL
+}));
+app.use(express.json());
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads"), {
+    dotfiles: "deny"
+}));
+
+
+// ======================
+// Public Routes
+// ======================
+
+// Authentication
+app.use(
+    "/api/auth",
+    authRoutes
+);
+
+
+// Services (Website Content)
+app.use(
+    "/api/services",
+    serviceRoutes
+);
+
+
+// Projects (Website Content)
+app.use(
+    "/api/projects",
+    projectRouter
+);
+
+app.use(
+    "/api/project-categories",
+    projectCategoryRouter
+);
+
+
+// News (Website Content)
+app.use(
+    "/api/news",
+    newsRoutes
+);
+
+
+// Jobs (Careers)
+app.use(
+    "/api/jobs",
+    jobRoutes
+);
+
+
+// Applications (Careers)
+app.use(
+    "/api/applications",
+    applicationRoutes
+);
+
+
+// Images (Media Library)
+app.use(
+    "/api/images",
+    imageRoutes
+);
+
+
+// Sections (Website Content)
+app.use(
+    "/api/sections",
+    sectionRoutes
+);
+
+
+// Settings (Singleton)
+app.use(
+    "/api/settings",
+    settingsRoutes
+);
+
+
+// Messages (Contact Form)
+app.use(
+    "/api/messages",
+    messageRoutes
+);
+
+
+// Statistics (Website Content)
+app.use(
+    "/api/statistics",
+    statisticsRoutes
+);
+
+
+// Audit Logs (System Generated)
+app.use(
+    "/api/audit-logs",
+    auditLogRoutes
+);
+
+
+// ======================
+// Protected Admin Routes
+// ======================
+
+app.get(
+    "/api/admin/test",
+    authenticate,
+    (req, res) => {
+
+        res.json({
+            message: "You are authenticated",
+            admin: req.admin
+        });
+
+    }
+);
+
+
+// ======================
+// Health Check
+// ======================
+
+app.get(
+    "/",
+    (req, res) => {
+
+        res.json({
+            message: "KBS API is running"
+        });
+
+    }
+);
+
+
+// ======================
+// 404 + Global Error Handling
+// ======================
+
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+
+export default app;
