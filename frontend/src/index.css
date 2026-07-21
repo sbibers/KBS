@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "ui-sans-serif", "system-ui", sans-serif;
+
+  /* Brand palette */
+  --color-space-950: #16132b;
+  --color-space-900: #201c3a;
+  --color-space-800: #2a244b;
+  --color-space-700: #362f5e;
+  --color-space-600: #453c76;
+  --color-space-100: #e4e2ee;
+  --color-space-50: #f4f3fa;
+
+  --color-green-700: #5f8f2c;
+  --color-green-600: #6fa236;
+  --color-green-500: #80b941;
+  --color-green-400: #9bcb63;
+  --color-green-100: #e7f2d9;
+  --color-green-50: #f2f8ea;
+
+  --color-fawn-700: #a9875a;
+  --color-fawn-600: #c19f68;
+  --color-fawn-500: #d6b36d;
+  --color-fawn-400: #e1c68c;
+  --color-fawn-100: #f6ecd8;
+  --color-fawn-50: #faf5ea;
+
+  --shadow-premium: 0 20px 60px -20px rgba(42, 36, 75, 0.35);
+  --shadow-premium-sm: 0 8px 30px -12px rgba(42, 36, 75, 0.25);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+
+  /* Surface tokens (Stitch "Elite Sovereign Financial" system) -- used by
+     the redesigned Home page sections for the off-white/tonal-layer look. */
+  --color-surface: #fdf8fc;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f2f6;
+  --color-surface-container: #f1ecf1;
+  --color-surface-container-high: #ebe7eb;
+  --color-on-surface: #1c1b1e;
+  --color-on-surface-variant: #48464e;
+  --color-outline: #79767f;
+  --color-outline-variant: #c9c5cf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-space-50);
+  color: var(--color-space-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-green-500);
+  color: white;
+}
+
+.bg-grid-fawn {
+  background-image: linear-gradient(rgba(214, 179, 109, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 179, 109, 0.14) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass {
+  background: rgba(244, 243, 250, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--color-fawn-500);
+  border-radius: 9999px;
+}

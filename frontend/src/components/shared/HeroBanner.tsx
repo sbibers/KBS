@@ -1,0 +1,69 @@
+import type { ReactNode } from "react";
+import { motion } from "framer-motion";
+import { EyebrowPill } from "@/components/ui/Section";
+import { cn } from "@/utils/cn";
+
+interface HeroBannerProps {
+  image: string;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  children?: ReactNode;
+  align?: "start" | "center";
+  size?: "lg" | "md";
+}
+
+/**
+ * Full-bleed photo hero used at the top of every public page, matching the
+ * Home page's hero. Sits under the floating fixed navbar (top padding
+ * clears it) with a dark gradient scrim for text legibility.
+ */
+export const HeroBanner = ({
+  image,
+  eyebrow,
+  title,
+  subtitle,
+  children,
+  align = "start",
+  size = "md",
+}: HeroBannerProps) => {
+  const isCenter = align === "center";
+
+  return (
+    <div
+      className={cn(
+        "relative flex items-end overflow-hidden bg-space-950",
+        size === "lg" ? "min-h-[80vh]" : "min-h-[58vh]"
+      )}
+    >
+      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/60 to-space-950/25" />
+      <div className="bg-grid-fawn absolute inset-0 opacity-20" />
+
+      <div
+        className={cn(
+          "relative mx-auto w-full max-w-7xl px-5 pb-16 pt-40 sm:px-8 sm:pb-20 sm:pt-48",
+          isCenter && "text-center"
+        )}
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className={cn("max-w-2xl", isCenter && "mx-auto")}
+        >
+          {eyebrow && (
+            <span className="inline-block">
+              <EyebrowPill light>{eyebrow}</EyebrowPill>
+            </span>
+          )}
+          <h1 className="mt-4 text-balance text-4xl font-extrabold leading-tight text-white sm:text-5xl">
+            {title}
+          </h1>
+          {subtitle && <p className="mt-4 text-balance text-lg leading-relaxed text-white/75">{subtitle}</p>}
+          {children && <div className="mt-8 flex flex-wrap items-center gap-4">{children}</div>}
+        </motion.div>
+      </div>
+    </div>
+  );
+};

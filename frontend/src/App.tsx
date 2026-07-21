@@ -1,0 +1,84 @@
+import { lazy, Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
+import { PublicLayout } from "@/layouts/PublicLayout";
+import { AdminLayout } from "@/layouts/AdminLayout";
+import { LoadingState } from "@/components/ui/States";
+
+import { HomePage } from "@/pages/public/HomePage";
+import { ServicesPage } from "@/pages/public/ServicesPage";
+import { ServiceDetailPage } from "@/pages/public/ServiceDetailPage";
+import { ProjectsPage } from "@/pages/public/ProjectsPage";
+import { ProjectDetailPage } from "@/pages/public/ProjectDetailPage";
+import { NewsPage } from "@/pages/public/NewsPage";
+import { NewsDetailPage } from "@/pages/public/NewsDetailPage";
+import { CareersPage } from "@/pages/public/CareersPage";
+import { ApplicationFormPage } from "@/pages/public/ApplicationFormPage";
+import { ContactPage } from "@/pages/public/ContactPage";
+import { NotFoundPage } from "@/pages/NotFoundPage";
+
+const LoginPage = lazy(() => import("@/admin/pages/LoginPage").then((m) => ({ default: m.LoginPage })));
+const DashboardPage = lazy(() => import("@/admin/pages/DashboardPage").then((m) => ({ default: m.DashboardPage })));
+const AdminServicesPage = lazy(() => import("@/admin/pages/ServicesPage").then((m) => ({ default: m.AdminServicesPage })));
+const AdminProjectsPage = lazy(() => import("@/admin/pages/ProjectsPage").then((m) => ({ default: m.AdminProjectsPage })));
+const AdminNewsPage = lazy(() => import("@/admin/pages/NewsPage").then((m) => ({ default: m.AdminNewsPage })));
+const AdminJobsPage = lazy(() => import("@/admin/pages/JobsPage").then((m) => ({ default: m.AdminJobsPage })));
+const AdminApplicationsPage = lazy(() =>
+  import("@/admin/pages/ApplicationsPage").then((m) => ({ default: m.AdminApplicationsPage }))
+);
+const AdminMessagesPage = lazy(() => import("@/admin/pages/MessagesPage").then((m) => ({ default: m.AdminMessagesPage })));
+const AdminImagesPage = lazy(() => import("@/admin/pages/ImagesPage").then((m) => ({ default: m.AdminImagesPage })));
+const AdminSettingsPage = lazy(() => import("@/admin/pages/SettingsPage").then((m) => ({ default: m.AdminSettingsPage })));
+const AdminAuditLogsPage = lazy(() =>
+  import("@/admin/pages/AuditLogsPage").then((m) => ({ default: m.AdminAuditLogsPage }))
+);
+
+function App() {
+  return (
+    <Routes>
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/services/:id" element={<ServiceDetailPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:id" element={<ProjectDetailPage />} />
+        <Route path="/news" element={<NewsPage />} />
+        <Route path="/news/:id" element={<NewsDetailPage />} />
+        <Route path="/careers" element={<CareersPage />} />
+        <Route path="/careers/:id/apply" element={<ApplicationFormPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+
+      <Route
+        path="/admin/login"
+        element={
+          <Suspense fallback={<LoadingState />}>
+            <LoginPage />
+          </Suspense>
+        }
+      />
+
+      <Route
+        path="/admin"
+        element={
+          <Suspense fallback={<LoadingState />}>
+            <AdminLayout />
+          </Suspense>
+        }
+      >
+        <Route index element={<DashboardPage />} />
+        <Route path="services" element={<AdminServicesPage />} />
+        <Route path="projects" element={<AdminProjectsPage />} />
+        <Route path="news" element={<AdminNewsPage />} />
+        <Route path="jobs" element={<AdminJobsPage />} />
+        <Route path="applications" element={<AdminApplicationsPage />} />
+        <Route path="messages" element={<AdminMessagesPage />} />
+        <Route path="images" element={<AdminImagesPage />} />
+        <Route path="settings" element={<AdminSettingsPage />} />
+        <Route path="audit-logs" element={<AdminAuditLogsPage />} />
+      </Route>
+    </Routes>
+  );
+}
+
+export default App;

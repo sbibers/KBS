@@ -1,0 +1,135 @@
+import { type InputHTMLAttributes, type TextareaHTMLAttributes, type SelectHTMLAttributes, forwardRef, type ReactNode } from "react";
+import { cn } from "@/utils/cn";
+
+interface FieldWrapperProps {
+  label?: string;
+  error?: string;
+  hint?: string;
+  htmlFor?: string;
+  children: ReactNode;
+  className?: string;
+  labelClassName?: string;
+}
+
+export const FieldWrapper = ({
+  label,
+  error,
+  hint,
+  htmlFor,
+  children,
+  className,
+  labelClassName,
+}: FieldWrapperProps) => (
+  <div className={cn("flex flex-col gap-1.5", className)}>
+    {label && (
+      <label htmlFor={htmlFor} className={cn("text-sm font-semibold text-space-800", labelClassName)}>
+        {label}
+      </label>
+    )}
+    {children}
+    {hint && !error && <span className="text-xs text-space-800/50">{hint}</span>}
+    {error && <span className="text-xs font-medium text-red-600">{error}</span>}
+  </div>
+);
+
+const baseFieldClasses =
+  "w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-space-900 placeholder:text-space-900/35 transition-colors focus:outline-none focus:ring-2 focus:ring-green-500/40";
+
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  label?: string;
+  error?: string;
+  hint?: string;
+  labelClassName?: string;
+}
+
+export const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({ label, error, hint, id, className, labelClassName, ...rest }, ref) => {
+    const fieldId = id ?? (typeof rest.name === "string" ? rest.name : undefined);
+    return (
+      <FieldWrapper label={label} error={error} hint={hint} htmlFor={fieldId} labelClassName={labelClassName}>
+        <input
+          ref={ref}
+          id={fieldId}
+          className={cn(baseFieldClasses, error ? "border-red-400" : "border-space-800/12", className)}
+          {...rest}
+        />
+      </FieldWrapper>
+    );
+  }
+);
+Input.displayName = "Input";
+
+interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label?: string;
+  error?: string;
+  hint?: string;
+}
+
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
+  ({ label, error, hint, id, className, rows = 5, ...rest }, ref) => {
+    const fieldId = id ?? (typeof rest.name === "string" ? rest.name : undefined);
+    return (
+      <FieldWrapper label={label} error={error} hint={hint} htmlFor={fieldId}>
+        <textarea
+          ref={ref}
+          id={fieldId}
+          rows={rows}
+          className={cn(baseFieldClasses, "resize-y", error ? "border-red-400" : "border-space-800/12", className)}
+          {...rest}
+        />
+      </FieldWrapper>
+    );
+  }
+);
+Textarea.displayName = "Textarea";
+
+interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  label?: string;
+  error?: string;
+  hint?: string;
+}
+
+export const Select = forwardRef<HTMLSelectElement, SelectProps>(
+  ({ label, error, hint, id, className, children, ...rest }, ref) => {
+    const fieldId = id ?? (typeof rest.name === "string" ? rest.name : undefined);
+    return (
+      <FieldWrapper label={label} error={error} hint={hint} htmlFor={fieldId}>
+        <select
+          ref={ref}
+          id={fieldId}
+          className={cn(baseFieldClasses, "appearance-none", error ? "border-red-400" : "border-space-800/12", className)}
+          {...rest}
+        >
+          {children}
+        </select>
+      </FieldWrapper>
+    );
+  }
+);
+Select.displayName = "Select";
+
+interface CheckboxProps extends InputHTMLAttributes<HTMLInputElement> {
+  label?: string;
+}
+
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
+  ({ label, id, className, ...rest }, ref) => {
+    const fieldId = id ?? (typeof rest.name === "string" ? rest.name : undefined);
+    return (
+      <label htmlFor={fieldId} className="flex items-center gap-2.5 text-sm font-medium text-space-800">
+        <input
+          ref={ref}
+          id={fieldId}
+          type="checkbox"
+          className={cn(
+            "h-4.5 w-4.5 rounded border-space-800/25 text-green-500 focus:ring-green-500/40",
+            className
+          )}
+          {...rest}
+        />
+        {label}
+      </label>
+    );
+  }
+);
+Checkbox.displayName = "Checkbox";

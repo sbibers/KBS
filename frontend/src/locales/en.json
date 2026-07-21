@@ -1,0 +1,439 @@
+{
+  "brand": {
+    "name": "KBS",
+    "fullName": "Khalil A. Business Solutions Enterprise",
+    "tagline": "Numbers that Grow, Taxes that Flow.",
+    "taglineLine1": "Numbers that Grow,",
+    "taglineLine2": "Taxes that Flow.",
+    "message": "Trusted partner navigating complexities in tax, accounting, and programming with precision, innovation, and growth."
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "news": "News",
+    "careers": "Careers",
+    "contact": "Contact",
+    "adminLogin": "Admin Login"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "empty": "Nothing here yet",
+    "readMore": "Read more",
+    "view": "View",
+    "viewAll": "View all",
+    "submit": "Submit",
+    "submitting": "Submitting…",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "close": "Close",
+    "actions": "Actions",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "confirmDeleteTitle": "Delete this item?",
+    "confirmDeleteBody": "This action cannot be undone.",
+    "yesDelete": "Yes, delete",
+    "success": "Success",
+    "requiredField": "This field is required",
+    "invalidEmail": "Enter a valid email address",
+    "search": "Search",
+    "language": "Language",
+    "id": "ID",
+    "date": "Date",
+    "download": "Download",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "noResults": "No results found"
+  },
+  "home": {
+    "hero": {
+      "ctaContact": "Contact Us",
+      "ctaServices": "Explore Services"
+    },
+    "trust": {
+      "title": "Built on Precision & Trust",
+      "subtitle": "We deliver rigorous financial programming and bespoke consulting tailored to your enterprise's unique trajectory.",
+      "values": {
+        "trustworthiness": {
+          "title": "Trust",
+          "description": "Unwavering reliability in every transaction and consultation."
+        },
+        "innovation": {
+          "title": "Innovation",
+          "description": "Forward-thinking solutions that modernize traditional practices."
+        },
+        "precision": {
+          "title": "Precision",
+          "description": "Exactitude in data, minimizing risk and maximizing compliance."
+        },
+        "growth": {
+          "title": "Growth",
+          "description": "Strategic foresight designed to scale your business sustainably."
+        }
+      }
+    },
+    "services": {
+      "badge": "Our Services",
+      "title": "Our Expertise",
+      "subtitle": "Comprehensive solutions integrating financial stewardship with technical prowess.",
+      "viewAll": "View All Services",
+      "learnMore": "Learn More",
+      "bookConsultation": "Book Consultation",
+      "ctaCard": {
+        "titleBefore": "Start Your ",
+        "titleEmphasis": "Growth",
+        "titleAfter": " Journey",
+        "button": "Get in Touch"
+      }
+    },
+    "stats": {
+      "eyebrow": "By the numbers",
+      "badge": "Who We Are",
+      "titleBefore": "KBS is a ",
+      "titleEmphasis": "results-driven",
+      "titleAfter": " partner for your business."
+    },
+    "caseStudies": {
+      "badge": "Case Studies",
+      "titleBefore": "Proven ",
+      "titleEmphasis": "Results",
+      "titleAfter": " Across Industries",
+      "viewCaseStudy": "View Case Study",
+      "viewMore": "View More Projects"
+    },
+    "approach": {
+      "badge": "Our Approach",
+      "titleBefore": "At KBS, we believe ",
+      "titleEmphasis": "precision",
+      "titleAfter": " drives growth.",
+      "steps": {
+        "understand": {
+          "title": "Understand",
+          "description": "We immerse ourselves in your numbers to uncover challenges and opportunities."
+        },
+        "strategize": {
+          "title": "Strategize",
+          "description": "We design tailored tax, accounting, and technology strategies aligned with your goals."
+        },
+        "implement": {
+          "title": "Implement",
+          "description": "We guide execution to ensure solutions are practical, compliant, and sustainable."
+        },
+        "measure": {
+          "title": "Measure",
+          "description": "We monitor performance and deliver clear, measurable results."
+        }
+      }
+    },
+    "goal": {
+      "badge": "Our Goal",
+      "titleBefore": "Transforming ",
+      "titleEmphasis": "Complexity",
+      "titleAfter": " into Clarity",
+      "body": "Our team brings together expertise in accounting, tax, and technology, with one shared mission: to simplify complexity and deliver results that last. Whether it's filing with confidence, optimizing your finances, or building the tools that power growth, we focus on solutions that are practical, compliant, and aligned with your goals.",
+      "cta": "Get in Touch"
+    },
+    "finalCta": {
+      "titleBefore": "Ready to ",
+      "titleEmphasis": "Transform",
+      "titleAfter": " Your Business?",
+      "subtitle": "Schedule a free consultation and discover how KBS can streamline your accounting, simplify your taxes, and power your growth with technology.",
+      "cta": "Get Started Today"
+    },
+    "projects": {
+      "eyebrow": "Our work"
+    },
+    "news": {
+      "eyebrow": "Stay updated"
+    }
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Accounting, tax consulting, and programming solutions built around your business.",
+    "detailNotFound": "Service not found",
+    "intro": {
+      "title": "Complexity, Simplified",
+      "body": "From day-to-day bookkeeping to enterprise-grade software, KBS blends financial rigor with technical craft. Explore how each discipline works together to keep your business compliant, efficient, and ready to grow."
+    },
+    "benefitsLabel": "What's Included",
+    "benefits": {
+      "accounting": [
+        "Accurate, audit-ready bookkeeping",
+        "Clear monthly financial reporting",
+        "Payroll and reconciliation support"
+      ],
+      "tax": [
+        "Proactive tax planning",
+        "Full compliance with local regulations",
+        "Support through filings and audits"
+      ],
+      "programming": [
+        "Custom software built around your workflow",
+        "Secure data pipelines and integrations",
+        "Ongoing technical support"
+      ],
+      "generic": [
+        "Dedicated specialist support",
+        "Transparent, predictable pricing",
+        "Solutions tailored to your business"
+      ]
+    },
+    "process": {
+      "badge": "How We Work",
+      "titleBefore": "A Process Built for ",
+      "titleEmphasis": "Clarity",
+      "titleAfter": "",
+      "steps": {
+        "consultation": {
+          "title": "Consultation",
+          "description": "We start by understanding your business, your numbers, and your goals."
+        },
+        "analysis": {
+          "title": "Analysis",
+          "description": "We dig into the details to identify risks, gaps, and opportunities."
+        },
+        "solution": {
+          "title": "Solution",
+          "description": "We design and implement a plan tailored to your business."
+        },
+        "growth": {
+          "title": "Growth",
+          "description": "We stay close, tracking results and adjusting as you grow."
+        }
+      }
+    },
+    "cta": {
+      "titleBefore": "Ready to Put Our ",
+      "titleEmphasis": "Expertise",
+      "titleAfter": " to Work?",
+      "subtitle": "Tell us what you need and we'll put together a plan that fits your business.",
+      "button": "Talk to Us"
+    }
+  },
+  "projects": {
+    "title": "Our Projects",
+    "subtitle": "A selection of work across industries and disciplines.",
+    "allCategories": "All",
+    "detailNotFound": "Project not found",
+    "category": "Category",
+    "intro": {
+      "title": "Work That Speaks for Itself",
+      "body": "A look at the engagements where we've helped businesses simplify their finances, stay compliant, and build the technology that powers their growth."
+    },
+    "cta": {
+      "titleBefore": "Have a Project in ",
+      "titleEmphasis": "Mind",
+      "titleAfter": "?",
+      "subtitle": "Let's talk about what you're building and how KBS can help.",
+      "button": "Start a Conversation"
+    }
+  },
+  "news": {
+    "title": "News & Insights",
+    "subtitle": "Updates, announcements, and insights from the KBS team.",
+    "detailNotFound": "Article not found",
+    "publishedOn": "Published on",
+    "featured": "Featured",
+    "cta": {
+      "titleBefore": "Stay ",
+      "titleEmphasis": "Ahead",
+      "titleAfter": " of What's Next",
+      "subtitle": "Have a question about a recent update or how it affects your business? Get in touch with our team.",
+      "button": "Contact Us"
+    }
+  },
+  "careers": {
+    "title": "Careers",
+    "subtitle": "Join a team building the future of tax, accounting, and technology.",
+    "noOpenings": "No open positions right now — check back soon.",
+    "applyNow": "Apply now",
+    "location": "Location",
+    "employmentType": "Employment type",
+    "closed": "Closed",
+    "why": {
+      "badge": "Why KBS",
+      "titleBefore": "Built for People Who ",
+      "titleEmphasis": "Care",
+      "titleAfter": " About the Work",
+      "values": {
+        "growth": {
+          "title": "Real Growth",
+          "description": "Hands-on work across accounting, tax, and technology from day one."
+        },
+        "impact": {
+          "title": "Direct Impact",
+          "description": "Small teams mean your work reaches clients fast, without layers of bureaucracy."
+        },
+        "balance": {
+          "title": "Respect for Balance",
+          "description": "A culture that values sustainable, focused work over long hours."
+        },
+        "learning": {
+          "title": "Continuous Learning",
+          "description": "Support to grow your skills across finance and technology."
+        }
+      }
+    },
+    "culture": {
+      "badge": "Our Culture",
+      "titleBefore": "A Team That ",
+      "titleEmphasis": "Grows",
+      "titleAfter": " Together",
+      "body": "We're a small, close-knit team that values precision, curiosity, and clear communication. Whether you're deep in a tax filing or shipping a new feature, you'll be working alongside people who care about getting it right."
+    },
+    "cta": {
+      "titleBefore": "Don't See the Right ",
+      "titleEmphasis": "Role",
+      "titleAfter": "?",
+      "subtitle": "We're always glad to hear from people who want to do great work. Reach out and introduce yourself.",
+      "button": "Get in Touch"
+    }
+  },
+  "application": {
+    "title": "Apply for {{job}}",
+    "fullName": "Full name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "cvUrl": "CV link (Google Drive, Dropbox, LinkedIn…)",
+    "cvUrlHelp": "Paste a shareable link to your CV/resume.",
+    "message": "Message (optional)",
+    "success": "Your application has been submitted. We'll be in touch soon."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Have a question? Send us a message and we'll respond promptly.",
+    "name": "Name",
+    "email": "Email address",
+    "phone": "Phone number (optional)",
+    "subject": "Subject",
+    "message": "Message",
+    "success": "Your message has been sent. Thank you for reaching out.",
+    "info": "Get in touch",
+    "address": "Address",
+    "workingHours": "We usually respond within 1 business day.",
+    "mapTitle": "Find Us",
+    "formTitle": "Send a Message"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "quickLinks": "Quick Links",
+    "menu": "Menu",
+    "socials": "Socials",
+    "contactInfo": "Contact"
+  },
+  "admin": {
+    "login": {
+      "title": "Admin Sign In",
+      "subtitle": "Sign in to manage KBS content.",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Sign in",
+      "invalid": "Invalid email or password"
+    },
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "services": "Services",
+      "projects": "Projects",
+      "categories": "Categories",
+      "news": "News",
+      "jobs": "Jobs",
+      "applications": "Applications",
+      "messages": "Messages",
+      "images": "Images",
+      "settings": "Settings",
+      "auditLogs": "Audit Logs",
+      "logout": "Logout",
+      "viewSite": "View Site"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome back",
+      "servicesCount": "Services",
+      "projectsCount": "Projects",
+      "newsCount": "News Articles",
+      "jobsCount": "Open Jobs",
+      "applicationsCount": "Applications",
+      "messagesCount": "Messages",
+      "recentActivity": "Recent Activity"
+    },
+    "table": {
+      "title": "Title (EN)",
+      "titleAr": "Title (AR)",
+      "name": "Name",
+      "email": "Email",
+      "job": "Job",
+      "subject": "Subject",
+      "value": "Value",
+      "createdAt": "Created",
+      "noRecords": "No records yet.",
+      "addNew": "Add new"
+    },
+    "form": {
+      "titleEn": "Title (English)",
+      "titleAr": "Title (Arabic)",
+      "descriptionEn": "Description (English)",
+      "descriptionAr": "Description (Arabic)",
+      "nameEn": "Name (English)",
+      "nameAr": "Name (Arabic)",
+      "contentEn": "Content (English)",
+      "contentAr": "Content (Arabic)",
+      "category": "Category",
+      "image": "Image",
+      "chooseImage": "Choose image",
+      "noImage": "No image",
+      "status": "Published / Active",
+      "location": "Location",
+      "employmentType": "Employment type",
+      "value": "Value",
+      "icon": "Icon (optional)"
+    },
+    "applications": {
+      "title": "Applications",
+      "viewCv": "View CV"
+    },
+    "messages": {
+      "title": "Messages"
+    },
+    "images": {
+      "title": "Media Library",
+      "empty": "No images uploaded yet.",
+      "inUseError": "This image is still used elsewhere and can't be deleted."
+    },
+    "settings": {
+      "title": "Site Settings",
+      "companyNameEn": "Company name (English)",
+      "companyNameAr": "Company name (Arabic)",
+      "email": "Contact email",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "addressEn": "Address (English)",
+      "addressAr": "Address (Arabic)",
+      "linkedin": "LinkedIn URL",
+      "facebook": "Facebook URL",
+      "instagram": "Instagram URL",
+      "logo": "Logo"
+    },
+    "auditLogs": {
+      "title": "Audit Logs",
+      "action": "Action",
+      "table": "Table",
+      "recordId": "Record ID",
+      "admin": "Admin",
+      "when": "When"
+    }
+  },
+  "errors": {
+    "notFound": "Page not found",
+    "notFoundBody": "The page you're looking for doesn't exist.",
+    "goHome": "Go back home",
+    "unauthorized": "You need to sign in to view this page."
+  }
+}

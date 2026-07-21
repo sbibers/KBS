@@ -1,0 +1,23 @@
+import { api } from "./axios";
+import type { Service } from "@/types/models";
+
+export interface ServicePayload {
+  titleEn: string;
+  titleAr: string;
+  descriptionEn: string;
+  descriptionAr: string;
+  imageId?: number;
+  status?: boolean;
+}
+
+export const servicesApi = {
+  list: () => api.get<Service[]>("/services").then((r) => r.data),
+
+  create: (payload: ServicePayload) =>
+    api.post<Service>("/services", payload).then((r) => r.data),
+
+  update: (id: number, payload: Partial<ServicePayload>) =>
+    api.put<Service>(`/services/${id}`, payload).then((r) => r.data),
+
+  remove: (id: number) => api.delete(`/services/${id}`).then((r) => r.data),
+};

@@ -1,0 +1,50 @@
+import type { ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
+
+interface ModalProps {
+  open: boolean;
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+  maxWidth?: string;
+}
+
+export const Modal = ({ open, title, onClose, children, maxWidth = "max-w-lg" }: ModalProps) => {
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-100 flex items-start justify-center overflow-y-auto bg-space-950/50 p-4 py-10 backdrop-blur-sm sm:items-center"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.2 }}
+            onClick={(e) => e.stopPropagation()}
+            className={`w-full ${maxWidth} rounded-2xl bg-white p-6 shadow-premium sm:p-7`}
+          >
+            <div className="mb-5 flex items-center justify-between">
+              <h3 className="text-lg font-bold text-space-900">{title}</h3>
+              <button
+                onClick={onClose}
+                className="rounded-lg p-1.5 text-space-800/50 hover:bg-space-800/5 hover:text-space-800"
+                aria-label="Close"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+};

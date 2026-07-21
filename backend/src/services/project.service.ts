@@ -96,7 +96,8 @@ export const getProjects = async (
             createdAt: "desc"
         },
         include: {
-            category: true
+            category: true,
+            image: true
         }
     });
 
@@ -114,7 +115,8 @@ export const getProjectById = async (
             id
         },
         include: {
-            category: true
+            category: true,
+            image: true
         }
     });
 

@@ -1,0 +1,76 @@
+import { useParams, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowLeft, ArrowRight, Newspaper } from "lucide-react";
+import { newsApi } from "@/api/news.api";
+import { Section } from "@/components/ui/Section";
+import { FadeIn } from "@/components/animation/FadeIn";
+import { LoadingState } from "@/components/ui/States";
+import { Badge } from "@/components/ui/Card";
+import { assetUrl } from "@/api/axios";
+import { pick, formatDate } from "@/utils/localized";
+import { useSeo } from "@/hooks/useSeo";
+
+export const NewsDetailPage = () => {
+  const { id } = useParams();
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.language.startsWith("ar");
+  const BackIcon = isRtl ? ArrowRight : ArrowLeft;
+  const newsId = Number(id);
+
+  const { data: news, isLoading, isError } = useQuery({
+    queryKey: ["news", newsId],
+    queryFn: () => newsApi.get(newsId),
+    retry: false,
+  });
+
+  const title = news ? pick(news.titleEn, news.titleAr, i18n.language) : "";
+  useSeo(title || t("news.title"));
+
+  if (isLoading) return <div className="pt-32 sm:pt-40"><LoadingState /></div>;
+  if (isError || !news) {
+    return (
+      <Section className="bg-surface pt-32 text-center sm:pt-40">
+        <p className="text-on-surface-variant">{t("news.detailNotFound")}</p>
+        <Link to="/news" className="mt-4 inline-block text-green-600 transition-colors hover:text-green-700 hover:underline">
+          {t("common.back")}
+        </Link>
+      </Section>
+    );
+  }
+
+  const content = pick(news.contentEn, news.contentAr, i18n.language);
+  const image = assetUrl(news.image?.url);
+
+  return (
+    <Section className="bg-surface max-w-3xl pt-32 sm:pt-40">
+      <FadeIn>
+        <Link
+          to="/news"
+          className="inline-flex items-center gap-2 text-sm font-medium text-on-surface-variant transition-colors hover:text-green-600"
+        >
+          <BackIcon size={16} />
+          {t("common.back")}
+        </Link>
+
+        {image ? (
+          <img src={image} alt={title} className="mt-6 h-80 w-full rounded-3xl object-cover shadow-card" />
+        ) : (
+          <div className="mt-6 flex h-80 w-full items-center justify-center rounded-3xl bg-space-900">
+            <Newspaper size={56} className="text-fawn-400" />
+          </div>
+        )}
+
+        {news.publishedAt && (
+          <span className="mt-6 block">
+            <Badge tone="success">
+              {t("news.publishedOn")} {formatDate(news.publishedAt, i18n.language)}
+            </Badge>
+          </span>
+        )}
+        <h1 className="mt-4 text-3xl font-extrabold text-on-surface sm:text-4xl">{title}</h1>
+        <p className="mt-5 whitespace-pre-line text-lg leading-relaxed text-on-surface-variant">{content}</p>
+      </FadeIn>
+    </Section>
+  );
+};

@@ -34,6 +34,9 @@ export const getSections = async (
         where: includeInactive ? {} : { status: true },
         orderBy: {
             id: "asc"
+        },
+        include: {
+            image: true
         }
     });
 
@@ -49,6 +52,9 @@ export const getSectionById = async (
     const section = await prisma.section.findUnique({
         where: {
             id
+        },
+        include: {
+            image: true
         }
     });
 

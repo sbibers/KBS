@@ -12,6 +12,9 @@ export const getServices = async (
         where: includeInactive ? {} : { status: true },
         orderBy: {
             createdAt: "desc"
+        },
+        include: {
+            image: true
         }
     });
 
