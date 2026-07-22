@@ -11,8 +11,6 @@ export const Hero = () => {
 
   return (
     <div className="relative flex min-h-[92vh] items-end overflow-hidden bg-space-950">
-      {/* No hero video asset yet -- swap to <video poster={placeholders.hero} src={placeholderVideos.hero} autoPlay muted loop playsInline /> once one is dropped into public/assets/videos/. */}
-      {/* <img src={placeholders.hero} alt="" className="absolute inset-0 h-full w-full object-cover" /> */}
       <video
         src={placeholders.hero}
         autoPlay

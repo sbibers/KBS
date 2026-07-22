@@ -5,84 +5,6 @@ import { createAuditLog } from "./auditLog.service";
 
 
 // ======================
-// Project Categories
-// ======================
-
-export const getProjectCategories = async () => {
-
-    return await prisma.projectCategory.findMany({
-        orderBy: {
-            createdAt: "desc"
-        }
-    });
-
-};
-
-
-
-export const createProjectCategory = async (
-    data: Prisma.ProjectCategoryCreateInput
-) => {
-
-    return await prisma.projectCategory.create({
-        data
-    });
-
-};
-
-
-
-export const updateProjectCategory = async (
-    id: number,
-    data: Prisma.ProjectCategoryUpdateInput
-) => {
-
-    const category = await prisma.projectCategory.findUnique({
-        where: {
-            id
-        }
-    });
-
-    if (!category) {
-        throw new AppError("Project category not found", 404);
-    }
-
-    return await prisma.projectCategory.update({
-        where: {
-            id
-        },
-        data
-    });
-
-};
-
-
-
-export const deleteProjectCategory = async (
-    id: number
-) => {
-
-    const category = await prisma.projectCategory.findUnique({
-        where: {
-            id
-        }
-    });
-
-    if (!category) {
-        throw new AppError("Project category not found", 404);
-    }
-
-    return await prisma.projectCategory.delete({
-        where: {
-            id
-        }
-    });
-
-};
-
-
-
-// ======================
 // Projects
 // ======================
 
@@ -96,7 +18,6 @@ export const getProjects = async (
             createdAt: "desc"
         },
         include: {
-            category: true,
             image: true
         }
     });
@@ -115,7 +36,6 @@ export const getProjectById = async (
             id
         },
         include: {
-            category: true,
             image: true
         }
     });

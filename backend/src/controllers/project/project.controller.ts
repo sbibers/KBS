@@ -1,10 +1,6 @@
 import { Request, Response } from "express";
 
 import {
-    getProjectCategories,
-    createProjectCategory,
-    updateProjectCategory,
-    deleteProjectCategory,
     getProjects,
     getProjectById,
     createProject,
@@ -13,76 +9,9 @@ import {
 } from "../../services/project.service";
 
 import {
-    CreateProjectCategoryInput,
-    UpdateProjectCategoryInput,
     CreateProjectInput,
     UpdateProjectInput
 } from "../../validation/project.validation";
-
-
-// ======================
-// Project Categories
-// ======================
-
-export const getAllProjectCategories = async (
-    req: Request,
-    res: Response
-) => {
-
-    const categories = await getProjectCategories();
-
-    res.json(categories);
-
-};
-
-
-
-export const addProjectCategory = async (
-    req: Request,
-    res: Response
-) => {
-
-    const category = await createProjectCategory(
-        req.body as CreateProjectCategoryInput
-    );
-
-    res.status(201).json(category);
-
-};
-
-
-
-export const editProjectCategory = async (
-    req: Request,
-    res: Response
-) => {
-
-    const category = await updateProjectCategory(
-        Number(req.params.id),
-        req.body as UpdateProjectCategoryInput
-    );
-
-    res.json(category);
-
-};
-
-
-
-export const removeProjectCategory = async (
-    req: Request,
-    res: Response
-) => {
-
-    await deleteProjectCategory(
-        Number(req.params.id)
-    );
-
-    res.json({
-        message: "Project category deleted"
-    });
-
-};
-
 
 
 // ======================

@@ -1,10 +1,6 @@
 import { Router } from "express";
 
 import {
-    getAllProjectCategories,
-    addProjectCategory,
-    editProjectCategory,
-    removeProjectCategory,
     getAllProjects,
     getProject,
     addProject,
@@ -18,74 +14,23 @@ import { validate } from "../../middleware/validate.middleware";
 import { adminWriteLimiter } from "../../middleware/adminRateLimit.middleware";
 
 import {
-    createProjectCategorySchema,
-    updateProjectCategorySchema,
     createProjectSchema,
     updateProjectSchema
 } from "../../validation/project.validation";
 
 
-// ======================
-// Project Categories Router -> mounted at /api/project-categories
-// ======================
-
-export const projectCategoryRouter = Router();
+const router = Router();
 
 
 // Public
-projectCategoryRouter.get(
-    "/",
-    getAllProjectCategories
-);
-
-
-// Admin only
-projectCategoryRouter.post(
-    "/",
-    authenticate,
-    requireRole("SUPER_ADMIN"),
-    adminWriteLimiter,
-    validate(createProjectCategorySchema),
-    addProjectCategory
-);
-
-
-projectCategoryRouter.put(
-    "/:id",
-    authenticate,
-    requireRole("SUPER_ADMIN"),
-    adminWriteLimiter,
-    validate(updateProjectCategorySchema),
-    editProjectCategory
-);
-
-
-projectCategoryRouter.delete(
-    "/:id",
-    authenticate,
-    requireRole("SUPER_ADMIN"),
-    adminWriteLimiter,
-    removeProjectCategory
-);
-
-
-
-// ======================
-// Projects Router -> mounted at /api/projects
-// ======================
-
-export const projectRouter = Router();
-
-
-// Public
-projectRouter.get(
+router.get(
     "/",
     optionalAuthenticate,
     getAllProjects
 );
 
 
-projectRouter.get(
+router.get(
     "/:id",
     optionalAuthenticate,
     getProject
@@ -93,7 +38,7 @@ projectRouter.get(
 
 
 // Admin only
-projectRouter.post(
+router.post(
     "/",
     authenticate,
     requireRole("SUPER_ADMIN"),
@@ -103,7 +48,7 @@ projectRouter.post(
 );
 
 
-projectRouter.put(
+router.put(
     "/:id",
     authenticate,
     requireRole("SUPER_ADMIN"),
@@ -113,10 +58,13 @@ projectRouter.put(
 );
 
 
-projectRouter.delete(
+router.delete(
     "/:id",
     authenticate,
     requireRole("SUPER_ADMIN"),
     adminWriteLimiter,
     removeProject
 );
+
+
+export default router;

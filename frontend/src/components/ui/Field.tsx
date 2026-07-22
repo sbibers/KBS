@@ -40,19 +40,31 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   error?: string;
   hint?: string;
   labelClassName?: string;
+  /** Icon/button rendered inside the field on the trailing edge (e.g. a password show/hide toggle). */
+  endAdornment?: ReactNode;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, hint, id, className, labelClassName, ...rest }, ref) => {
+  ({ label, error, hint, id, className, labelClassName, endAdornment, ...rest }, ref) => {
     const fieldId = id ?? (typeof rest.name === "string" ? rest.name : undefined);
     return (
       <FieldWrapper label={label} error={error} hint={hint} htmlFor={fieldId} labelClassName={labelClassName}>
-        <input
-          ref={ref}
-          id={fieldId}
-          className={cn(baseFieldClasses, error ? "border-red-400" : "border-space-800/12", className)}
-          {...rest}
-        />
+        <div className="relative">
+          <input
+            ref={ref}
+            id={fieldId}
+            className={cn(
+              baseFieldClasses,
+              error ? "border-red-400" : "border-space-800/12",
+              endAdornment && "pe-11",
+              className
+            )}
+            {...rest}
+          />
+          {endAdornment && (
+            <div className="absolute inset-y-0 inset-e-0 flex items-center pe-3.5">{endAdornment}</div>
+          )}
+        </div>
       </FieldWrapper>
     );
   }

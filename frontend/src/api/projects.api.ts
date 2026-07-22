@@ -1,19 +1,15 @@
 import { api } from "./axios";
-import type { Project, ProjectCategory } from "@/types/models";
+import type { Project } from "@/types/models";
 
 export interface ProjectPayload {
   titleEn: string;
   titleAr: string;
   descriptionEn: string;
   descriptionAr: string;
-  categoryId: number;
+  categoryEn: string;
+  categoryAr: string;
   imageId?: number;
   status?: boolean;
-}
-
-export interface ProjectCategoryPayload {
-  nameEn: string;
-  nameAr: string;
 }
 
 export const projectsApi = {
@@ -24,13 +20,4 @@ export const projectsApi = {
   update: (id: number, payload: Partial<ProjectPayload>) =>
     api.put<Project>(`/projects/${id}`, payload).then((r) => r.data),
   remove: (id: number) => api.delete(`/projects/${id}`).then((r) => r.data),
-};
-
-export const projectCategoriesApi = {
-  list: () => api.get<ProjectCategory[]>("/project-categories").then((r) => r.data),
-  create: (payload: ProjectCategoryPayload) =>
-    api.post<ProjectCategory>("/project-categories", payload).then((r) => r.data),
-  update: (id: number, payload: Partial<ProjectCategoryPayload>) =>
-    api.put<ProjectCategory>(`/project-categories/${id}`, payload).then((r) => r.data),
-  remove: (id: number) => api.delete(`/project-categories/${id}`).then((r) => r.data),
 };

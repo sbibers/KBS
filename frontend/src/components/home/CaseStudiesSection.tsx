@@ -40,9 +40,7 @@ export const CaseStudiesSection = () => {
           projects.map((project, index) => {
             const title = pick(project.titleEn, project.titleAr, i18n.language);
             const description = pick(project.descriptionEn, project.descriptionAr, i18n.language);
-            const category = project.category
-              ? pick(project.category.nameEn, project.category.nameAr, i18n.language)
-              : null;
+            const category = pick(project.categoryEn, project.categoryAr, i18n.language);
             const image = assetUrl(project.image?.url) ?? fallbackImages[index % fallbackImages.length];
 
             return (

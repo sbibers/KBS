@@ -1,0 +1,46 @@
+# Operational overlay for production. Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Secrets still come from the same root .env mechanism as the base file --
+# only real values differ per host. This file only changes *operational*
+# behavior, not how config is sourced (deliberately, to avoid Compose's
+# per-key `environment` merge rules silently keeping dev values alive if a
+# secrets-loading mechanism were swapped between files instead).
+#
+# Note on merging: Compose *concatenates* list-type keys (ports, volumes,
+# environment's list form, ...) across -f files by default -- it does not
+# replace them. Where this file needs to actually clear a base-file list
+# value rather than add to it, it uses the `!reset` tag explicitly.
+services:
+  postgres:
+    # `ports` is a list-type key -- Compose concatenates list keys across
+    # `-f` files by default, so a plain `ports: []` override contributes
+    # nothing and the base file's 5433 mapping would still leak through.
+    # `!reset` is the Compose-spec tag that actually clears it.
+    ports: !reset [] # clears the dev-only host port publish from the base file
+
+  backend:
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  frontend:
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M

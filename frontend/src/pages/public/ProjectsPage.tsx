@@ -2,14 +2,15 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { projectsApi, projectCategoriesApi } from "@/api/projects.api";
+import { projectsApi } from "@/api/projects.api";
 import { Section } from "@/components/ui/Section";
 import { HeroBanner } from "@/components/shared/HeroBanner";
 import { CTASection } from "@/components/shared/CTASection";
 import { StatisticsSection } from "@/components/shared/StatisticsSection";
 import { Button } from "@/components/ui/Button";
-import { StaggerGroup, FadeIn } from "@/components/animation/FadeIn";
+import { FadeIn, staggerContainer } from "@/components/animation/FadeIn";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { SkeletonGrid, ErrorState, EmptyState } from "@/components/ui/States";
 import { pick } from "@/utils/localized";
@@ -20,22 +21,30 @@ import { useSeo } from "@/hooks/useSeo";
 export const ProjectsPage = () => {
   const { t, i18n } = useTranslation();
   useSeo(t("projects.title"), t("projects.subtitle"));
-  const [activeCategory, setActiveCategory] = useState<number | "all">("all");
+  const [activeCategory, setActiveCategory] = useState<string | "all">("all");
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["projects"],
     queryFn: projectsApi.list,
   });
 
-  const { data: categories } = useQuery({
-    queryKey: ["project-categories"],
-    queryFn: projectCategoriesApi.list,
-  });
+  // Categories are free text on each project now (no managed list to fetch)
+  // -- the filter chips are just the distinct values present in the data.
+  const categories = useMemo(() => {
+    if (!data) return [];
+    const seen = new Map<string, { categoryEn: string; categoryAr: string }>();
+    for (const project of data) {
+      if (!seen.has(project.categoryEn)) {
+        seen.set(project.categoryEn, { categoryEn: project.categoryEn, categoryAr: project.categoryAr });
+      }
+    }
+    return Array.from(seen.values());
+  }, [data]);
 
   const filtered = useMemo(() => {
     if (!data) return [];
     if (activeCategory === "all") return data;
-    return data.filter((project) => project.categoryId === activeCategory);
+    return data.filter((project) => project.categoryEn === activeCategory);
   }, [data, activeCategory]);
 
   return (
@@ -79,16 +88,16 @@ export const ProjectsPage = () => {
             </button>
             {categories.map((cat) => (
               <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
+                key={cat.categoryEn}
+                onClick={() => setActiveCategory(cat.categoryEn)}
                 className={cn(
                   "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
-                  activeCategory === cat.id
+                  activeCategory === cat.categoryEn
                     ? "bg-space-900 text-white"
                     : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-high"
                 )}
               >
-                {pick(cat.nameEn, cat.nameAr, i18n.language)}
+                {pick(cat.categoryEn, cat.categoryAr, i18n.language)}
               </button>
             ))}
           </div>
@@ -98,11 +107,21 @@ export const ProjectsPage = () => {
         {isError && <ErrorState onRetry={() => refetch()} />}
         {!isLoading && !isError && filtered.length === 0 && <EmptyState />}
         {!isLoading && !isError && filtered.length > 0 && (
-          <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          // `key={activeCategory}` remounts this grid on every filter change,
+          // so `animate="visible"` (mount-triggered) reliably reveals the new
+          // set of cards every time -- see the comment below for why a plain
+          // `StaggerGroup` (whileInView + viewport once:true) doesn't.
+          <motion.div
+            key={activeCategory}
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {filtered.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
-          </StaggerGroup>
+          </motion.div>
         )}
       </Section>
 

@@ -36,17 +36,10 @@ export interface Service {
   updatedAt: string;
 }
 
-export interface ProjectCategory {
-  id: number;
-  nameEn: string;
-  nameAr: string;
-  createdAt: string;
-}
-
 export interface Project {
   id: number;
-  categoryId: number;
-  category?: ProjectCategory;
+  categoryEn: string;
+  categoryAr: string;
   titleEn: string;
   titleAr: string;
   descriptionEn: string;

@@ -13,6 +13,7 @@ import {
   ScrollText,
   LogOut,
   ExternalLink,
+  KeyRound,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import { useAuth } from "@/context/AuthContext";
@@ -28,6 +29,7 @@ const items = [
   { to: "/admin/messages", key: "messages", icon: Mail },
   { to: "/admin/images", key: "images", icon: ImageIcon },
   { to: "/admin/settings", key: "settings", icon: SettingsIcon },
+  { to: "/admin/security", key: "security", icon: KeyRound },
   { to: "/admin/audit-logs", key: "auditLogs", icon: ScrollText },
 ];
 

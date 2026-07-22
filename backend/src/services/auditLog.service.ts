@@ -13,7 +13,8 @@ export type AuditEntity =
     | "SECTION"
     | "SETTINGS"
     | "MESSAGE"
-    | "STATISTIC";
+    | "STATISTIC"
+    | "ADMIN";
 
 
 export const createAuditLog = async (

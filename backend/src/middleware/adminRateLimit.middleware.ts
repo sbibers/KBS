@@ -16,3 +16,17 @@ export const adminWriteLimiter = rateLimit({
         message: "Too many requests. Try again later."
     }
 });
+
+// Tighter than adminWriteLimiter: this endpoint lets a caller repeatedly
+// guess `currentPassword` against a live bcrypt.compare(), so it gets
+// login-strength limits rather than the generic write-route allowance.
+export const changePasswordLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    keyGenerator: (req: Request) => `admin:${req.admin!.id}:change-password`,
+    message: {
+        message: "Too many password change attempts. Try again later."
+    }
+});

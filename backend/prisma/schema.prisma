@@ -81,25 +81,13 @@ model Service {
 }
 
 // ======================
-// PROJECT CATEGORIES
-// ======================
-
-model ProjectCategory {
-  id        Int      @id @default(autoincrement())
-  nameEn    String   @db.VarChar(100)
-  nameAr    String   @db.VarChar(100)
-  createdAt DateTime @default(now())
-
-  projects Project[]
-}
-
-// ======================
 // PROJECTS
 // ======================
 
 model Project {
   id            Int      @id @default(autoincrement())
-  categoryId    Int
+  categoryEn    String   @db.VarChar(100)
+  categoryAr    String   @db.VarChar(100)
   titleEn       String   @db.VarChar(255)
   titleAr       String   @db.VarChar(255)
   descriptionEn String
@@ -109,8 +97,7 @@ model Project {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  category ProjectCategory @relation(fields: [categoryId], references: [id])
-  image    Image?          @relation(fields: [imageId], references: [id])
+  image Image? @relation(fields: [imageId], references: [id])
 }
 
 // ======================

@@ -5,6 +5,12 @@
   "main": "index.js",
   "scripts": {
     "dev": "ts-node-dev src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "seed": "ts-node src/scripts/seedAdmin.ts",
+    "reoptimize-images": "ts-node src/scripts/reoptimizeImages.ts",
     "test": "jest"
   },
   "keywords": [],
@@ -20,6 +26,7 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.2.0",
     "prisma": "^6.19.3",
+    "sharp": "^0.35.3",
     "zod": "^4.4.3"
   },
   "devDependencies": {

@@ -8,7 +8,7 @@ import cors from "cors";
 
 import authRoutes from "./routes/auth/auth.routes";
 import serviceRoutes from "./routes/service/service.routes";
-import { projectRouter, projectCategoryRouter } from "./routes/project/project.routes";
+import projectRoutes from "./routes/project/project.routes";
 import newsRoutes from "./routes/news/news.routes";
 import jobRoutes from "./routes/job/job.routes";
 import applicationRoutes from "./routes/application/application.routes";
@@ -56,12 +56,7 @@ app.use(
 // Projects (Website Content)
 app.use(
     "/api/projects",
-    projectRouter
-);
-
-app.use(
-    "/api/project-categories",
-    projectCategoryRouter
+    projectRoutes
 );
 
 
