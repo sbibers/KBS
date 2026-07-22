@@ -12,6 +12,8 @@ afterAll(async () => {
 });
 
 const projectBody = () => ({
+    categoryEn: "Software",
+    categoryAr: "برمجيات",
     titleEn: "RBAC Test Project",
     titleAr: "مشروع اختبار",
     descriptionEn: "desc",
@@ -44,14 +46,10 @@ describe("RBAC on a correctly-guarded route (POST /api/projects)", () => {
     it("allows SUPER_ADMIN through", async () => {
         const { token } = await createSuperAdmin();
 
-        const category = await prisma.projectCategory.create({
-            data: { nameEn: "Software", nameAr: "برمجيات" }
-        });
-
         const res = await request(app)
             .post("/api/projects")
             .set("Authorization", `Bearer ${token}`)
-            .send({ ...projectBody(), categoryId: category.id });
+            .send(projectBody());
 
         expect(res.status).toBe(201);
     });
