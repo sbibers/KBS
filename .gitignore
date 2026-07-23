@@ -5,3 +5,7 @@ build/
 uploads/
 *.log
 .claude/
+
+# Cloudflare Origin Certificates – generated per-server, never committed
+nginx/certs/*.crt
+nginx/certs/*.key

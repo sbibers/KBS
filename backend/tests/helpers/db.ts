@@ -26,7 +26,6 @@ export const resetDatabase = async () => {
         prisma.project.deleteMany(),
         prisma.service.deleteMany(),
         prisma.job.deleteMany(),
-        prisma.projectCategory.deleteMany(),
         prisma.image.deleteMany(),
         prisma.admin.deleteMany(),
         prisma.role.deleteMany()

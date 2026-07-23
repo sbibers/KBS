@@ -115,7 +115,7 @@ export const AdminMessagesPage = () => {
             </p>
             {viewTarget.phone && (
               <p>
-                <span className="font-semibold text-space-900">{t("contact.phone")}: </span>
+                <span className="font-semibold text-space-900">{t("admin.table.phone")}: </span>
                 {viewTarget.phone}
               </p>
             )}

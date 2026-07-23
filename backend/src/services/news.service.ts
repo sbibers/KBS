@@ -65,7 +65,10 @@ export const createNews = async (
 ) => {
 
     const news = await prisma.news.create({
-        data
+        data: {
+            ...data,
+            publishedAt: data.status === "PUBLISHED" ? new Date() : null
+        }
     });
 
     await createAuditLog(data.authorId, "CREATE", "NEWS", news.id);
@@ -92,11 +95,20 @@ export const updateNews = async (
         throw new AppError("News not found", 404);
     }
 
+    // publishedAt is stamped the first time an item goes PUBLISHED and then
+    // preserved across later edits/unpublish-republish cycles, matching
+    // standard CMS behavior of not resetting the original publish date.
     const updated = await prisma.news.update({
         where: {
             id
         },
-        data
+        data: {
+            ...data,
+            publishedAt:
+                data.status === "PUBLISHED" && !news.publishedAt
+                    ? new Date()
+                    : undefined
+        }
     });
 
     await createAuditLog(adminId, "UPDATE", "NEWS", updated.id);

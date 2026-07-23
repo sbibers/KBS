@@ -371,6 +371,7 @@
       "email": "Email",
       "job": "Job",
       "subject": "Subject",
+      "phone": "Phone",
       "value": "Value",
       "createdAt": "Created",
       "noRecords": "No records yet.",

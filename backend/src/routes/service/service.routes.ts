@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import {
     getAllServices,
+    getService,
     addService,
     editService,
     removeService

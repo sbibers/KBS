@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 
 import {
     getServices,
+    getServiceById,
     createService,
     updateService,
     deleteService
@@ -18,6 +19,22 @@ export const getAllServices = async (
     const services = await getServices(!!req.admin);
 
     res.json(services);
+
+};
+
+
+
+export const getService = async (
+    req:Request,
+    res:Response
+)=>{
+
+    const service = await getServiceById(
+        Number(req.params.id),
+        !!req.admin
+    );
+
+    res.json(service);
 
 };
 

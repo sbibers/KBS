@@ -14,17 +14,14 @@ afterAll(async () => {
 describe("Public content visibility (Projects)", () => {
 
     const seed = async () => {
-        const category = await prisma.projectCategory.create({
-            data: { nameEn: "Software", nameAr: "برمجيات" }
-        });
-
         const active = await prisma.project.create({
             data: {
                 titleEn: "Active Project",
                 titleAr: "مشروع نشط",
                 descriptionEn: "desc",
                 descriptionAr: "وصف",
-                categoryId: category.id,
+                categoryEn: "Software",
+                categoryAr: "برمجيات",
                 status: true
             }
         });
@@ -35,7 +32,8 @@ describe("Public content visibility (Projects)", () => {
                 titleAr: "مشروع غير نشط",
                 descriptionEn: "desc",
                 descriptionAr: "وصف",
-                categoryId: category.id,
+                categoryEn: "Software",
+                categoryAr: "برمجيات",
                 status: false
             }
         });

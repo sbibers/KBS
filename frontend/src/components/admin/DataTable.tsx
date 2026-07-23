@@ -67,7 +67,7 @@ export function DataTable<T extends { id: number }>({
                         <button
                           onClick={() => onEdit(row)}
                           className="rounded-lg p-2 text-space-800/50 hover:bg-green-50 hover:text-green-600"
-                          aria-label="Edit"
+                          aria-label={t("common.edit")}
                         >
                           <Pencil size={15} />
                         </button>
@@ -76,7 +76,7 @@ export function DataTable<T extends { id: number }>({
                         <button
                           onClick={() => onDelete(row)}
                           className="rounded-lg p-2 text-space-800/50 hover:bg-red-50 hover:text-red-600"
-                          aria-label="Delete"
+                          aria-label={t("common.delete")}
                         >
                           <Trash2 size={15} />
                         </button>

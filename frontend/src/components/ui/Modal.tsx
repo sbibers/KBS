@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -12,6 +12,15 @@ interface ModalProps {
 }
 
 export const Modal = ({ open, title, onClose, children, maxWidth = "max-w-lg" }: ModalProps) => {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
   return createPortal(
     <AnimatePresence>
       {open && (
@@ -28,6 +37,9 @@ export const Modal = ({ open, title, onClose, children, maxWidth = "max-w-lg" }:
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
             className={`w-full ${maxWidth} rounded-2xl bg-white p-6 shadow-premium sm:p-7`}
           >
             <div className="mb-5 flex items-center justify-between">

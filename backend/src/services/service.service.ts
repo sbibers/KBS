@@ -22,6 +22,30 @@ export const getServices = async (
 
 
 
+export const getServiceById = async (
+    id: number,
+    includeInactive: boolean
+) => {
+
+    const service = await prisma.service.findUnique({
+        where: {
+            id
+        },
+        include: {
+            image: true
+        }
+    });
+
+    if (!service || (!includeInactive && !service.status)) {
+        throw new AppError("Service not found", 404);
+    }
+
+    return service;
+
+};
+
+
+
 export const createService = async (
     data: Prisma.ServiceUncheckedCreateInput,
     adminId: number
@@ -44,6 +68,16 @@ export const updateService = async (
     data: Prisma.ServiceUncheckedUpdateInput,
     adminId: number
 ) => {
+
+    const existing = await prisma.service.findUnique({
+        where: {
+            id
+        }
+    });
+
+    if (!existing) {
+        throw new AppError("Service not found", 404);
+    }
 
     const service = await prisma.service.update({
         where:{

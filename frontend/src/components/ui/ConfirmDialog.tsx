@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Button } from "./Button";
@@ -23,6 +24,15 @@ export const ConfirmDialog = ({
 }: ConfirmDialogProps) => {
   const { t } = useTranslation();
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCancel();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onCancel]);
+
   return (
     <AnimatePresence>
       {open && (
@@ -39,9 +49,12 @@ export const ConfirmDialog = ({
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="confirm-dialog-title"
             className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-premium"
           >
-            <h3 className="text-lg font-bold text-space-900">
+            <h3 id="confirm-dialog-title" className="text-lg font-bold text-space-900">
               {title ?? t("common.confirmDeleteTitle")}
             </h3>
             <p className="mt-2 text-sm text-space-800/70">{body ?? t("common.confirmDeleteBody")}</p>

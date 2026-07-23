@@ -5,9 +5,9 @@ import { ArrowLeft, ArrowRight, FolderKanban } from "lucide-react";
 import { projectsApi } from "@/api/projects.api";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
-import { LoadingState } from "@/components/ui/States";
+import { LoadingState, ErrorState } from "@/components/ui/States";
 import { Badge } from "@/components/ui/Card";
-import { assetUrl } from "@/api/axios";
+import { assetUrl, type ApiErrorShape } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { useSeo } from "@/hooks/useSeo";
 
@@ -18,7 +18,7 @@ export const ProjectDetailPage = () => {
   const BackIcon = isRtl ? ArrowRight : ArrowLeft;
   const projectId = Number(id);
 
-  const { data: project, isLoading, isError } = useQuery({
+  const { data: project, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["project", projectId],
     queryFn: () => projectsApi.get(projectId),
     retry: false,
@@ -28,7 +28,10 @@ export const ProjectDetailPage = () => {
   useSeo(title || t("projects.title"));
 
   if (isLoading) return <div className="pt-32 sm:pt-40"><LoadingState /></div>;
-  if (isError || !project) {
+  if (isError && (error as ApiErrorShape)?.status !== 404) {
+    return <div className="pt-32 sm:pt-40"><ErrorState onRetry={() => refetch()} /></div>;
+  }
+  if (!project) {
     return (
       <Section className="bg-surface pt-32 text-center sm:pt-40">
         <p className="text-on-surface-variant">{t("projects.detailNotFound")}</p>

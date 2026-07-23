@@ -7,7 +7,10 @@ export const createApplicationSchema = z.object({
     email: z.string().email(),
     phone: z.string().min(1),
     cvUrl: z.string().min(1),
-    message: z.string().min(1).optional()
+    message: z
+        .string()
+        .optional()
+        .transform((val) => (val && val.trim().length > 0 ? val.trim() : undefined))
 });
 
 export const updateApplicationStatusSchema = z.object({

@@ -5,9 +5,9 @@ import { ArrowLeft, ArrowRight, Newspaper } from "lucide-react";
 import { newsApi } from "@/api/news.api";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
-import { LoadingState } from "@/components/ui/States";
+import { LoadingState, ErrorState } from "@/components/ui/States";
 import { Badge } from "@/components/ui/Card";
-import { assetUrl } from "@/api/axios";
+import { assetUrl, type ApiErrorShape } from "@/api/axios";
 import { pick, formatDate } from "@/utils/localized";
 import { useSeo } from "@/hooks/useSeo";
 
@@ -18,7 +18,7 @@ export const NewsDetailPage = () => {
   const BackIcon = isRtl ? ArrowRight : ArrowLeft;
   const newsId = Number(id);
 
-  const { data: news, isLoading, isError } = useQuery({
+  const { data: news, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["news", newsId],
     queryFn: () => newsApi.get(newsId),
     retry: false,
@@ -28,7 +28,10 @@ export const NewsDetailPage = () => {
   useSeo(title || t("news.title"));
 
   if (isLoading) return <div className="pt-32 sm:pt-40"><LoadingState /></div>;
-  if (isError || !news) {
+  if (isError && (error as ApiErrorShape)?.status !== 404) {
+    return <div className="pt-32 sm:pt-40"><ErrorState onRetry={() => refetch()} /></div>;
+  }
+  if (!news) {
     return (
       <Section className="bg-surface pt-32 text-center sm:pt-40">
         <p className="text-on-surface-variant">{t("news.detailNotFound")}</p>

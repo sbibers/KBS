@@ -27,8 +27,16 @@ export const FieldWrapper = ({
       </label>
     )}
     {children}
-    {hint && !error && <span className="text-xs text-space-800/50">{hint}</span>}
-    {error && <span className="text-xs font-medium text-red-600">{error}</span>}
+    {hint && !error && (
+      <span id={htmlFor ? `${htmlFor}-hint` : undefined} className="text-xs text-space-800/50">
+        {hint}
+      </span>
+    )}
+    {error && (
+      <span id={htmlFor ? `${htmlFor}-error` : undefined} className="text-xs font-medium text-red-600" role="alert">
+        {error}
+      </span>
+    )}
   </div>
 );
 
@@ -53,6 +61,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             id={fieldId}
+            aria-invalid={!!error}
+            aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
             className={cn(
               baseFieldClasses,
               error ? "border-red-400" : "border-space-800/12",
@@ -86,6 +96,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={fieldId}
           rows={rows}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
           className={cn(baseFieldClasses, "resize-y", error ? "border-red-400" : "border-space-800/12", className)}
           {...rest}
         />
@@ -109,6 +121,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         <select
           ref={ref}
           id={fieldId}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
           className={cn(baseFieldClasses, "appearance-none", error ? "border-red-400" : "border-space-800/12", className)}
           {...rest}
         >

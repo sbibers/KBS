@@ -30,6 +30,39 @@ describe("Messages", () => {
         expect(stored).not.toBeNull();
     });
 
+    it("accepts a message with no phone field at all", async () => {
+        const res = await request(app)
+            .post("/api/messages")
+            .send({
+                name: "No Phone",
+                email: "nophone@test.com",
+                subject: "Hello",
+                message: "This is a test message."
+            });
+
+        expect(res.status).toBe(201);
+
+        const stored = await prisma.message.findFirst({ where: { email: "nophone@test.com" } });
+        expect(stored?.phone).toBeNull();
+    });
+
+    it("accepts a message with an empty string phone", async () => {
+        const res = await request(app)
+            .post("/api/messages")
+            .send({
+                name: "Empty Phone",
+                email: "emptyphone@test.com",
+                phone: "",
+                subject: "Hello",
+                message: "This is a test message."
+            });
+
+        expect(res.status).toBe(201);
+
+        const stored = await prisma.message.findFirst({ where: { email: "emptyphone@test.com" } });
+        expect(stored?.phone).toBeNull();
+    });
+
     it("blocks an anonymous user from listing messages", async () => {
         const res = await request(app).get("/api/messages");
         expect(res.status).toBe(401);

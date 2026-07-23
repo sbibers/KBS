@@ -24,6 +24,16 @@ import { notFoundHandler, errorHandler } from "./middleware/error.middleware";
 
 const app = express();
 
+// Trust the first proxy hop (nginx) so that express-rate-limit and any other
+// IP-based logic reads the real client IP from X-Forwarded-For rather than
+// nginx's internal container address.  The TRUST_PROXY env var lets the
+// docker-compose production overlay enable this without touching source code
+// (defaults to 1 = trust one hop, which is correct behind a single nginx).
+const trustProxyHops = Number(process.env.TRUST_PROXY ?? 0);
+if (trustProxyHops > 0) {
+    app.set("trust proxy", trustProxyHops);
+}
+
 
 // Middlewares
 app.use(cors({

@@ -39,6 +39,59 @@ describe("Applications", () => {
         expect(stored).not.toBeNull();
     });
 
+    it("accepts an application with no message field at all", async () => {
+        const job = await prisma.job.create({
+            data: {
+                titleEn: "Backend Developer",
+                titleAr: "مطور خلفية",
+                descriptionEn: "desc",
+                descriptionAr: "وصف"
+            }
+        });
+
+        const res = await request(app)
+            .post("/api/applications")
+            .send({
+                jobId: job.id,
+                fullName: "No Message Applicant",
+                email: "nomessage@test.com",
+                phone: "123456789",
+                cvUrl: "https://example.com/cv.pdf"
+            });
+
+        expect(res.status).toBe(201);
+
+        const stored = await prisma.application.findFirst({ where: { email: "nomessage@test.com" } });
+        expect(stored?.message).toBeNull();
+    });
+
+    it("accepts an application with an empty string message", async () => {
+        const job = await prisma.job.create({
+            data: {
+                titleEn: "Backend Developer",
+                titleAr: "مطور خلفية",
+                descriptionEn: "desc",
+                descriptionAr: "وصف"
+            }
+        });
+
+        const res = await request(app)
+            .post("/api/applications")
+            .send({
+                jobId: job.id,
+                fullName: "Empty Message Applicant",
+                email: "emptymessage@test.com",
+                phone: "123456789",
+                cvUrl: "https://example.com/cv.pdf",
+                message: ""
+            });
+
+        expect(res.status).toBe(201);
+
+        const stored = await prisma.application.findFirst({ where: { email: "emptymessage@test.com" } });
+        expect(stored?.message).toBeNull();
+    });
+
     it("rejects a public submission against a non-existent job with 404", async () => {
         const res = await request(app)
             .post("/api/applications")
