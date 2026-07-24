@@ -44,6 +44,7 @@
     "success": "تم بنجاح",
     "requiredField": "هذا الحقل مطلوب",
     "invalidEmail": "أدخل بريدًا إلكترونيًا صحيحًا",
+    "invalidUrl": "أدخل رابطًا صالحًا",
     "search": "بحث",
     "language": "اللغة",
     "id": "الرقم",

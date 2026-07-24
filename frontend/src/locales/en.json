@@ -44,6 +44,7 @@
     "success": "Success",
     "requiredField": "This field is required",
     "invalidEmail": "Enter a valid email address",
+    "invalidUrl": "Enter a valid URL",
     "search": "Search",
     "language": "Language",
     "id": "ID",

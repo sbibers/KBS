@@ -26,6 +26,13 @@ router.get(
 );
 
 
+router.get(
+    "/:id",
+    optionalAuthenticate,
+    getService
+);
+
+
 // Admin only
 
 router.post(

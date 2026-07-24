@@ -92,6 +92,30 @@ describe("Applications", () => {
         expect(stored?.message).toBeNull();
     });
 
+    it("rejects an invalid cvUrl with 400", async () => {
+        const job = await prisma.job.create({
+            data: {
+                titleEn: "Backend Developer",
+                titleAr: "مطور خلفية",
+                descriptionEn: "desc",
+                descriptionAr: "وصف"
+            }
+        });
+
+        const res = await request(app)
+            .post("/api/applications")
+            .send({
+                jobId: job.id,
+                fullName: "Applicant Name",
+                email: "applicant@test.com",
+                phone: "123456789",
+                cvUrl: "not-a-valid-url"
+            });
+
+        expect(res.status).toBe(400);
+        expect(res.body.message).toContain("CV URL must be a valid URL");
+    });
+
     it("rejects a public submission against a non-existent job with 404", async () => {
         const res = await request(app)
             .post("/api/applications")

@@ -25,7 +25,7 @@ const buildSchema = (t: (key: string) => string) =>
     cvUrl: z
       .string()
       .min(1, t("common.requiredField"))
-      .url(t("common.invalidEmail")),
+      .url(t("common.invalidUrl")),
     message: z.string().optional(),
   });
 

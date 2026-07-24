@@ -3,7 +3,6 @@ import type { ImageRecord } from "@/types/models";
 
 export const imagesApi = {
   list: () => api.get<ImageRecord[]>("/images").then((r) => r.data),
-  get: (id: number) => api.get<ImageRecord>(`/images/${id}`).then((r) => r.data),
 
   upload: (file: File, onProgress?: (percent: number) => void) => {
     const form = new FormData();

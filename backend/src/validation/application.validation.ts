@@ -6,7 +6,7 @@ export const createApplicationSchema = z.object({
     fullName: z.string().min(1),
     email: z.string().email(),
     phone: z.string().min(1),
-    cvUrl: z.string().min(1),
+    cvUrl: z.string().url("CV URL must be a valid URL"),
     message: z
         .string()
         .optional()

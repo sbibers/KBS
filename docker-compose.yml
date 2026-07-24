@@ -33,6 +33,8 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       JWT_SECRET: ${JWT_SECRET}
       FRONTEND_URL: ${FRONTEND_URL}
+      # Backend is always reached via the frontend nginx proxy in Docker.
+      TRUST_PROXY: "1"
     volumes:
       - backend_uploads:/app/uploads
     healthcheck:

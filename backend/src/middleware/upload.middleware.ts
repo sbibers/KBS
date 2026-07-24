@@ -22,7 +22,7 @@ const storage = multer.diskStorage({
         cb(null, UPLOAD_DIR);
     },
     filename: (req, file, cb) => {
-        const ext = path.extname(file.originalname).toLowerCase();
+        const ext = path.extname(path.basename(file.originalname)).toLowerCase();
         cb(null, `${crypto.randomUUID()}${ext}`);
     }
 });
@@ -34,9 +34,13 @@ const fileFilter = (
     cb: multer.FileFilterCallback
 ) => {
 
-    const ext = path.extname(file.originalname).toLowerCase();
+    const basename = path.basename(file.originalname);
+    const ext = path.extname(basename).toLowerCase();
 
     if (
+        file.originalname.includes("..") ||
+        file.originalname.includes("/") ||
+        file.originalname.includes("\\") ||
         !ALLOWED_IMAGE_MIME_TYPES.includes(file.mimetype) ||
         !ALLOWED_IMAGE_EXTENSIONS.includes(ext)
     ) {

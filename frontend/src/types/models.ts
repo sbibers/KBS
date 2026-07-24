@@ -1,18 +1,3 @@
-export interface Role {
-  id: number;
-  name: string;
-  createdAt: string;
-}
-
-export interface Admin {
-  id: number;
-  name: string;
-  email: string;
-  createdAt?: string;
-  updatedAt?: string;
-  role?: Role;
-}
-
 export interface ImageRecord {
   id: number;
   filename: string;
@@ -126,19 +111,6 @@ export interface Settings {
   linkedin: string | null;
   facebook: string | null;
   instagram: string | null;
-  updatedAt: string;
-}
-
-export interface Section {
-  id: number;
-  name: string;
-  titleEn: string;
-  titleAr: string;
-  contentEn: string;
-  contentAr: string;
-  imageId: number | null;
-  image?: ImageRecord | null;
-  status: boolean;
   updatedAt: string;
 }
 

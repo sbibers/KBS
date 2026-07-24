@@ -1,20 +1,41 @@
 import dotenv from "dotenv";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const requiredEnvVars = [
     "DATABASE_URL",
-    "JWT_SECRET"
+    "JWT_SECRET",
+    "PORT",
+    "FRONTEND_URL",
+    "NODE_ENV"
 ] as const;
 
-for (const key of requiredEnvVars) {
-    if (!process.env[key]) {
+function requireNonEmptyEnv(key: string): string {
+    const value = process.env[key];
+
+    if (value === undefined || value.trim() === "") {
         throw new Error(`Missing required environment variable: ${key}`);
     }
+
+    return value.trim();
 }
 
-const NODE_ENV = process.env.NODE_ENV ?? "development";
-const JWT_SECRET = process.env.JWT_SECRET as string;
+for (const key of requiredEnvVars) {
+    requireNonEmptyEnv(key);
+}
+
+const NODE_ENV = requireNonEmptyEnv("NODE_ENV");
+const JWT_SECRET = requireNonEmptyEnv("JWT_SECRET");
+const FRONTEND_URL = requireNonEmptyEnv("FRONTEND_URL");
+
+const portRaw = requireNonEmptyEnv("PORT");
+const PORT = Number(portRaw);
+
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+    throw new Error(
+        `Invalid environment variable PORT: "${portRaw}" must be an integer between 1 and 65535`
+    );
+}
 
 if (NODE_ENV === "production" && JWT_SECRET.length < 32) {
     throw new Error(
@@ -22,16 +43,16 @@ if (NODE_ENV === "production" && JWT_SECRET.length < 32) {
     );
 }
 
-if (NODE_ENV !== "production" && JWT_SECRET.length < 32) {
-    console.warn(
-        "Warning: JWT_SECRET is shorter than the recommended 32 characters. This is only acceptable outside production."
+if (NODE_ENV === "production" && FRONTEND_URL.includes("*")) {
+    throw new Error(
+        "FRONTEND_URL must not contain wildcards in production"
     );
 }
 
 export const env = {
     NODE_ENV,
-    DATABASE_URL: process.env.DATABASE_URL as string,
+    DATABASE_URL: requireNonEmptyEnv("DATABASE_URL"),
     JWT_SECRET,
-    FRONTEND_URL: process.env.FRONTEND_URL ?? "http://localhost:3000",
-    PORT: process.env.PORT ? Number(process.env.PORT) : 5000
+    FRONTEND_URL,
+    PORT
 };

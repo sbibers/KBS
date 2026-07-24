@@ -5,6 +5,7 @@ import { env } from "./config/env";
 import path from "path";
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
 
 import authRoutes from "./routes/auth/auth.routes";
 import serviceRoutes from "./routes/service/service.routes";
@@ -18,7 +19,6 @@ import settingsRoutes from "./routes/settings/settings.routes";
 import messageRoutes from "./routes/message/message.routes";
 import statisticsRoutes from "./routes/statistics/statistics.routes";
 import auditLogRoutes from "./routes/auditLog/auditLog.routes";
-import { authenticate } from "./middleware/auth.middleware";
 import { notFoundHandler, errorHandler } from "./middleware/error.middleware";
 
 
@@ -36,8 +36,16 @@ if (trustProxyHops > 0) {
 
 
 // Middlewares
+app.use(helmet({
+    // Uploaded images may be loaded from a different origin during local dev
+    // (e.g. Vite on :5173, API on :5000). Same-origin in production via nginx.
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+    // JSON API only; default CSP adds no value and can interfere with proxies.
+    contentSecurityPolicy: false
+}));
 app.use(cors({
-    origin: env.FRONTEND_URL
+    origin: env.FRONTEND_URL,
+    credentials: true
 }));
 app.use(express.json());
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads"), {
@@ -130,24 +138,6 @@ app.use(
 app.use(
     "/api/audit-logs",
     auditLogRoutes
-);
-
-
-// ======================
-// Protected Admin Routes
-// ======================
-
-app.get(
-    "/api/admin/test",
-    authenticate,
-    (req, res) => {
-
-        res.json({
-            message: "You are authenticated",
-            admin: req.admin
-        });
-
-    }
 );
 
 

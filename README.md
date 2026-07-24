@@ -1,137 +1,232 @@
-# KBS — Khalil A. Business Solutions Enterprise
+# KBS Website
 
-Content management system and public website for KBS: a public marketing site (services, projects, news, careers, contact) backed by an admin dashboard for managing all of it.
+KBS (Khalil A. Business Solutions Enterprise) is a bilingual public company website and content-management system. The public site presents services, projects, news, careers, and contact information. The protected admin dashboard manages that content and operational submissions.
 
-## Tech stack
+## Technology Stack
 
-**Backend** — `backend/`
-- Express 5 + TypeScript
-- Prisma ORM + PostgreSQL
-- JWT auth, bcrypt password hashing, multer + sharp for image uploads/optimization
-- Jest + Supertest for tests
+### Frontend
 
-**Frontend** — `frontend/`
-- React 19 + TypeScript + Vite
-- Tailwind CSS 4
-- React Router, TanStack Query, React Hook Form + Zod
-- i18next (English/Arabic, including RTL)
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- React Hook Form and Zod
+- i18next for English/Arabic and RTL support
 
-## Folder structure
+### Backend
 
-```
+- Node.js
+- Express
+- TypeScript
+- Prisma ORM
+- PostgreSQL
+- JWT authentication
+- bcrypt password hashing
+- Helmet, CORS, rate limiting, Multer, and Sharp
+
+### Deployment
+
+- Docker and Docker Compose
+- Nginx for static frontend delivery and API/upload proxying
+- HTTPS through the production Nginx configuration and an origin certificate
+
+## Project Structure
+
+```text
 KBS/
-├── backend/
-│   ├── src/
-│   │   ├── controllers/    # request handlers, one folder per domain
-│   │   ├── routes/         # route definitions, one folder per domain
-│   │   ├── services/       # business logic / Prisma queries
-│   │   ├── validation/     # Zod schemas
-│   │   ├── middleware/     # auth, rate limiting, upload, error handling
-│   │   ├── scripts/        # one-off ops scripts (seed admin, reoptimize images)
-│   │   ├── config/         # env loading, Prisma client
-│   │   ├── app.ts          # Express app + route mounting
-│   │   └── server.ts       # entrypoint
-│   ├── prisma/              # schema + migrations
-│   ├── tests/                # Jest test suite
-│   ├── uploads/              # uploaded images (gitignored; a Docker volume in prod)
-│   ├── Dockerfile
-│   └── docker-entrypoint.sh  # runs `prisma migrate deploy` before starting the server
 ├── frontend/
-│   ├── src/
-│   │   ├── pages/public/    # public site pages
-│   │   ├── admin/pages/     # admin dashboard pages
-│   │   ├── components/      # ui/, layout/, sections/, home/, animation/, admin/
-│   │   ├── api/              # one file per backend resource (axios wrappers)
-│   │   ├── context/           # Auth + Toast React contexts
-│   │   ├── locales/            # en.json / ar.json
-│   │   └── App.tsx              # route table
-│   ├── public/assets/            # static images/video shipped as-is
+│   ├── src/              # React pages, admin dashboard, components, API clients
+│   ├── public/           # Favicon and static placeholder media
+│   ├── scripts/          # Frontend maintenance checks
 │   ├── Dockerfile
-│   └── nginx.conf                 # serves the build + proxies /api and /uploads
-├── docker-compose.yml               # postgres + backend + frontend
-├── docker-compose.prod.yml           # production overlay (see below)
-└── .env.example                       # Docker Compose-level config
+│   └── package.json
+├── backend/
+│   ├── src/              # Express app, routes, controllers, services, validation
+│   ├── prisma/           # Prisma schema and committed migrations
+│   ├── tests/            # Jest and Supertest test suite
+│   ├── scripts/          # Operational verification scripts
+│   ├── Dockerfile
+│   └── package.json
+├── nginx/                # Production/local HTTPS Nginx configurations and certs/
+├── docker-compose.yml    # Local Docker stack
+├── docker-compose.prod.yml
+├── docker-compose.local-https.yml
+├── DEPLOYMENT.md         # Production deployment runbook
+├── SECURITY_AUDIT.md     # Pre-launch security checklist
+└── .env.example          # Docker environment template; no real secrets
 ```
 
-## Environment variables
+Generated output, dependencies, uploads, local environment files, logs, and certificates are intentionally excluded from Git.
 
-| File | Variable | Used by | Notes |
-|---|---|---|---|
-| `.env` (root) | `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | `docker-compose.yml` | Also assembled into the backend's `DATABASE_URL` inside the compose file |
-| `.env` (root) | `JWT_SECRET` | backend (via compose) | Must be ≥ 32 characters — the backend refuses to start in production otherwise |
-| `.env` (root) | `FRONTEND_URL` | backend (via compose) | CORS allow-list origin |
-| `backend/.env` | `DATABASE_URL` | backend (non-Docker) | Full Postgres connection string |
-| `backend/.env` | `JWT_SECRET` | backend (non-Docker) | Same rule as above |
-| `backend/.env` | `PORT` | backend (non-Docker) | Defaults to `5000` |
-| `backend/.env` | `NODE_ENV` | backend (non-Docker) | `development` / `production` / `test` |
-| `backend/.env` | `FRONTEND_URL` | backend (non-Docker) | CORS allow-list origin |
-| `frontend/.env` | `VITE_API_URL` | frontend (non-Docker) | Baked in at build time by Vite |
-| `frontend/.env` | `VITE_ASSET_URL` | frontend (non-Docker) | Baked in at build time by Vite |
+## Development Setup
 
-Copy each `*.env.example` to `.env` in the same folder before running anything. In Docker, only the root `.env` is needed — `VITE_API_URL`/`VITE_ASSET_URL` are supplied as build args (defaulting to `/api` and empty, matching the nginx reverse-proxy setup) rather than read from `frontend/.env`.
+Requirements: Node.js 20 or newer and PostgreSQL, or Docker Desktop with Docker Compose.
 
-## Running locally (without Docker)
-
-Requires Node 20+ and a running PostgreSQL instance.
+### Frontend
 
 ```bash
-# Backend
-cd backend
-cp .env.example .env   # edit DATABASE_URL to point at your Postgres
-npm install
-npx prisma migrate deploy
-npm run seed             # creates the default admin (see below)
-npm run dev               # http://localhost:5000
-
-# Frontend (separate terminal)
 cd frontend
 cp .env.example .env
 npm install
-npm run dev                # http://localhost:5173
+npm run dev
 ```
 
-Run backend tests with `cd backend && npm test` (spins up against `backend/.env.test`, a dedicated test database — see that file for the safety rail preventing tests from ever touching your dev database).
+The frontend development server runs on `http://localhost:5173`.
 
-## Running with Docker
-
-Requires Docker + Docker Compose.
+### Backend
 
 ```bash
-cp .env.example .env   # edit POSTGRES_PASSWORD and JWT_SECRET at minimum
+cd backend
+cp .env.example .env
+npm install
+npx prisma migrate deploy
+npm run seed
+npm run dev
+```
+
+The backend development server runs on `http://localhost:5000`.
+
+The backend requires PostgreSQL. Set `DATABASE_URL`, `JWT_SECRET`, `PORT`, `NODE_ENV`, and `FRONTEND_URL` in `backend/.env`.
+
+### Tests
+
+Local backend tests require a separate database whose name contains `test`:
+
+```bash
+cd backend
+cp .env.test.example .env.test
+# edit DATABASE_URL if necessary
+npm test
+```
+
+The test bootstrap refuses to run when a test database cannot be identified. CI supplies its test environment through workflow variables.
+
+### Production builds
+
+```bash
+cd frontend
+npm run build
+
+cd ../backend
+npm run build
+```
+
+## Production Deployment
+
+Create the root environment file from the template and replace every placeholder with deployment-specific values:
+
+```bash
+cp .env.example .env
+```
+
+For a standard Docker stack:
+
+```bash
 docker compose up -d --build
 ```
 
-This starts three containers: `postgres`, `backend` (runs `prisma migrate deploy` automatically on startup, then serves the API on an internal-only port), and `frontend` (nginx, published on `http://localhost`, serving the built app and reverse-proxying `/api` and `/uploads` to `backend`). Only the frontend's port 80 and Postgres's port 5433 (mapped from the container's 5432, to avoid colliding with a locally-installed Postgres — for local DB access via psql/DBeaver) are published to the host.
-
-Seed the default admin once the stack is up:
-
-```bash
-docker compose exec backend node dist/scripts/seedAdmin.js
-```
-
-> **Change the default admin password immediately.** The seed script creates `admin@kbs.com` / `Admin123!` — fine for local development, not acceptable to leave in place anywhere reachable from the internet.
-
-Useful commands:
-
-```bash
-docker compose logs -f backend      # tail backend logs (migration output included)
-docker compose exec backend sh      # shell into the backend container
-docker compose down                 # stop (uploads/DB data persist in named volumes)
-docker compose down -v              # stop and wipe volumes (destroys DB data + uploads)
-```
-
-## Deployment
-
-For production, layer the operational overlay on top of the base compose file:
+For production, use the production overlay:
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 ```
 
-`docker-compose.prod.yml` stops publishing Postgres's port to the host, adds log rotation, and sets conservative CPU/memory limits on `backend`/`frontend`. Point the root `.env` on the production host at real secrets (a strong `JWT_SECRET`, a strong `POSTGRES_PASSWORD`, and the real public `FRONTEND_URL`) — it is never committed to the repository.
+The production overlay seals the PostgreSQL host port, applies resource limits and log rotation, and mounts the HTTPS Nginx configuration. Place the origin certificate and private key in `nginx/certs/` on the deployment host before starting the production stack.
 
-Recommendations before going live:
-- Rotate the default admin password (see above) right after the first deploy.
-- Put a TLS-terminating reverse proxy (e.g. Caddy, or a managed load balancer) in front of the `frontend` container — nginx here only serves plain HTTP.
-- `frontend/public/assets/videos/hero-placeholder.mp4` is ~59MB; consider compressing it or serving it from a CDN/object storage rather than the app image if page-load time on the homepage matters.
-- Back up the `pgdata` and `backend_uploads` named volumes on whatever schedule matches your data-loss tolerance — neither is backed up automatically.
+After the backend is healthy, seed the initial administrator once:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml exec backend node dist/scripts/seedAdmin.js
+```
+
+Change the seeded administrator password immediately. See [DEPLOYMENT.md](./DEPLOYMENT.md) for DNS, Cloudflare, certificate, firewall, backup, update, and troubleshooting procedures.
+
+For local HTTPS testing with mkcert:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.local-https.yml up -d --build
+```
+
+Do not commit certificates, private keys, `.env` files, uploads, or build output.
+
+## Environment Variables
+
+### Docker Compose root `.env`
+
+- `POSTGRES_USER` — PostgreSQL username.
+- `POSTGRES_PASSWORD` — PostgreSQL password; use a strong deployment-specific value.
+- `POSTGRES_DB` — PostgreSQL database name.
+- `JWT_SECRET` — backend signing secret; production requires at least 32 characters.
+- `FRONTEND_URL` — public frontend origin used by the backend CORS policy.
+
+### Backend `backend/.env`
+
+- `DATABASE_URL`
+- `JWT_SECRET`
+- `PORT`
+- `NODE_ENV`
+- `FRONTEND_URL`
+
+### Frontend `frontend/.env`
+
+- `VITE_API_URL` — API base URL baked into the Vite build.
+- `VITE_ASSET_URL` — base URL for uploaded assets baked into the Vite build.
+
+Environment templates contain placeholders only. Never place production credentials in the repository.
+
+## API Overview
+
+The backend exposes JSON APIs under `/api`:
+
+- `/api/auth` — login, administrator creation, and password changes.
+- `/api/services`, `/api/projects`, `/api/news`, and `/api/statistics` — public content and protected content-management operations.
+- `/api/jobs` and `/api/applications` — careers and job applications.
+- `/api/messages` — contact submissions and admin message management.
+- `/api/images` — authenticated image-library uploads and management.
+- `/api/settings` — public site settings and protected updates.
+- `/api/sections` — managed website sections.
+- `/api/audit-logs` — protected system audit records.
+
+The frontend API clients use the same-origin `/api` path in Docker, where Nginx proxies requests to the backend container.
+
+## Database
+
+The Prisma schema is in `backend/prisma/schema.prisma`. Versioned migrations are committed under `backend/prisma/migrations/`.
+
+Apply committed migrations locally with:
+
+```bash
+cd backend
+npx prisma migrate deploy
+```
+
+The Docker backend entrypoint runs `prisma migrate deploy` before starting the compiled server. Do not edit an applied migration; create a new migration for schema changes.
+
+## Security
+
+- JWT authentication protects administrator sessions.
+- Role-based access control restricts privileged administrator operations.
+- Passwords are hashed with bcrypt.
+- Helmet, CORS, request validation, rate limiting, and upload restrictions are enabled.
+- Production traffic should use HTTPS through the production Nginx configuration.
+- Keep `JWT_SECRET`, database credentials, origin private keys, and administrator credentials outside Git.
+- Back up the PostgreSQL and uploads Docker volumes according to the business recovery requirements.
+
+Review [SECURITY_AUDIT.md](./SECURITY_AUDIT.md) before launch.
+
+## Useful Commands
+
+```bash
+# Follow backend logs
+docker compose logs -f backend
+
+# Stop the stack while preserving named volumes
+docker compose down
+
+# Remove the stack and its data volumes (destructive)
+docker compose down -v
+
+# Check the live stack end to end
+node backend/scripts/e2e-verification.mjs
+```

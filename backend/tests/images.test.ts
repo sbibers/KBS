@@ -61,4 +61,19 @@ describe("Image uploads", () => {
         expect(res.status).toBe(401);
     });
 
+    it("stores uploads with sanitized random filenames", async () => {
+        const { token } = await createSuperAdmin();
+
+        const res = await request(app)
+            .post("/api/images")
+            .set("Authorization", `Bearer ${token}`)
+            .attach("image", Buffer.from("fake-png-bytes"), "test.png");
+
+        expect(res.status).toBe(201);
+        expect(res.body.filename).toMatch(
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.png$/
+        );
+        expect(res.body.filename).not.toContain("..");
+    });
+
 });

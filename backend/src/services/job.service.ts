@@ -103,6 +103,17 @@ export const deleteJob = async (
         throw new AppError("Job not found", 404);
     }
 
+    const applicationCount = await prisma.application.count({
+        where: { jobId: id }
+    });
+
+    if (applicationCount > 0) {
+        throw new AppError(
+            "Cannot delete job: it still has submitted applications",
+            409
+        );
+    }
+
     await prisma.job.delete({
         where: {
             id
