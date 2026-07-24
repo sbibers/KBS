@@ -57,6 +57,19 @@ app.use("/uploads", express.static(path.join(process.cwd(), "uploads"), {
 // Public Routes
 // ======================
 
+// Health check
+app.get(
+    "/api/health",
+    (req, res) => {
+        res.json({
+            status: "ok",
+            service: "kbs-backend",
+            timestamp: new Date().toISOString()
+        });
+    }
+);
+
+
 // Authentication
 app.use(
     "/api/auth",

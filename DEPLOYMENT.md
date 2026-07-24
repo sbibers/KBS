@@ -164,8 +164,8 @@ kbs-frontend-1       running         0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp
 curl -L https://yourdomain.com
 
 # API health check
-curl https://yourdomain.com/api/
-# Expected: {"message":"KBS API is running"}
+curl https://yourdomain.com/api/health
+# Expected: {"status":"ok","service":"kbs-backend","timestamp":"<ISO timestamp>"}
 
 # HTTP redirects to HTTPS (should see 301)
 curl -I http://yourdomain.com
