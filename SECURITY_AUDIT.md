@@ -12,10 +12,10 @@ The following values exist in committed files or dev `.env` and **must be replac
 
 | Secret | Location | Action |
 |---|---|---|
-| `POSTGRES_PASSWORD=local_dev_password_123` | root `.env` | Generate a new strong password (≥ 20 random chars) |
-| `JWT_SECRET=docker_verification_secret_key_...` | root `.env` | Generate a new 64-char random string |
-| `DATABASE_URL=postgresql://postgres:123456@...` | `backend/.env` | Dev only – Docker ignores this file, but rotate the `123456` credential to avoid reuse |
-| `JWT_SECRET=this-is-a-very-long-secret-key-...` | `backend/.env` | Dev only – never use this value in production |
+| `<local development PostgreSQL password>` | root `.env` | Generate a new strong password (≥ 20 random chars) |
+| `<local development JWT secret>` | root `.env` | Generate a new 64-char random string |
+| `<local development DATABASE_URL>` | `backend/.env` | Dev only – Docker ignores this file; never reuse its credential in production |
+| `<local development JWT secret>` | `backend/.env` | Dev only – never use this value in production |
 
 **Generate strong secrets:**
 ```bash

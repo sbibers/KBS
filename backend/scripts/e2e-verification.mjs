@@ -5,8 +5,12 @@
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost";
 const API = `${BASE}/api`;
 
-const ADMIN_EMAIL = "admin@kbs.com";
-const ADMIN_PASSWORD = "Admin123!";
+const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL;
+const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD;
+
+if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+    throw new Error("E2E_ADMIN_EMAIL and E2E_ADMIN_PASSWORD must be provided");
+}
 
 const results = { passed: [], failed: [] };
 
@@ -54,8 +58,10 @@ async function main() {
     }
 
     // --- Health ---
-    const health = await fetch(`${BASE}/api/../`).catch(() => null);
-    // nginx proxies / to frontend; backend health via direct isn't exposed - use login endpoint
+    const health = await fetch(`${BASE}/api/health`).catch(() => null);
+    if (health?.status === 200) pass("GET /api/health");
+    else fail("GET /api/health", `expected 200, got ${health?.status ?? "no response"}`);
+
     const loginBad = await req("POST", "/auth/login", { body: { email: "x", password: "y" } });
     if (loginBad.status === 401) pass("API auth endpoint reachable (401 for bad creds)");
     else fail("API auth endpoint", `expected 401, got ${loginBad.status}`);

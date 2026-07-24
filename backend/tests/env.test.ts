@@ -14,7 +14,7 @@ describe("Environment validation", () => {
     };
 
     const setValidEnv = () => {
-        process.env.DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/test";
+        process.env.DATABASE_URL = "postgresql://test-user:test-credential@localhost:5432/test";
         process.env.JWT_SECRET = "a".repeat(32);
         process.env.PORT = "5000";
         process.env.FRONTEND_URL = "http://localhost:5173";

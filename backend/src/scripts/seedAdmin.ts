@@ -3,8 +3,18 @@ import bcrypt from "bcrypt";
 
 const prisma = new PrismaClient();
 
-const ADMIN_EMAIL = "admin@kbs.com";
-const ADMIN_PASSWORD = "Admin123!";
+function requireSeedEnv(key: string): string {
+    const value = process.env[key];
+
+    if (value === undefined || value.trim() === "") {
+        throw new Error(`Missing required seed environment variable: ${key}`);
+    }
+
+    return value.trim();
+}
+
+const ADMIN_EMAIL = requireSeedEnv("SEED_ADMIN_EMAIL");
+const ADMIN_PASSWORD = requireSeedEnv("SEED_ADMIN_PASSWORD");
 
 async function main() {
     const role = await prisma.role.upsert({

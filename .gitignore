@@ -12,6 +12,8 @@ pnpm-debug.log*
 !**/.env.example
 !.env.test.example
 !**/.env.test.example
+!.env.production.example
+!**/.env.production.example
 
 # Build and test output
 dist/

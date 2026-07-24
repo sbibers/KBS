@@ -1,9 +1,10 @@
 import bcrypt from "bcrypt";
+import { randomBytes } from "crypto";
 import { prisma } from "./db";
 import { signToken } from "../../src/utils/jwt";
 
-export const SUPER_ADMIN_PASSWORD = "SuperSecret123!";
-export const EDITOR_PASSWORD = "EditorSecret123!";
+export const SUPER_ADMIN_PASSWORD = randomBytes(24).toString("hex");
+export const EDITOR_PASSWORD = randomBytes(24).toString("hex");
 
 // Low bcrypt cost in tests only -- speed, not security, matters here.
 const TEST_BCRYPT_COST = 4;

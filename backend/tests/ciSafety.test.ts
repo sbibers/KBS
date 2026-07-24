@@ -5,7 +5,7 @@ describe("CI / test database safety guard", () => {
     it("refuses to reset the database when DATABASE_URL does not look like a test database", async () => {
         const realTestUrl = process.env.DATABASE_URL;
 
-        process.env.DATABASE_URL = "postgresql://postgres:123456@localhost:5432/KBS";
+        process.env.DATABASE_URL = "postgresql://test-user:test-credential@localhost:5432/KBS";
 
         try {
             await expect(resetDatabase()).rejects.toThrow(

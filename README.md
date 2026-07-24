@@ -137,10 +137,17 @@ The production overlay seals the PostgreSQL host port, applies resource limits a
 After the backend is healthy, seed the initial administrator once:
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.prod.yml exec backend node dist/scripts/seedAdmin.js
+docker compose -f docker-compose.yml -f docker-compose.prod.yml exec \
+  -e SEED_ADMIN_EMAIL=admin@your-production-domain \
+  -e SEED_ADMIN_PASSWORD='<temporary-strong-password>' \
+  backend node dist/scripts/seedAdmin.js
 ```
 
-Change the seeded administrator password immediately. See [DEPLOYMENT.md](./DEPLOYMENT.md) for DNS, Cloudflare, certificate, firewall, backup, update, and troubleshooting procedures.
+Use one-time credentials supplied through a secret manager or shell environment;
+the seed script has no default administrator password. Change the seeded
+administrator password immediately. See [DEPLOYMENT.md](./DEPLOYMENT.md) for
+DNS, Cloudflare, certificate, firewall, backup, update, and troubleshooting
+procedures.
 
 For local HTTPS testing with mkcert:
 
@@ -174,6 +181,43 @@ Do not commit certificates, private keys, `.env` files, uploads, or build output
 - `VITE_ASSET_URL` — base URL for uploaded assets baked into the Vite build.
 
 Environment templates contain placeholders only. Never place production credentials in the repository.
+
+### Production environment templates
+
+For a standalone production backend/frontend setup, create real environment
+files from the production templates and keep them outside version control:
+
+```bash
+cp backend/.env.production.example backend/.env.production
+cp frontend/.env.production.example frontend/.env.production
+chmod 600 backend/.env.production frontend/.env.production
+```
+
+The production backend variables are used as follows:
+
+- `NODE_ENV=production` — enables production runtime validation and behavior.
+- `PORT` — port used by the Express server.
+- `DATABASE_URL` — PostgreSQL connection string consumed by Prisma.
+- `JWT_SECRET` — secret used to sign and verify JWTs; generate a unique value
+  of at least 32 characters.
+- `FRONTEND_URL` — exact HTTPS frontend origin allowed by backend CORS.
+- `UPLOAD_PATH` — deployment upload-volume path; keep it aligned with the
+  mounted `/app/uploads` path used by the Docker backend. The current upload
+  implementation resolves this path from the application working directory
+  and does not read the variable directly.
+
+The production frontend variables are baked into the Vite bundle:
+
+- `VITE_API_URL=/api` — same-origin API prefix routed by nginx.
+- `VITE_ASSET_URL=` — empty for same-origin uploaded assets; setting this
+  explicitly prevents the development localhost fallback.
+
+Docker Compose does not read `backend/.env.production` or
+`frontend/.env.production`. For Docker deployment, create the root `.env`
+from `.env.example`; Compose uses its `POSTGRES_USER`, `POSTGRES_PASSWORD`,
+`POSTGRES_DB`, `JWT_SECRET`, and `FRONTEND_URL` values, while setting the
+container-specific backend and frontend production values in the Compose
+files.
 
 ## API Overview
 
