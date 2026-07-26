@@ -5,6 +5,11 @@
 # Adds HTTPS on port 443 to your local dev stack using mkcert certificates.
 # No domain, no Cloudflare, no production secrets needed.
 #
+# Docker Desktop on Windows/WSL prerequisite:
+#   Docker Desktop > Settings > Resources > WSL Integration > enable Ubuntu.
+#   If bind mounts fail with a missing distro-services/*.sock file, restart
+#   Docker Desktop after running `wsl --shutdown` from Windows PowerShell.
+#
 # ─────────────────────────────────────────────────────────────────────────────
 # FIRST-TIME SETUP (run once):
 #
@@ -18,7 +23,7 @@
 #   # 3. Generate the localhost certificate
 #   mkcert -cert-file nginx/certs/origin.crt \
 #          -key-file  nginx/certs/origin.key \
-#          localhost 127.0.0.1
+#          localhost 127.0.0.1 ::1
 #
 # ─────────────────────────────────────────────────────────────────────────────
 # START THE STACK:
@@ -38,9 +43,11 @@ services:
       TRUST_PROXY: "1"
 
   frontend:
-    ports: !reset
+    ports:
       - "80:80"
       - "443:443"
+    healthcheck:
+      test: ["CMD", "wget", "--no-check-certificate", "-qO-", "https://localhost/"]
     volumes:
       # Use the localhost nginx config (no Cloudflare IP trust)
       - ./nginx/nginx.local.conf:/etc/nginx/conf.d/default.conf:ro

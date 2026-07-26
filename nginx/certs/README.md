@@ -1,18 +1,33 @@
-# This directory holds the Cloudflare Origin Certificates used by Nginx.
+# Certificates used by the Nginx container.
 #
 # Files expected here (NOT committed to git):
-#   origin.crt  – full certificate chain from Cloudflare Origin Server
-#   origin.key  – private key (keep secret, never commit)
+#   origin.crt  – local mkcert certificate for HTTPS testing, or a Cloudflare
+#                 Origin Certificate for the production overlay
+#   origin.key  – matching private key (keep secret, never commit)
 #
-# How to generate:
-#   1. Go to Cloudflare Dashboard → yourdomain.com → SSL/TLS → Origin Server
-#   2. Click "Create Certificate"
-#   3. Choose key type: RSA (2048) or EC (P-256) -- both work fine
-#   4. Set hostnames: yourdomain.com, *.yourdomain.com
-#   5. Set expiry: 15 years (maximum, free)
-#   6. Click "Create" and download:
-#        - Certificate → save as  nginx/certs/origin.crt
-#        - Private key → save as  nginx/certs/origin.key
-#   7. Set permissions: chmod 600 nginx/certs/origin.key
+# Local HTTPS setup (localhost):
+#   If the browser is Windows Chrome/Edge, install mkcert on Windows, run
+#   `mkcert -install` in Windows PowerShell, then generate the files directly
+#   into this WSL repository:
+#
+#     mkcert -cert-file "\\wsl.localhost\Ubuntu\home\dell\KBS\nginx\certs\origin.crt" `
+#       -key-file "\\wsl.localhost\Ubuntu\home\dell\KBS\nginx\certs\origin.key" `
+#       localhost 127.0.0.1 ::1
+#
+#   If the browser runs inside Linux/WSL instead, install mkcert and
+#   libnss3-tools there, run `mkcert -install`, and from the repository root:
+#
+#     mkdir -p nginx/certs
+#     mkcert -cert-file nginx/certs/origin.crt \
+#       -key-file nginx/certs/origin.key localhost 127.0.0.1 ::1
+#   4. Set `FRONTEND_URL=https://localhost` in the root `.env`.
+#   5. Ensure Docker Desktop WSL Integration has Ubuntu enabled before using
+#      the HTTPS Compose overlay; it bind-mounts this directory into Nginx.
+#
+# Production HTTPS setup:
+#   1. Go to Cloudflare Dashboard → yourdomain.com → SSL/TLS → Origin Server.
+#   2. Create a certificate for your real domain and save the certificate as
+#      `nginx/certs/origin.crt` and its private key as `origin.key`.
+#   3. Set permissions: `chmod 600 nginx/certs/origin.key`.
 #
 # These files are gitignored (see root .gitignore).
