@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { EyebrowPill } from "@/components/ui/Section";
+import { MediaImage } from "@/components/ui/MediaImage";
+import { premiumEase } from "@/components/animation/motionPresets";
 import { cn } from "@/utils/cn";
 
 interface HeroBannerProps {
@@ -28,6 +30,7 @@ export const HeroBanner = ({
   size = "md",
 }: HeroBannerProps) => {
   const isCenter = align === "center";
+  const reduceMotion = useReducedMotion();
 
   return (
     <div
@@ -36,9 +39,17 @@ export const HeroBanner = ({
         size === "lg" ? "min-h-[80vh]" : "min-h-[58vh]"
       )}
     >
-      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <MediaImage
+        src={image}
+        alt=""
+        loading="eager"
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
       <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/60 to-space-950/25" />
       <div className="bg-grid-fawn absolute inset-0 opacity-20" />
+      <div className="ambient-orb pointer-events-none absolute -right-20 top-28 h-64 w-64 rounded-full bg-green-500/10 blur-3xl" />
+      <div className="ambient-orb ambient-orb-delayed pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-fawn-400/10 blur-3xl" />
 
       <div
         className={cn(
@@ -47,9 +58,9 @@ export const HeroBanner = ({
         )}
       >
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.75, ease: premiumEase }}
           className={cn("max-w-2xl", isCenter && "mx-auto")}
         >
           {eyebrow && (

@@ -9,6 +9,7 @@ import { CTASection } from "@/components/shared/CTASection";
 import { Button } from "@/components/ui/Button";
 import { StaggerGroup, StaggerChild, FadeIn } from "@/components/animation/FadeIn";
 import { SkeletonGrid, ErrorState, EmptyState } from "@/components/ui/States";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { assetUrl } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { pickServiceIcon, pickServiceCategory } from "@/utils/serviceIcon";
@@ -74,9 +75,14 @@ export const ServicesPage = () => {
 
               return (
                 <StaggerChild key={service.id}>
-                  <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-surface-container-lowest shadow-card">
+                  <div className="premium-card group flex h-full flex-col overflow-hidden rounded-3xl bg-surface-container-lowest">
                     {image ? (
-                      <img src={image} alt={title} className="h-44 w-full object-cover" />
+                      <MediaImage
+                        src={image}
+                        alt={title}
+                        loading="lazy"
+                        className="h-44 w-full object-cover group-hover:scale-[1.035]"
+                      />
                     ) : (
                       <div className="flex h-44 w-full items-center justify-center bg-space-900">
                         <Icon size={40} className="text-green-400" />
@@ -132,7 +138,7 @@ export const ServicesPage = () => {
         <StaggerGroup className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, index) => (
             <StaggerChild key={step.key}>
-              <div className="h-full rounded-3xl bg-surface-container-low p-7">
+              <div className="premium-card h-full rounded-3xl bg-surface-container-low p-7">
                 <div className="flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-50 text-green-600">
                     <step.icon size={22} />

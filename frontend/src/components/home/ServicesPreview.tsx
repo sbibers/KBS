@@ -6,6 +6,7 @@ import { servicesApi } from "@/api/services.api";
 import { Section, EyebrowPill } from "@/components/ui/Section";
 import { FadeIn, StaggerGroup, StaggerChild } from "@/components/animation/FadeIn";
 import { SkeletonGrid, ErrorState, EmptyState } from "@/components/ui/States";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { assetUrl } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { pickServiceIcon } from "@/utils/serviceIcon";
@@ -33,7 +34,7 @@ export const ServicesPreview = () => {
         {services.length > 0 && (
           <Link
             to="/services"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-green-700 transition-colors hover:text-green-600"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md text-sm font-semibold text-green-700 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-green-600 motion-reduce:transform-none rtl:hover:-translate-x-0.5"
           >
             {t("home.services.viewAll")}
             <ArrowRight size={16} className="rtl:rotate-180" />
@@ -57,22 +58,22 @@ export const ServicesPreview = () => {
                 <StaggerChild key={service.id}>
                   <Link
                     to={`/services/${service.id}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-3xl bg-surface-container-lowest shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-premium"
+                    className="premium-card group flex h-full flex-col overflow-hidden rounded-3xl bg-surface-container-lowest"
                   >
                     <div className="relative aspect-video w-full overflow-hidden">
                       {image ? (
-                        <img
+                        <MediaImage
                           src={image}
-                          alt=""
+                          alt={title}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                          className="h-full w-full object-cover group-hover:scale-[1.045]"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-space-900 transition-transform duration-500 ease-out group-hover:scale-110">
+                        <div className="flex h-full w-full items-center justify-center bg-space-900 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none">
                           <Icon size={36} className="text-green-400" />
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-linear-to-t from-space-950/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                      <div className="absolute inset-0 bg-linear-to-t from-space-950/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
                     </div>
 
                     <div className="flex flex-1 flex-col p-7">
@@ -101,13 +102,13 @@ export const ServicesPreview = () => {
             <StaggerChild className="lg:col-start-3 lg:row-span-2">
               <Link
                 to="/contact"
-                className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl shadow-card transition-shadow duration-300 hover:shadow-premium"
+                className="premium-card group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl"
               >
-                <img
+                <MediaImage
                   src={placeholders.servicesCta}
                   alt=""
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                  className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/40 to-transparent" />
                 <div className="relative p-7">

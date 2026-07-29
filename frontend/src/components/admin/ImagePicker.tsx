@@ -40,7 +40,12 @@ export const ImagePicker = ({ value, onChange }: ImagePickerProps) => {
       <div className="mt-1.5 flex items-center gap-3">
         <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-space-800/12 bg-space-800/4">
           {selected ? (
-            <img src={assetUrl(selected.url)!} alt="" className="h-full w-full object-cover" />
+            <img
+              src={assetUrl(selected.url)!}
+              alt={selected.filename}
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
           ) : (
             <ImageIcon size={22} className="text-space-800/25" />
           )}
@@ -104,7 +109,13 @@ export const ImagePicker = ({ value, onChange }: ImagePickerProps) => {
                 value === img.id ? "border-green-500" : "border-transparent hover:border-space-800/20"
               )}
             >
-              <img src={assetUrl(img.url)!} alt="" className="h-full w-full object-cover" />
+              <img
+                src={assetUrl(img.url)!}
+                alt={img.filename}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             </button>
           ))}
           {images?.length === 0 && (

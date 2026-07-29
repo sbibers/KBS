@@ -75,8 +75,8 @@ export const ContactPage = () => {
         <FadeIn className="lg:col-span-2">
           <h2 className="text-xl font-bold text-on-surface">{t("contact.info")}</h2>
           <ul className="mt-6 flex flex-col gap-5">
-            <li className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
+            <li className="group flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 motion-reduce:transform-none">
                 <MapPin size={18} />
               </span>
               <div>
@@ -84,19 +84,22 @@ export const ContactPage = () => {
                 <p className="text-sm text-on-surface-variant">{address || officialContact.address}</p>
               </div>
             </li>
-            <li className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
+            <li className="group flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 motion-reduce:transform-none">
                 <Mail size={18} />
               </span>
               <div>
                 <p className="text-sm font-semibold text-on-surface">{t("contact.email")}</p>
-                <a href={`mailto:${email}`} className="text-sm text-on-surface-variant hover:text-green-600">
+                <a
+                  href={`mailto:${email}`}
+                  className="rounded-sm text-sm text-on-surface-variant transition-colors duration-300 hover:text-green-600"
+                >
                   {email}
                 </a>
               </div>
             </li>
-            <li className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
+            <li className="group flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 motion-reduce:transform-none">
                 <Phone size={18} />
               </span>
               <div>
@@ -106,7 +109,7 @@ export const ContactPage = () => {
                     key={phone}
                     href={`tel:${phone.replace(/\s/g, "")}`}
                     dir="ltr"
-                    className="block text-sm text-on-surface-variant hover:text-green-600"
+                    className="block rounded-sm text-sm text-on-surface-variant transition-colors duration-300 hover:text-green-600"
                   >
                     {phone}
                   </a>
@@ -120,7 +123,7 @@ export const ContactPage = () => {
         <FadeIn delay={0.1} className="lg:col-span-3">
           <h2 className="text-xl font-bold text-on-surface">{t("contact.formTitle")}</h2>
           {submitted ? (
-            <div className="mt-6 flex flex-col items-center gap-4 rounded-3xl border border-green-100 bg-green-50 py-16 text-center">
+            <div className="premium-panel mt-6 flex flex-col items-center gap-4 rounded-3xl border border-green-100 bg-green-50 py-16 text-center">
               <CheckCircle2 size={44} className="text-green-600" />
               <p className="max-w-sm text-on-surface-variant">{t("contact.success")}</p>
               <Button variant="outline" size="sm" onClick={() => setSubmitted(false)}>
@@ -130,7 +133,7 @@ export const ContactPage = () => {
           ) : (
             <form
               onSubmit={handleSubmit((values) => mutation.mutate(values))}
-              className="mt-6 flex flex-col gap-5 rounded-3xl bg-surface-container-lowest p-6 shadow-card sm:p-8"
+              className="premium-panel mt-6 flex flex-col gap-5 rounded-3xl bg-surface-container-lowest p-6 sm:p-8"
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Input label={t("contact.name")} error={errors.name?.message} {...register("name")} />
@@ -157,7 +160,7 @@ export const ContactPage = () => {
       <Section className="bg-surface-container-low">
         <FadeIn>
           <h2 className="mb-6 text-xl font-bold text-on-surface">{t("contact.mapTitle")}</h2>
-          <div className="overflow-hidden rounded-3xl shadow-card">
+          <div className="premium-panel overflow-hidden rounded-3xl">
             <iframe
               title={t("contact.mapTitle")}
               src={AMMAN_MAP_SRC}

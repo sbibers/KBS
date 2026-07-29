@@ -26,7 +26,14 @@ export const Logo = ({ variant = "light", className, showWordmark = true }: Logo
       >
         <picture>
           <source srcSet={logoMarkWebp} type="image/webp" />
-          <img src={logoMark} alt={ALT_TEXT} className="h-full w-full object-contain" />
+          <img
+            src={logoMark}
+            alt={ALT_TEXT}
+            width={238}
+            height={237}
+            decoding="async"
+            className="h-full w-full object-contain"
+          />
         </picture>
       </span>
       {showWordmark && (
@@ -47,7 +54,14 @@ export const LogoFull = ({ className }: { className?: string }) => (
   <div className={cn("inline-flex items-center justify-center rounded-2xl bg-white px-6 py-5 shadow-premium", className)}>
     <picture>
       <source srcSet={logoFullWebp} type="image/webp" />
-      <img src={logoFull} alt={ALT_TEXT} className="h-auto w-full max-w-xs object-contain" />
+      <img
+        src={logoFull}
+        alt={ALT_TEXT}
+        width={711}
+        height={271}
+        decoding="async"
+        className="h-auto w-full max-w-xs object-contain"
+      />
     </picture>
   </div>
 );

@@ -1,7 +1,8 @@
 import { Outlet, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { LoadingState } from "@/components/ui/States";
 import { useDirection } from "@/hooks/useDirection";
 
 export const PublicLayout = () => {
@@ -16,7 +17,15 @@ export const PublicLayout = () => {
     <div className="flex min-h-screen flex-col bg-space-50">
       <Navbar />
       <main className="flex-1">
-        <Outlet />
+        <Suspense
+          fallback={
+            <div className="pt-28 sm:pt-32">
+              <LoadingState />
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>

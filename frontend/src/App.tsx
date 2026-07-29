@@ -5,16 +5,25 @@ import { AdminLayout } from "@/layouts/AdminLayout";
 import { LoadingState } from "@/components/ui/States";
 
 import { HomePage } from "@/pages/public/HomePage";
-import { ServicesPage } from "@/pages/public/ServicesPage";
-import { ServiceDetailPage } from "@/pages/public/ServiceDetailPage";
-import { ProjectsPage } from "@/pages/public/ProjectsPage";
-import { ProjectDetailPage } from "@/pages/public/ProjectDetailPage";
-import { NewsPage } from "@/pages/public/NewsPage";
-import { NewsDetailPage } from "@/pages/public/NewsDetailPage";
-import { CareersPage } from "@/pages/public/CareersPage";
-import { ApplicationFormPage } from "@/pages/public/ApplicationFormPage";
-import { ContactPage } from "@/pages/public/ContactPage";
-import { NotFoundPage } from "@/pages/NotFoundPage";
+
+const ServicesPage = lazy(() => import("@/pages/public/ServicesPage").then((m) => ({ default: m.ServicesPage })));
+const ServiceDetailPage = lazy(() =>
+  import("@/pages/public/ServiceDetailPage").then((m) => ({ default: m.ServiceDetailPage }))
+);
+const ProjectsPage = lazy(() => import("@/pages/public/ProjectsPage").then((m) => ({ default: m.ProjectsPage })));
+const ProjectDetailPage = lazy(() =>
+  import("@/pages/public/ProjectDetailPage").then((m) => ({ default: m.ProjectDetailPage }))
+);
+const NewsPage = lazy(() => import("@/pages/public/NewsPage").then((m) => ({ default: m.NewsPage })));
+const NewsDetailPage = lazy(() =>
+  import("@/pages/public/NewsDetailPage").then((m) => ({ default: m.NewsDetailPage }))
+);
+const CareersPage = lazy(() => import("@/pages/public/CareersPage").then((m) => ({ default: m.CareersPage })));
+const ApplicationFormPage = lazy(() =>
+  import("@/pages/public/ApplicationFormPage").then((m) => ({ default: m.ApplicationFormPage }))
+);
+const ContactPage = lazy(() => import("@/pages/public/ContactPage").then((m) => ({ default: m.ContactPage })));
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
 
 const LoginPage = lazy(() => import("@/admin/pages/LoginPage").then((m) => ({ default: m.LoginPage })));
 const DashboardPage = lazy(() => import("@/admin/pages/DashboardPage").then((m) => ({ default: m.DashboardPage })));

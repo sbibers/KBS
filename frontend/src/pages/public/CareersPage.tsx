@@ -11,6 +11,7 @@ import { StaggerGroup, StaggerChild, FadeIn } from "@/components/animation/FadeI
 import { LoadingState, ErrorState, EmptyState } from "@/components/ui/States";
 import { Badge } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { pick } from "@/utils/localized";
 import { placeholders } from "@/utils/placeholders";
 import { useSeo } from "@/hooks/useSeo";
@@ -57,8 +58,8 @@ export const CareersPage = () => {
 
         <StaggerGroup className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {whyValues.map((value) => (
-            <StaggerChild key={value.key} className="text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-fawn-100 text-fawn-600">
+            <StaggerChild key={value.key} className="group text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-fawn-100 text-fawn-600 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none">
                 <value.icon size={22} />
               </div>
               <p className="mt-4 text-lg font-bold text-on-surface">{t(`careers.why.values.${value.key}.title`)}</p>
@@ -84,7 +85,7 @@ export const CareersPage = () => {
               const description = pick(job.descriptionEn, job.descriptionAr, i18n.language);
               return (
                 <StaggerChild key={job.id}>
-                  <div className="rounded-3xl bg-surface-container-lowest p-6 shadow-card transition-shadow hover:shadow-premium-sm sm:p-8">
+                  <div className="premium-card rounded-3xl bg-surface-container-lowest p-6 sm:p-8">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
@@ -124,9 +125,14 @@ export const CareersPage = () => {
 
       <Section className="bg-surface">
         <FadeIn>
-          <div className="grid grid-cols-1 overflow-hidden rounded-3xl bg-surface-container-lowest shadow-card lg:grid-cols-2">
+          <div className="premium-panel group grid grid-cols-1 overflow-hidden rounded-3xl bg-surface-container-lowest lg:grid-cols-2">
             <div className="min-h-72">
-              <img src={placeholders.careersCulture} alt="" className="h-full w-full object-cover" />
+              <MediaImage
+                src={placeholders.careersCulture}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover group-hover:scale-[1.025]"
+              />
             </div>
             <div className="flex flex-col justify-center p-8 sm:p-12">
               <span className="inline-block">

@@ -6,6 +6,7 @@ import { newsApi } from "@/api/news.api";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { LoadingState, ErrorState } from "@/components/ui/States";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { Badge } from "@/components/ui/Card";
 import { assetUrl, type ApiErrorShape } from "@/api/axios";
 import { pick, formatDate } from "@/utils/localized";
@@ -57,7 +58,12 @@ export const NewsDetailPage = () => {
         </Link>
 
         {image ? (
-          <img src={image} alt={title} className="mt-6 h-80 w-full rounded-3xl object-cover shadow-card" />
+          <MediaImage
+            src={image}
+            alt={title}
+            loading="eager"
+            className="premium-panel mt-6 h-80 w-full rounded-3xl object-cover"
+          />
         ) : (
           <div className="mt-6 flex h-80 w-full items-center justify-center rounded-3xl bg-space-900">
             <Newspaper size={56} className="text-fawn-400" />

@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/utils/cn";
 
@@ -20,17 +20,30 @@ let idCounter = 0;
 
 export const ToastProvider = ({ children }: { children: ReactNode }) => {
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const timeoutIds = useRef(new Set<number>());
 
   const show = useCallback((message: string, tone: ToastTone = "success") => {
     const id = ++idCounter;
     setToasts((prev) => [...prev, { id, message, tone }]);
-    setTimeout(() => {
+    const timeoutId = window.setTimeout(() => {
       setToasts((prev) => prev.filter((toast) => toast.id !== id));
+      timeoutIds.current.delete(timeoutId);
     }, 4000);
+    timeoutIds.current.add(timeoutId);
   }, []);
 
+  useEffect(
+    () => () => {
+      timeoutIds.current.forEach((timeoutId) => window.clearTimeout(timeoutId));
+      timeoutIds.current.clear();
+    },
+    []
+  );
+
+  const value = useMemo(() => ({ show }), [show]);
+
   return (
-    <ToastContext.Provider value={{ show }}>
+    <ToastContext.Provider value={value}>
       {children}
       <div className="pointer-events-none fixed inset-x-0 top-4 z-100 flex flex-col items-center gap-2 px-4 sm:top-6">
         <AnimatePresence>

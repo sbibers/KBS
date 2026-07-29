@@ -5,6 +5,7 @@ import { assetUrl } from "@/api/axios";
 import type { Project } from "@/types/models";
 import { StaggerChild } from "@/components/animation/FadeIn";
 import { Badge } from "@/components/ui/Card";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { FolderKanban } from "lucide-react";
 
 export const ProjectCard = ({ project }: { project: Project }) => {
@@ -18,14 +19,15 @@ export const ProjectCard = ({ project }: { project: Project }) => {
     <StaggerChild>
       <Link
         to={`/projects/${project.id}`}
-        className="group block h-full overflow-hidden rounded-3xl bg-surface-container-lowest shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-premium-sm"
+        className="premium-card group block h-full overflow-hidden rounded-3xl bg-surface-container-lowest"
       >
         <div className="relative h-48 w-full overflow-hidden bg-space-900">
           {image ? (
-            <img
+            <MediaImage
               src={image}
               alt={title}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+              className="h-full w-full object-cover group-hover:scale-[1.04]"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center">

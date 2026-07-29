@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { useInView, animate } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useInView, animate, useReducedMotion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "@/utils/localized";
+import { premiumEase } from "./motionPresets";
 
 interface CounterProps {
   value: string;
@@ -25,21 +26,31 @@ export const Counter = ({ value, className }: CounterProps) => {
   const { i18n } = useTranslation();
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.6 });
+  const reduceMotion = useReducedMotion();
   const { number, prefix, suffix } = parseValue(value);
-  const [display, setDisplay] = useState(number === null ? "" : "0");
 
   useEffect(() => {
     if (!isInView || number === null) return;
+
+    const updateDisplay = (latest: number) => {
+      const rounded = Number.isInteger(number) ? Math.round(latest) : Math.round(latest * 10) / 10;
+      if (ref.current) {
+        ref.current.textContent = `${prefix}${formatNumber(rounded, i18n.language)}${suffix}`;
+      }
+    };
+
+    if (reduceMotion) {
+      updateDisplay(number);
+      return;
+    }
+
     const controls = animate(0, number, {
-      duration: 1.6,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (latest) => {
-        const rounded = Number.isInteger(number) ? Math.round(latest) : Math.round(latest * 10) / 10;
-        setDisplay(formatNumber(rounded, i18n.language));
-      },
+      duration: 1.45,
+      ease: premiumEase,
+      onUpdate: updateDisplay,
     });
     return () => controls.stop();
-  }, [isInView, number, i18n.language]);
+  }, [isInView, number, prefix, suffix, i18n.language, reduceMotion]);
 
   if (number === null) {
     return (
@@ -52,7 +63,7 @@ export const Counter = ({ value, className }: CounterProps) => {
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {display}
+      {formatNumber(0, i18n.language)}
       {suffix}
     </span>
   );

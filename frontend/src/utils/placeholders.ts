@@ -3,11 +3,9 @@
  *
  * These are stock placeholder photos. To swap in the real KBS asset, replace
  * the file at the given path in `public/assets/images/` (same filename) --
- * no code changes needed. The hero video is also a placeholder asset and can
- * be replaced at its existing path without changing component code.
+ * no code changes needed.
  */
 export const placeholders = {
-  hero: "/assets/videos/hero-placeholder_1.mp4",
   servicesCta: "/assets/images/services-cta-placeholder.jpg",
   caseStudyAccounting: "/assets/images/case-study-accounting-placeholder.jpg",
   caseStudyTax: "/assets/images/case-study-tax-placeholder.jpg",

@@ -3,6 +3,7 @@ import { Lightbulb, LineChart, Rocket, Search } from "lucide-react";
 import { Section, EyebrowPill } from "@/components/ui/Section";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { FadeIn, StaggerGroup, StaggerChild } from "@/components/animation/FadeIn";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { placeholders } from "@/utils/placeholders";
 
 const steps = [
@@ -29,19 +30,24 @@ export const ApproachSection = () => {
 
       <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="hidden lg:block">
-          <div className="sticky top-28 overflow-hidden rounded-3xl">
-            <img src={placeholders.approach} alt="" className="h-[34rem] w-full object-cover" />
+          <div className="premium-panel sticky top-28 overflow-hidden rounded-3xl">
+            <MediaImage
+              src={placeholders.approach}
+              alt=""
+              loading="lazy"
+              className="h-[34rem] w-full object-cover"
+            />
           </div>
         </div>
 
         <StaggerGroup className="flex flex-col gap-5">
-          <div className="overflow-hidden rounded-3xl lg:hidden">
-            <img src={placeholders.approach} alt="" className="h-56 w-full object-cover" />
+          <div className="premium-panel overflow-hidden rounded-3xl lg:hidden">
+            <MediaImage src={placeholders.approach} alt="" loading="lazy" className="h-56 w-full object-cover" />
           </div>
 
           {steps.map((step, index) => (
             <StaggerChild key={step.key}>
-              <div className="rounded-3xl bg-surface-container-lowest p-7 shadow-card">
+              <div className="premium-card rounded-3xl bg-surface-container-lowest p-7">
                 <div className="flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-50 text-green-600">
                     <step.icon size={22} />

@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
+import { premiumEase } from "@/components/animation/motionPresets";
 
 const HERO_VIDEOS = [
   "/assets/videos/hero_1.mp4",
@@ -15,46 +16,102 @@ const HERO_VIDEOS = [
 
 export const Hero = () => {
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [readyVideos, setReadyVideos] = useState<boolean[]>(() => HERO_VIDEOS.map(() => false));
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
+  const pendingSelectionCleanupRef = useRef<(() => void) | null>(null);
+
+  const markVideoReady = useCallback((index: number) => {
+    setReadyVideos((current) => {
+      if (current[index]) return current;
+      const next = [...current];
+      next[index] = true;
+      return next;
+    });
+  }, []);
 
   const selectVideo = useCallback((index: number) => {
     const video = videoRefs.current[index];
-    if (video) {
+
+    if (!video) return;
+
+    pendingSelectionCleanupRef.current?.();
+
+    const activate = () => {
       video.currentTime = 0;
+      setActiveIndex(index);
+    };
+
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      activate();
+      return;
     }
-    setActiveIndex(index);
+
+    video.preload = "auto";
+    const clearPendingSelection = () => {
+      video.removeEventListener("loadeddata", handleLoadedData);
+      video.removeEventListener("error", clearPendingSelection);
+      if (pendingSelectionCleanupRef.current === clearPendingSelection) {
+        pendingSelectionCleanupRef.current = null;
+      }
+    };
+    const handleLoadedData = () => {
+      clearPendingSelection();
+      activate();
+    };
+
+    video.addEventListener("loadeddata", handleLoadedData, { once: true });
+    video.addEventListener("error", clearPendingSelection, { once: true });
+    pendingSelectionCleanupRef.current = clearPendingSelection;
+    video.load();
   }, []);
 
   const nextIndex = (activeIndex + 1) % HERO_VIDEOS.length;
 
+  useEffect(
+    () => () => {
+      pendingSelectionCleanupRef.current?.();
+    },
+    []
+  );
+
   useEffect(() => {
     const activeVideo = videoRefs.current[activeIndex];
     const nextVideo = videoRefs.current[nextIndex];
+
+    if (reduceMotion) {
+      videoRefs.current.forEach((video) => video?.pause());
+      return;
+    }
+
     if (activeVideo) {
       void activeVideo.play().catch(() => undefined);
     }
-    nextVideo?.load();
+    if (nextVideo && nextVideo.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
+      nextVideo.load();
+    }
 
     const pauseTimer = window.setTimeout(() => {
       videoRefs.current.forEach((video, index) => {
         if (video && index !== activeIndex) {
           video.pause();
-          if (index !== nextIndex) video.load();
         }
       });
-    }, 1000);
+    }, 1250);
 
     return () => window.clearTimeout(pauseTimer);
-  }, [activeIndex, nextIndex]);
+  }, [activeIndex, nextIndex, reduceMotion]);
 
   useEffect(() => {
+    if (reduceMotion) return;
+
     const timeout = window.setTimeout(() => {
       selectVideo((activeIndex + 1) % HERO_VIDEOS.length);
     }, 5000);
 
     return () => window.clearTimeout(timeout);
-  }, [activeIndex, selectVideo]);
+  }, [activeIndex, reduceMotion, selectVideo]);
 
   return (
     <div className="relative flex min-h-[92vh] items-end overflow-hidden bg-space-950">
@@ -65,25 +122,28 @@ export const Hero = () => {
             videoRefs.current[index] = element;
           }}
           src={video}
-          autoPlay={index === activeIndex}
+          autoPlay={!reduceMotion && index === activeIndex}
           muted
           loop
           playsInline
           preload={index === activeIndex || index === nextIndex ? "auto" : "metadata"}
           aria-hidden="true"
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
-            index === activeIndex ? "opacity-100" : "opacity-0"
-          }`}
+          onLoadedData={() => markVideoReady(index)}
+          className={`hero-video absolute inset-0 h-full w-full object-cover ${
+            index === activeIndex ? "is-active" : ""
+          } ${readyVideos[index] ? "is-ready" : ""}`}
         />
       ))}
       <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/55 to-space-950/20" />
       <div className="bg-grid-fawn absolute inset-0 opacity-20" />
+      <div className="ambient-orb pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-green-500/10 blur-3xl" />
+      <div className="ambient-orb ambient-orb-delayed pointer-events-none absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-fawn-400/10 blur-3xl" />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-40 sm:px-8 sm:pb-28 sm:pt-48">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.78, ease: premiumEase }}
           className="max-w-2xl"
         >
           <EmphasisHeading
@@ -130,9 +190,9 @@ export const Hero = () => {
               {index === activeIndex && (
                 <motion.span
                   key={activeIndex}
-                  initial={{ scaleX: 0 }}
+                  initial={reduceMotion ? false : { scaleX: 0 }}
                   animate={{ scaleX: 1 }}
-                  transition={{ duration: 5, ease: "linear" }}
+                  transition={reduceMotion ? { duration: 0 } : { duration: 5, ease: "linear" }}
                   className="absolute inset-0 origin-left rounded-full bg-fawn-400"
                 />
               )}

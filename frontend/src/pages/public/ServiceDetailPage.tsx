@@ -6,6 +6,7 @@ import { servicesApi } from "@/api/services.api";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { LoadingState, ErrorState } from "@/components/ui/States";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { assetUrl } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { pickServiceIcon } from "@/utils/serviceIcon";
@@ -57,7 +58,12 @@ export const ServiceDetailPage = () => {
         </Link>
 
         {image ? (
-          <img src={image} alt={title} className="mt-6 h-72 w-full rounded-3xl object-cover shadow-card" />
+          <MediaImage
+            src={image}
+            alt={title}
+            loading="eager"
+            className="premium-panel mt-6 h-72 w-full rounded-3xl object-cover"
+          />
         ) : (
           <div className="mt-6 flex h-72 w-full items-center justify-center rounded-3xl bg-space-900">
             <Icon size={56} className="text-green-400" />

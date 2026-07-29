@@ -45,7 +45,7 @@ export const StatisticsSection = ({
       <StaggerGroup className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {statistics.map((stat) => (
           <StaggerChild key={stat.id}>
-            <div className="h-full rounded-3xl bg-surface-container-low p-8">
+            <div className="premium-card h-full rounded-3xl bg-surface-container-low p-8">
               <Counter value={stat.value} className="text-5xl font-extrabold text-space-900" />
               <p className="mt-3 text-sm leading-relaxed text-on-surface-variant">
                 {pick(stat.titleEn, stat.titleAr, i18n.language)}

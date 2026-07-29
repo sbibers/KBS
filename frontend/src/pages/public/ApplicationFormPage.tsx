@@ -97,7 +97,7 @@ export const ApplicationFormPage = () => {
         <h1 className="mt-6 text-3xl font-extrabold text-on-surface">{t("application.title", { job: title })}</h1>
 
         {submitted ? (
-          <div className="mt-10 flex flex-col items-center gap-4 rounded-3xl border border-green-100 bg-green-50 py-16 text-center">
+          <div className="premium-panel mt-10 flex flex-col items-center gap-4 rounded-3xl border border-green-100 bg-green-50 py-16 text-center">
             <CheckCircle2 size={44} className="text-green-600" />
             <p className="max-w-sm text-on-surface-variant">{t("application.success")}</p>
             <Button variant="outline" size="sm" onClick={() => navigate("/careers")}>
@@ -107,7 +107,7 @@ export const ApplicationFormPage = () => {
         ) : (
           <form
             onSubmit={handleSubmit((values) => mutation.mutate(values))}
-            className="mt-8 flex flex-col gap-5 rounded-3xl bg-surface-container-lowest p-6 shadow-card sm:p-8"
+            className="premium-panel mt-8 flex flex-col gap-5 rounded-3xl bg-surface-container-lowest p-6 sm:p-8"
           >
             <Input label={t("application.fullName")} error={errors.fullName?.message} {...register("fullName")} />
             <Input

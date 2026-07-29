@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/Card";
 import { StaggerGroup, FadeIn } from "@/components/animation/FadeIn";
 import { NewsCard } from "@/components/sections/NewsCard";
 import { SkeletonGrid, ErrorState, EmptyState, LoadingState } from "@/components/ui/States";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { assetUrl } from "@/api/axios";
 import { pick, formatDate } from "@/utils/localized";
 import { placeholders } from "@/utils/placeholders";
@@ -36,17 +37,23 @@ export const NewsPage = () => {
           <FadeIn>
             <Link
               to={`/news/${featured.id}`}
-              className="group grid grid-cols-1 overflow-hidden rounded-3xl bg-surface-container-lowest shadow-card lg:grid-cols-2"
+              className="premium-card group grid grid-cols-1 overflow-hidden rounded-3xl bg-surface-container-lowest lg:grid-cols-2"
             >
               <div className="relative h-64 w-full overflow-hidden bg-space-900 lg:h-full">
                 {assetUrl(featured.image?.url) ? (
-                  <img
+                  <MediaImage
                     src={assetUrl(featured.image?.url)!}
                     alt=""
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    className="h-full w-full object-cover group-hover:scale-[1.035]"
                   />
                 ) : (
-                  <img src={placeholders.newsFeatured} alt="" className="h-full w-full object-cover" />
+                  <MediaImage
+                    src={placeholders.newsFeatured}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover group-hover:scale-[1.035]"
+                  />
                 )}
               </div>
               <div className="flex flex-col justify-center p-8 sm:p-12">

@@ -42,7 +42,7 @@ export const ContentCountsSection = () => {
       <StaggerGroup className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {counts.map((count) => (
           <StaggerChild key={count.key}>
-            <div className="h-full rounded-3xl bg-surface-container-lowest p-8">
+            <div className="premium-card h-full rounded-3xl bg-surface-container-lowest p-8">
               <Counter
                 value={count.isError ? "—" : count.value === undefined ? "—" : String(count.value)}
                 className="text-5xl font-extrabold text-space-900"

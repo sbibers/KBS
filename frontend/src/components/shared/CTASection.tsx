@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/Section";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { Button } from "@/components/ui/Button";
+import { MediaImage } from "@/components/ui/MediaImage";
 
 interface CTASectionProps {
   image: string;
@@ -29,9 +30,16 @@ export const CTASection = ({
 }: CTASectionProps) => (
   <Section className={sectionClassName}>
     <FadeIn>
-      <div className="relative flex min-h-[24rem] items-center overflow-hidden rounded-3xl">
-        <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="premium-panel group relative flex min-h-[24rem] items-center overflow-hidden rounded-3xl">
+        <MediaImage
+          src={image}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.025]"
+        />
         <div className="absolute inset-0 bg-space-950/70" />
+        <div className="ambient-orb pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-green-500/10 blur-3xl" />
+        <div className="ambient-orb ambient-orb-delayed pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-fawn-400/10 blur-3xl" />
 
         <div className="relative max-w-xl p-8 sm:p-14">
           <EmphasisHeading

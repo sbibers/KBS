@@ -8,6 +8,7 @@ import { Section, EyebrowPill } from "@/components/ui/Section";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { LoadingState } from "@/components/ui/States";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { pick } from "@/utils/localized";
 import { placeholders } from "@/utils/placeholders";
 
@@ -45,11 +46,12 @@ export const CaseStudiesSection = () => {
 
             return (
               <FadeIn key={project.id} delay={index * 0.08}>
-                <div className="group relative flex min-h-[26rem] flex-col justify-between overflow-hidden rounded-3xl sm:min-h-[30rem]">
-                  <img
+                <div className="premium-panel group relative flex min-h-[26rem] flex-col justify-between overflow-hidden rounded-3xl sm:min-h-[30rem]">
+                  <MediaImage
                     src={image}
                     alt=""
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.035]"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/35 to-space-950/10" />
 
@@ -73,7 +75,7 @@ export const CaseStudiesSection = () => {
                     </div>
                     <Link
                       to={`/projects/${project.id}`}
-                      className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-space-900 transition-colors hover:bg-white/90"
+                      className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-space-900 transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-premium-sm active:translate-y-0 motion-reduce:transform-none"
                     >
                       {t("home.caseStudies.viewCaseStudy")}
                       <ArrowUpRight size={16} className="rtl:-scale-x-100" />
@@ -89,7 +91,7 @@ export const CaseStudiesSection = () => {
         <div className="mt-10 text-center">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 rounded-full bg-space-900 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-space-800"
+            className="inline-flex items-center gap-2 rounded-full bg-space-900 px-6 py-3.5 text-sm font-semibold text-white transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-space-800 hover:shadow-premium-sm active:translate-y-0 motion-reduce:transform-none"
           >
             {t("home.caseStudies.viewMore")}
             <ArrowRight size={16} className="rtl:rotate-180" />

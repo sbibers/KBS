@@ -27,8 +27,8 @@ export const AboutSection = () => {
 
       <StaggerGroup className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {values.map((value) => (
-          <StaggerChild key={value.key} className="text-center lg:text-start">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-fawn-100 text-fawn-600 lg:mx-0">
+          <StaggerChild key={value.key} className="group text-center lg:text-start">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-fawn-100 text-fawn-600 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none lg:mx-0">
               <value.icon size={20} />
             </div>
             <p className="mt-4 text-lg font-bold text-on-surface">{t(`home.trust.values.${value.key}.title`)}</p>

@@ -25,7 +25,7 @@ export const EmphasisHeading = ({
   light = false,
   className,
 }: EmphasisHeadingProps) => (
-  <Tag className={cn("text-balance font-extrabold", light ? "text-white" : "text-space-900", className)}>
+  <Tag className={cn("text-balance font-extrabold leading-[1.15]", light ? "text-white" : "text-space-900", className)}>
     {before}
     <span className={cn("font-light italic", light ? "text-green-400" : "text-green-600")}>{emphasis}</span>
     {after}

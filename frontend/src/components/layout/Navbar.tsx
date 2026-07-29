@@ -22,26 +22,33 @@ export const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const nextScrolled = window.scrollY > 12;
+      setScrolled((current) => (current === nextScrolled ? current : nextScrolled));
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
     onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
     <div className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <header
         className={cn(
-          "mx-auto max-w-7xl rounded-2xl transition-all duration-300",
+          "mx-auto max-w-7xl rounded-2xl transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
           scrolled ? "bg-space-900/95 shadow-premium-sm backdrop-blur-lg" : "bg-space-900/75 backdrop-blur-lg"
         )}
       >
         <nav className="flex items-center justify-between px-4 py-3 sm:px-6">
-          <Link to="/" aria-label="KBS home">
+          <Link to="/" aria-label="KBS home" className="rounded-xl focus-visible:outline-offset-4">
             <Logo />
           </Link>
 
@@ -53,7 +60,7 @@ export const Navbar = () => {
                 end={link.to === "/"}
                 className={({ isActive }) =>
                   cn(
-                    "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+                    "rounded-full px-4 py-2 text-sm font-semibold transition-[color,background-color] duration-300 motion-reduce:transition-none",
                     isActive ? "bg-white/10 text-fawn-400" : "text-white/80 hover:text-white"
                   )
                 }
@@ -71,9 +78,11 @@ export const Navbar = () => {
           </div>
 
           <button
-            className="rounded-lg p-2 text-white lg:hidden"
+            className="rounded-lg p-2 text-white transition-colors duration-300 hover:bg-white/10 lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -82,10 +91,11 @@ export const Navbar = () => {
         <AnimatePresence>
           {open && (
             <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25 }}
+              id="mobile-navigation"
+              initial={{ height: 0, opacity: 0, y: -6 }}
+              animate={{ height: "auto", opacity: 1, y: 0 }}
+              exit={{ height: 0, opacity: 0, y: -4 }}
+              transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden border-t border-white/10 lg:hidden"
             >
               <div className="flex flex-col gap-1 px-4 py-4">
@@ -97,7 +107,7 @@ export const Navbar = () => {
                     onClick={() => setOpen(false)}
                     className={({ isActive }) =>
                       cn(
-                        "rounded-xl px-4 py-2.5 text-sm font-medium",
+                        "rounded-xl px-4 py-2.5 text-sm font-medium transition-[color,background-color] duration-300",
                         isActive ? "bg-white/10 text-fawn-400" : "text-white/80"
                       )
                     }

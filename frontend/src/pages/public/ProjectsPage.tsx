@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { projectsApi } from "@/api/projects.api";
 import { Section } from "@/components/ui/Section";
@@ -10,7 +10,8 @@ import { HeroBanner } from "@/components/shared/HeroBanner";
 import { CTASection } from "@/components/shared/CTASection";
 import { StatisticsSection } from "@/components/shared/StatisticsSection";
 import { Button } from "@/components/ui/Button";
-import { FadeIn, staggerContainer } from "@/components/animation/FadeIn";
+import { FadeIn } from "@/components/animation/FadeIn";
+import { staggerContainer } from "@/components/animation/motionPresets";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { SkeletonGrid, ErrorState, EmptyState } from "@/components/ui/States";
 import { pick } from "@/utils/localized";
@@ -21,6 +22,7 @@ import { useSeo } from "@/hooks/useSeo";
 export const ProjectsPage = () => {
   const { t, i18n } = useTranslation();
   useSeo(t("projects.title"), t("projects.subtitle"));
+  const reduceMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<string | "all">("all");
 
   const { data, isLoading, isError, refetch } = useQuery({
@@ -78,7 +80,7 @@ export const ProjectsPage = () => {
             <button
               onClick={() => setActiveCategory("all")}
               className={cn(
-                "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+                "rounded-full px-4 py-2 text-sm font-semibold transition-[color,background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none",
                 activeCategory === "all"
                   ? "bg-space-900 text-white"
                   : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-high"
@@ -91,7 +93,7 @@ export const ProjectsPage = () => {
                 key={cat.categoryEn}
                 onClick={() => setActiveCategory(cat.categoryEn)}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+                  "rounded-full px-4 py-2 text-sm font-semibold transition-[color,background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none",
                   activeCategory === cat.categoryEn
                     ? "bg-space-900 text-white"
                     : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-high"
@@ -113,9 +115,9 @@ export const ProjectsPage = () => {
           // `StaggerGroup` (whileInView + viewport once:true) doesn't.
           <motion.div
             key={activeCategory}
-            initial="hidden"
+            initial={reduceMotion ? false : "hidden"}
             animate="visible"
-            variants={staggerContainer}
+            variants={reduceMotion ? undefined : staggerContainer}
             className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
             {filtered.map((project) => (

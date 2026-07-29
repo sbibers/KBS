@@ -33,8 +33,10 @@ export const Footer = () => {
   ].filter((s): s is { label: string; href: string } => !!s.href);
 
   return (
-    <footer className="bg-space-900 text-white">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+    <footer className="relative overflow-hidden bg-space-900 text-white">
+      <div className="ambient-orb pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-green-500/8 blur-3xl" />
+      <div className="ambient-orb ambient-orb-delayed pointer-events-none absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-fawn-400/8 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo />
@@ -49,7 +51,10 @@ export const Footer = () => {
             <ul className="mt-5 space-y-3">
               {menuLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-sm text-white/65 transition-colors hover:text-white">
+                  <Link
+                    to={link.to}
+                    className="inline-flex rounded-sm text-sm text-white/65 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-white motion-reduce:transform-none rtl:hover:-translate-x-0.5"
+                  >
                     {t(`nav.${link.key}`)}
                   </Link>
                 </li>
@@ -67,7 +72,7 @@ export const Footer = () => {
                       href={social.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-sm text-white/65 transition-colors hover:text-white"
+                      className="inline-flex rounded-sm text-sm text-white/65 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-white motion-reduce:transform-none rtl:hover:-translate-x-0.5"
                     >
                       {social.label}
                     </a>
@@ -86,20 +91,29 @@ export const Footer = () => {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail size={16} className="shrink-0 text-green-400" />
-                <a href={`mailto:${email}`} className="hover:text-white">
+                <a href={`mailto:${email}`} className="rounded-sm transition-colors duration-300 hover:text-white">
                   {email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Globe2 size={16} className="shrink-0 text-green-400" />
-                <a href={`https://${officialContact.website}`} target="_blank" rel="noreferrer" className="hover:text-white">
+                <a
+                  href={`https://${officialContact.website}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-sm transition-colors duration-300 hover:text-white"
+                >
                   {officialContact.website}
                 </a>
               </li>
               {phones.map((phone) => (
                 <li key={phone} className="flex items-center gap-2.5">
                   <Phone size={16} className="shrink-0 text-green-400" />
-                  <a href={`tel:${phone.replace(/\s/g, "")}`} className="hover:text-white" dir="ltr">
+                  <a
+                    href={`tel:${phone.replace(/\s/g, "")}`}
+                    className="rounded-sm transition-colors duration-300 hover:text-white"
+                    dir="ltr"
+                  >
                     {phone}
                   </a>
                 </li>
