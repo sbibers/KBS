@@ -6,7 +6,7 @@ export interface ServicePayload {
   titleAr: string;
   descriptionEn: string;
   descriptionAr: string;
-  imageId?: number;
+  imageId?: number | null;
   status?: boolean;
 }
 

@@ -9,7 +9,7 @@ import { cn } from "@/utils/cn";
 
 interface ImagePickerProps {
   value?: number | null;
-  onChange: (imageId: number | undefined) => void;
+  onChange: (imageId: number | null) => void;
 }
 
 export const ImagePicker = ({ value, onChange }: ImagePickerProps) => {
@@ -64,14 +64,14 @@ export const ImagePicker = ({ value, onChange }: ImagePickerProps) => {
               <Upload size={13} />
               {uploadMutation.isPending ? t("common.uploading") : t("common.upload")}
             </button>
-            {value && (
+            {value !== null && value !== undefined && (
               <button
                 type="button"
-                onClick={() => onChange(undefined)}
+                onClick={() => onChange(null)}
                 className="inline-flex items-center gap-1 rounded-full border border-red-200 px-3.5 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
               >
                 <X size={13} />
-                {t("admin.form.noImage")}
+                {t("admin.form.removeImage")}
               </button>
             )}
           </div>

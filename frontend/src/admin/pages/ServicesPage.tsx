@@ -37,7 +37,7 @@ export const AdminServicesPage = () => {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Service | null>(null);
-  const [imageId, setImageId] = useState<number | undefined>(undefined);
+  const [imageId, setImageId] = useState<number | null | undefined>(undefined);
   const [deleteTarget, setDeleteTarget] = useState<Service | null>(null);
 
   const { data, isLoading, isError, refetch } = useQuery({ queryKey: ["services"], queryFn: servicesApi.list });
@@ -59,7 +59,7 @@ export const AdminServicesPage = () => {
 
   const openEdit = (service: Service) => {
     setEditing(service);
-    setImageId(service.imageId ?? undefined);
+    setImageId(service.imageId ?? null);
     reset({
       titleEn: service.titleEn,
       titleAr: service.titleAr,

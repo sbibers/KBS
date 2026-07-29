@@ -6,7 +6,7 @@ export const createNewsSchema = z.object({
     titleAr: z.string().min(1),
     contentEn: z.string().min(1),
     contentAr: z.string().min(1),
-    imageId: z.number().int().positive().optional(),
+    imageId: z.number().int().positive().nullable().optional(),
     status: z.nativeEnum(NewsStatus).optional()
 });
 

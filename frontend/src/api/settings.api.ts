@@ -4,7 +4,7 @@ import type { Settings } from "@/types/models";
 export interface SettingsPayload {
   companyNameEn: string;
   companyNameAr: string;
-  logoId?: number;
+  logoId?: number | null;
   email?: string;
   phone?: string;
   whatsapp?: string;

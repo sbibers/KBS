@@ -44,7 +44,7 @@ export const AdminProjectsPage = () => {
 
   const [projectModalOpen, setProjectModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
-  const [imageId, setImageId] = useState<number | undefined>(undefined);
+  const [imageId, setImageId] = useState<number | null | undefined>(undefined);
   const [deleteProjectTarget, setDeleteProjectTarget] = useState<Project | null>(null);
 
   const schema = projectSchema(t);
@@ -64,7 +64,7 @@ export const AdminProjectsPage = () => {
 
   const openEdit = (project: Project) => {
     setEditingProject(project);
-    setImageId(project.imageId ?? undefined);
+    setImageId(project.imageId ?? null);
     reset({
       titleEn: project.titleEn,
       titleAr: project.titleAr,

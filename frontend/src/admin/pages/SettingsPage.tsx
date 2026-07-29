@@ -38,7 +38,7 @@ export const AdminSettingsPage = () => {
   useSeo(t("admin.settings.title"));
   const { show } = useToast();
   const queryClient = useQueryClient();
-  const [logoId, setLogoId] = useState<number | undefined>(undefined);
+  const [logoId, setLogoId] = useState<number | null | undefined>(undefined);
 
   const { data, isLoading } = useQuery({ queryKey: ["settings"], queryFn: settingsApi.get });
 
@@ -52,7 +52,7 @@ export const AdminSettingsPage = () => {
 
   useEffect(() => {
     if (data) {
-      setLogoId(data.logoId ?? undefined);
+      setLogoId(data.logoId ?? null);
       reset({
         companyNameEn: data.companyNameEn,
         companyNameAr: data.companyNameAr,

@@ -3,7 +3,7 @@ import { z } from "zod";
 export const createSettingsSchema = z.object({
     companyNameEn: z.string().min(1),
     companyNameAr: z.string().min(1),
-    logoId: z.number().int().positive().optional(),
+    logoId: z.number().int().positive().nullable().optional(),
     email: z.string().email().optional(),
     phone: z.string().min(1).optional(),
     whatsapp: z.string().min(1).optional(),

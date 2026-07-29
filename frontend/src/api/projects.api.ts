@@ -8,7 +8,7 @@ export interface ProjectPayload {
   descriptionAr: string;
   categoryEn: string;
   categoryAr: string;
-  imageId?: number;
+  imageId?: number | null;
   status?: boolean;
 }
 

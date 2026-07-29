@@ -45,7 +45,7 @@ export const AdminNewsPage = () => {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<News | null>(null);
-  const [imageId, setImageId] = useState<number | undefined>(undefined);
+  const [imageId, setImageId] = useState<number | null | undefined>(undefined);
   const [deleteTarget, setDeleteTarget] = useState<News | null>(null);
 
   const { data, isLoading, isError, refetch } = useQuery({ queryKey: ["news"], queryFn: newsApi.list });
@@ -67,7 +67,7 @@ export const AdminNewsPage = () => {
 
   const openEdit = (item: News) => {
     setEditing(item);
-    setImageId(item.imageId ?? undefined);
+    setImageId(item.imageId ?? null);
     reset({
       titleEn: item.titleEn,
       titleAr: item.titleAr,
