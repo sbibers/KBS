@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Hero } from "@/components/home/Hero";
 import { AboutSection } from "@/components/home/AboutSection";
 import { StatisticsSection } from "@/components/shared/StatisticsSection";
+import { ContentCountsSection } from "@/components/home/ContentCountsSection";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { ApproachSection } from "@/components/home/ApproachSection";
@@ -18,6 +19,7 @@ export const HomePage = () => {
       <Hero />
       <AboutSection />
       <StatisticsSection />
+      <ContentCountsSection />
       <ServicesPreview />
       <CaseStudiesSection />
       <ApproachSection />

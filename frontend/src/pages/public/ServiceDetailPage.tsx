@@ -10,6 +10,7 @@ import { assetUrl } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { pickServiceIcon } from "@/utils/serviceIcon";
 import { useSeo } from "@/hooks/useSeo";
+import { officialServices } from "@/content/officialContent";
 
 export const ServiceDetailPage = () => {
   const { id } = useParams();
@@ -22,7 +23,8 @@ export const ServiceDetailPage = () => {
     queryFn: servicesApi.list,
   });
 
-  const service = data?.find((s) => s.id === Number(id));
+  const services = data && data.length > 0 ? data : data ? officialServices : [];
+  const service = services.find((s) => s.id === Number(id));
   const title = service ? pick(service.titleEn, service.titleAr, i18n.language) : "";
   useSeo(title || t("services.title"));
 

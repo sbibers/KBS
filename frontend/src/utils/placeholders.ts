@@ -7,7 +7,7 @@
  * be replaced at its existing path without changing component code.
  */
 export const placeholders = {
-  hero: "/assets/videos/hero-placeholder.mp4",
+  hero: "/assets/videos/hero-placeholder_1.mp4",
   servicesCta: "/assets/images/services-cta-placeholder.jpg",
   caseStudyAccounting: "/assets/images/case-study-accounting-placeholder.jpg",
   caseStudyTax: "/assets/images/case-study-tax-placeholder.jpg",

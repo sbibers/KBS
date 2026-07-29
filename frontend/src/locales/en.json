@@ -5,7 +5,7 @@
     "tagline": "Numbers that Grow, Taxes that Flow.",
     "taglineLine1": "Numbers that Grow,",
     "taglineLine2": "Taxes that Flow.",
-    "message": "Trusted partner navigating complexities in tax, accounting, and programming with precision, innovation, and growth."
+    "message": "At KBS, we provide a comprehensive suite of accounting and advisory services tailored to meet the diverse needs of businesses."
   },
   "nav": {
     "home": "Home",
@@ -60,31 +60,31 @@
       "ctaServices": "Explore Services"
     },
     "trust": {
-      "title": "Built on Precision & Trust",
-      "subtitle": "We deliver rigorous financial programming and bespoke consulting tailored to your enterprise's unique trajectory.",
+      "title": "Our Core Values",
+      "subtitle": "Our team brings over 20 years of multi-industry expertise, proven capability in tax planning and innovative financial solutions, comprehensive coverage of clients' accounting and financial needs, and commitment to compliance with both local and international regulations.",
       "values": {
         "trustworthiness": {
-          "title": "Trust",
-          "description": "Unwavering reliability in every transaction and consultation."
+          "title": "Respect",
+          "description": "Building long-term relationships based on mutual trust."
         },
         "innovation": {
-          "title": "Innovation",
-          "description": "Forward-thinking solutions that modernize traditional practices."
+          "title": "Commitment",
+          "description": "Delivering on promises with integrity and professionalism."
         },
         "precision": {
-          "title": "Precision",
-          "description": "Exactitude in data, minimizing risk and maximizing compliance."
+          "title": "Expertise",
+          "description": "Over 20 years of experience across multiple industries."
         },
         "growth": {
-          "title": "Growth",
-          "description": "Strategic foresight designed to scale your business sustainably."
+          "title": "Integrity",
+          "description": "Transparency and adherence to ethical business practices. Growth & Development: keeping pace with global best practices and standards."
         }
       }
     },
     "services": {
       "badge": "Our Services",
       "title": "Our Expertise",
-      "subtitle": "Comprehensive solutions integrating financial stewardship with technical prowess.",
+      "subtitle": "A comprehensive suite of accounting and advisory services tailored to meet the diverse needs of businesses.",
       "viewAll": "View All Services",
       "learnMore": "Learn More",
       "bookConsultation": "Book Consultation",
@@ -97,10 +97,20 @@
     },
     "stats": {
       "eyebrow": "By the numbers",
-      "badge": "Who We Are",
-      "titleBefore": "KBS is a ",
-      "titleEmphasis": "results-driven",
-      "titleAfter": " partner for your business."
+      "badge": "About KBS",
+      "titleBefore": "KBS is a trusted and ",
+      "titleEmphasis": "independent",
+      "titleAfter": " accounting firm in Jordan."
+    },
+    "contentCounts": {
+      "badge": "Live Content",
+      "titleBefore": "KBS at a ",
+      "titleEmphasis": "glance",
+      "titleAfter": ".",
+      "services": "Services",
+      "projects": "Projects",
+      "news": "News",
+      "jobs": "Jobs"
     },
     "caseStudies": {
       "badge": "Case Studies",
@@ -111,42 +121,42 @@
       "viewMore": "View More Projects"
     },
     "approach": {
-      "badge": "Our Approach",
-      "titleBefore": "At KBS, we believe ",
-      "titleEmphasis": "precision",
-      "titleAfter": " drives growth.",
+      "badge": "Ethics & Quality Assurance",
+      "titleBefore": "We take full responsibility toward our clients and ",
+      "titleEmphasis": "strive to exceed expectations",
+      "titleAfter": " through:",
       "steps": {
         "understand": {
-          "title": "Understand",
-          "description": "We immerse ourselves in your numbers to uncover challenges and opportunities."
+          "title": "IFRS Compliance",
+          "description": "Compliance with International Financial Reporting Standards (IFRS)."
         },
         "strategize": {
-          "title": "Strategize",
-          "description": "We design tailored tax, accounting, and technology strategies aligned with your goals."
+          "title": "Professionalism & Objectivity",
+          "description": "Upholding the highest levels of professionalism and objectivity."
         },
         "implement": {
-          "title": "Implement",
-          "description": "We guide execution to ensure solutions are practical, compliant, and sustainable."
+          "title": "Independent Review",
+          "description": "Independent review and quality control monitoring."
         },
         "measure": {
-          "title": "Measure",
-          "description": "We monitor performance and deliver clear, measurable results."
+          "title": "Global Best Practices",
+          "description": "Specialized technical advisory services and adoption of global best practices in financial reporting."
         }
       }
     },
     "goal": {
-      "badge": "Our Goal",
-      "titleBefore": "Transforming ",
-      "titleEmphasis": "Complexity",
-      "titleAfter": " into Clarity",
-      "body": "Our team brings together expertise in accounting, tax, and technology, with one shared mission: to simplify complexity and deliver results that last. Whether it's filing with confidence, optimizing your finances, or building the tools that power growth, we focus on solutions that are practical, compliant, and aligned with your goals.",
+      "badge": "Our Mission",
+      "titleBefore": "Helping clients ",
+      "titleEmphasis": "overcome financial challenges",
+      "titleAfter": ", balance compliance with growth",
+      "body": "To provide comprehensive accounting, tax, and advisory services based on expertise and international standards. We aim to help clients overcome financial challenges, balance compliance with growth, and make strategic decisions that drive sustainable business success.",
       "cta": "Get in Touch"
     },
     "finalCta": {
-      "titleBefore": "Ready to ",
-      "titleEmphasis": "Transform",
-      "titleAfter": " Your Business?",
-      "subtitle": "Schedule a free consultation and discover how KBS can streamline your accounting, simplify your taxes, and power your growth with technology.",
+      "titleBefore": "More Than an ",
+      "titleEmphasis": "Accounting Firm",
+      "titleAfter": " – Partners in Success",
+      "subtitle": "Trusted advisors with extensive industry knowledge. Strong reputation and professionalism in the Jordanian market. Personalized service delivering measurable results. Deep expertise in taxation and accounting practices. Long-term client relationships built on trust. Transparent service packages at well-structured prices.",
       "cta": "Get Started Today"
     },
     "projects": {
@@ -158,28 +168,32 @@
   },
   "services": {
     "title": "Our Services",
-    "subtitle": "Accounting, tax consulting, and programming solutions built around your business.",
+    "subtitle": "Comprehensive accounting, tax, and advisory services based on expertise and international standards.",
     "detailNotFound": "Service not found",
     "intro": {
-      "title": "Complexity, Simplified",
-      "body": "From day-to-day bookkeeping to enterprise-grade software, KBS blends financial rigor with technical craft. Explore how each discipline works together to keep your business compliant, efficient, and ready to grow."
+      "title": "Our Integrated Services & Solutions",
+      "body": "At KBS, we provide a comprehensive suite of accounting and advisory services tailored to meet the diverse needs of businesses. Our core services include tax advisory, accounting services, accounting systems development, training & professional development for accountants, and financial & managerial consulting."
     },
     "benefitsLabel": "What's Included",
     "benefits": {
       "accounting": [
-        "Accurate, audit-ready bookkeeping",
-        "Clear monthly financial reporting",
-        "Payroll and reconciliation support"
+        "Accounts reconciliation with creditors and debtors",
+        "End-to-end accounting services for SMEs and large corporations",
+        "Preparation of accurate financial reports to support decision-making"
       ],
       "tax": [
-        "Proactive tax planning",
-        "Full compliance with local regulations",
-        "Support through filings and audits"
+        "Preparation and submission of income tax returns",
+        "VAT registration and deregistration",
+        "Preparation and submission of VAT returns",
+        "Advisory on amendments and new legislation",
+        "Specialized VAT training programs",
+        "Tax advisory and compliance support",
+        "Obtaining tax clearance certificates",
+        "Expert guidance in Jordanian tax law"
       ],
       "programming": [
-        "Custom software built around your workflow",
-        "Secure data pipelines and integrations",
-        "Ongoing technical support"
+        "Designing accounting systems compliant with Jordanian regulations",
+        "Streamlining accounting and tax procedures"
       ],
       "generic": [
         "Dedicated specialist support",
@@ -212,10 +226,10 @@
       }
     },
     "cta": {
-      "titleBefore": "Ready to Put Our ",
-      "titleEmphasis": "Expertise",
-      "titleAfter": " to Work?",
-      "subtitle": "Tell us what you need and we'll put together a plan that fits your business.",
+      "titleBefore": "Why Outsource ",
+      "titleEmphasis": "Accounting",
+      "titleAfter": " Services?",
+      "subtitle": "Reduced costs compared to hiring in-house accountants. Access to specialized accounting and tax expertise. Enhanced efficiency of internal operations. Adoption of best accounting practices. Flexibility to delegate tasks fully or partially through an integrated team.",
       "button": "Talk to Us"
     }
   },

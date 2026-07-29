@@ -6,6 +6,7 @@ import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { FadeIn, StaggerGroup, StaggerChild } from "@/components/animation/FadeIn";
 import { Counter } from "@/components/animation/Counter";
 import { pick } from "@/utils/localized";
+import { officialStatistics } from "@/content/officialContent";
 
 interface StatisticsSectionProps {
   badge?: string;
@@ -25,7 +26,9 @@ export const StatisticsSection = ({
   const { t, i18n } = useTranslation();
   const { data } = useQuery({ queryKey: ["statistics"], queryFn: statisticsApi.list });
 
-  if (!data || data.length === 0) return null;
+  const statistics = data && data.length > 0 ? data : data ? officialStatistics : [];
+
+  if (statistics.length === 0) return null;
 
   return (
     <Section className={className}>
@@ -40,7 +43,7 @@ export const StatisticsSection = ({
       </FadeIn>
 
       <StaggerGroup className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {data.map((stat) => (
+        {statistics.map((stat) => (
           <StaggerChild key={stat.id}>
             <div className="h-full rounded-3xl bg-surface-container-low p-8">
               <Counter value={stat.value} className="text-5xl font-extrabold text-space-900" />

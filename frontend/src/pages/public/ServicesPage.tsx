@@ -14,6 +14,7 @@ import { pick } from "@/utils/localized";
 import { pickServiceIcon, pickServiceCategory } from "@/utils/serviceIcon";
 import { placeholders } from "@/utils/placeholders";
 import { useSeo } from "@/hooks/useSeo";
+import { officialServices } from "@/content/officialContent";
 
 const processSteps = [
   { key: "consultation", icon: MessageCircle },
@@ -30,6 +31,7 @@ export const ServicesPage = () => {
     queryKey: ["services"],
     queryFn: servicesApi.list,
   });
+  const services = data && data.length > 0 ? data : data ? officialServices : [];
 
   return (
     <div>
@@ -59,10 +61,10 @@ export const ServicesPage = () => {
       <Section className="bg-surface-container-low">
         {isLoading && <SkeletonGrid count={3} />}
         {isError && <ErrorState onRetry={() => refetch()} />}
-        {!isLoading && !isError && data && data.length === 0 && <EmptyState />}
-        {!isLoading && !isError && data && data.length > 0 && (
+        {!isLoading && !isError && services.length === 0 && <EmptyState />}
+        {!isLoading && !isError && services.length > 0 && (
           <StaggerGroup className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {data.map((service) => {
+            {services.map((service) => {
               const title = pick(service.titleEn, service.titleAr, i18n.language);
               const description = pick(service.descriptionEn, service.descriptionAr, i18n.language);
               const Icon = pickServiceIcon(service.titleEn);

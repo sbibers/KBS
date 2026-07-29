@@ -16,6 +16,7 @@ import { pick } from "@/utils/localized";
 import { useToast } from "@/context/ToastContext";
 import { useSeo } from "@/hooks/useSeo";
 import { placeholders } from "@/utils/placeholders";
+import { officialContact } from "@/content/officialContent";
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
@@ -58,7 +59,7 @@ export const ContactPage = () => {
   });
 
   const email = settings?.email || "Khalil@kbs.jo";
-  const phones = ["+962 6 55 388 37", "+962 79 884 4540"];
+  const phones = [officialContact.phone];
   const address = settings ? pick(settings.addressEn || "", settings.addressAr || "", i18n.language) : "";
 
   return (
@@ -80,7 +81,7 @@ export const ContactPage = () => {
               </span>
               <div>
                 <p className="text-sm font-semibold text-on-surface">{t("contact.address")}</p>
-                <p className="text-sm text-on-surface-variant">{address || "Amman, Al Rabia, Jordan"}</p>
+                <p className="text-sm text-on-surface-variant">{address || officialContact.address}</p>
               </div>
             </li>
             <li className="flex items-start gap-3">

@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Globe2 } from "lucide-react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
 import { settingsApi } from "@/api/settings.api";
 import { pick } from "@/utils/localized";
+import { officialContact } from "@/content/officialContent";
 
 const menuLinks = [
   { to: "/", key: "home" },
@@ -20,7 +21,7 @@ export const Footer = () => {
   const { data: settings } = useQuery({ queryKey: ["settings"], queryFn: settingsApi.get });
 
   const email = settings?.email || "Khalil@kbs.jo";
-  const phones = ["+962 6 55 388 37", "+962 79 884 4540"];
+  const phones = [officialContact.phone];
   const address = settings
     ? pick(settings.addressEn || "", settings.addressAr || "", i18n.language)
     : "";
@@ -81,12 +82,18 @@ export const Footer = () => {
             <ul className="mt-5 space-y-3 text-sm text-white/65">
               <li className="flex items-start gap-2.5">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-green-400" />
-                <span>{address || "Amman, Al Rabia, Jordan"}</span>
+                <span>{address || officialContact.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail size={16} className="shrink-0 text-green-400" />
                 <a href={`mailto:${email}`} className="hover:text-white">
                   {email}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Globe2 size={16} className="shrink-0 text-green-400" />
+                <a href={`https://${officialContact.website}`} target="_blank" rel="noreferrer" className="hover:text-white">
+                  {officialContact.website}
                 </a>
               </li>
               {phones.map((phone) => (

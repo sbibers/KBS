@@ -10,6 +10,7 @@ import { assetUrl } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { pickServiceIcon } from "@/utils/serviceIcon";
 import { placeholders } from "@/utils/placeholders";
+import { officialServices } from "@/content/officialContent";
 
 export const ServicesPreview = () => {
   const { t, i18n } = useTranslation();
@@ -18,7 +19,7 @@ export const ServicesPreview = () => {
     queryFn: servicesApi.list,
   });
 
-  const services = data?.slice(0, 4) ?? [];
+  const services = (data && data.length > 0 ? data : data ? officialServices : []).slice(0, 4);
 
   return (
     <Section className="bg-surface-container-low">
