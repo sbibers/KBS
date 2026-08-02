@@ -7,9 +7,9 @@ import { Section, EyebrowPill } from "@/components/ui/Section";
 import { FadeIn, StaggerGroup, StaggerChild } from "@/components/animation/FadeIn";
 import { SkeletonGrid, ErrorState, EmptyState } from "@/components/ui/States";
 import { MediaImage } from "@/components/ui/MediaImage";
-import { assetUrl } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { pickServiceIcon } from "@/utils/serviceIcon";
+import { resolveServiceImage } from "@/utils/serviceImage";
 import { placeholders } from "@/utils/placeholders";
 import { officialServices } from "@/content/officialContent";
 
@@ -52,7 +52,7 @@ export const ServicesPreview = () => {
               const title = pick(service.titleEn, service.titleAr, i18n.language);
               const description = pick(service.descriptionEn, service.descriptionAr, i18n.language);
               const Icon = pickServiceIcon(service.titleEn);
-              const image = assetUrl(service.image?.url);
+              const image = resolveServiceImage(service);
 
               return (
                 <StaggerChild key={service.id}>

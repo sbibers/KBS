@@ -126,6 +126,14 @@ For a standard Docker stack:
 docker compose up -d --build
 ```
 
+### Automatic official service data
+
+On startup, the backend waits for PostgreSQL, applies the committed Prisma
+migrations, and runs the idempotent Prisma seed. A new database is populated
+automatically with the five official KBS services, so the website is ready to
+use without manual admin data entry. Later startups synchronize only the
+seed-owned official records and leave user-created content unchanged.
+
 For production, use the production overlay:
 
 ```bash

@@ -7,9 +7,9 @@ import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { LoadingState, ErrorState } from "@/components/ui/States";
 import { MediaImage } from "@/components/ui/MediaImage";
-import { assetUrl } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { pickServiceIcon } from "@/utils/serviceIcon";
+import { resolveServiceImage } from "@/utils/serviceImage";
 import { useSeo } from "@/hooks/useSeo";
 import { officialServices } from "@/content/officialContent";
 
@@ -43,7 +43,7 @@ export const ServiceDetailPage = () => {
   }
 
   const description = pick(service.descriptionEn, service.descriptionAr, i18n.language);
-  const image = assetUrl(service.image?.url);
+  const image = resolveServiceImage(service);
   const Icon = pickServiceIcon(service.titleEn);
 
   return (

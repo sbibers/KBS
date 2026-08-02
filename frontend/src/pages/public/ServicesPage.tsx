@@ -10,9 +10,9 @@ import { Button } from "@/components/ui/Button";
 import { StaggerGroup, StaggerChild, FadeIn } from "@/components/animation/FadeIn";
 import { SkeletonGrid, ErrorState, EmptyState } from "@/components/ui/States";
 import { MediaImage } from "@/components/ui/MediaImage";
-import { assetUrl } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { pickServiceIcon, pickServiceCategory } from "@/utils/serviceIcon";
+import { resolveServiceImage } from "@/utils/serviceImage";
 import { placeholders } from "@/utils/placeholders";
 import { useSeo } from "@/hooks/useSeo";
 import { officialServices } from "@/content/officialContent";
@@ -71,7 +71,7 @@ export const ServicesPage = () => {
               const Icon = pickServiceIcon(service.titleEn);
               const category = pickServiceCategory(service.titleEn);
               const benefits = t(`services.benefits.${category}`, { returnObjects: true }) as string[];
-              const image = assetUrl(service.image?.url);
+              const image = resolveServiceImage(service);
 
               return (
                 <StaggerChild key={service.id}>
