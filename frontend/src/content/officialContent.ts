@@ -107,4 +107,9 @@ export const officialContact = {
   address: "Amman – Jordan",
   phone: "+962 79 200 4224",
   website: "www.kbs.jo",
+  socials: {
+    facebook: "https://web.facebook.com/Khalil.A.Business.Solutions.Enterprise",
+    instagram: "https://www.instagram.com/kbs_enterprise",
+    linkedin: "https://www.linkedin.com/company/khalil-a-business-soluations-enterprise/",
+  },
 };

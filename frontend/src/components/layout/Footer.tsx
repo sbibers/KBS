@@ -27,10 +27,10 @@ export const Footer = () => {
     : "";
 
   const socials = [
-    { label: "LinkedIn", href: settings?.linkedin },
-    { label: "Facebook", href: settings?.facebook },
-    { label: "Instagram", href: settings?.instagram },
-  ].filter((s): s is { label: string; href: string } => !!s.href);
+    { label: "LinkedIn", href: settings?.linkedin || officialContact.socials.linkedin },
+    { label: "Facebook", href: settings?.facebook || officialContact.socials.facebook },
+    { label: "Instagram", href: settings?.instagram || officialContact.socials.instagram },
+  ];
 
   return (
     <footer className="relative overflow-hidden bg-space-900 text-white">

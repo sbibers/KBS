@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { Button } from "@/components/ui/Button";
 import { cn } from "@/utils/cn";
 
 const links = [
@@ -14,6 +13,7 @@ const links = [
   { to: "/projects", key: "projects" },
   { to: "/news", key: "news" },
   { to: "/careers", key: "careers" },
+  { to: "/contact", key: "contact" },
 ];
 
 export const Navbar = () => {
@@ -70,11 +70,8 @@ export const Navbar = () => {
             ))}
           </div>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center lg:flex">
             <LanguageSwitcher />
-            <Link to="/contact">
-              <Button size="sm">{t("nav.contact")}</Button>
-            </Link>
           </div>
 
           <button
@@ -115,11 +112,8 @@ export const Navbar = () => {
                     {t(`nav.${link.key}`)}
                   </NavLink>
                 ))}
-                <div className="mt-2 flex items-center justify-between gap-3 px-4">
+                <div className="mt-3 flex items-center justify-end border-t border-white/10 px-4 pt-3">
                   <LanguageSwitcher />
-                  <Link to="/contact" onClick={() => setOpen(false)}>
-                    <Button size="sm">{t("nav.contact")}</Button>
-                  </Link>
                 </div>
               </div>
             </motion.div>

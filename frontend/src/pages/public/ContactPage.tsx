@@ -3,7 +3,13 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Mail, Phone, MapPin, CheckCircle2 } from "lucide-react";
+import {
+  CheckCircle2,
+  ExternalLink,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import { useState } from "react";
 import { messagesApi } from "@/api/messages.api";
 import { settingsApi } from "@/api/settings.api";
@@ -28,6 +34,27 @@ const buildSchema = (t: (key: string) => string) =>
   });
 
 type FormValues = z.infer<ReturnType<typeof buildSchema>>;
+type SocialKind = "facebook" | "instagram" | "linkedin";
+
+const SocialMark = ({ kind }: { kind: SocialKind }) => {
+  if (kind === "facebook") {
+    return <span className="text-lg font-black leading-none" aria-hidden="true">f</span>;
+  }
+
+  if (kind === "instagram") {
+    return (
+      <span
+        aria-hidden="true"
+        className="relative h-4 w-4 rounded-[5px] border-[1.7px] border-current"
+      >
+        <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.4px] border-current" />
+        <span className="absolute right-[2px] top-[2px] h-0.5 w-0.5 rounded-full bg-current" />
+      </span>
+    );
+  }
+
+  return <span className="text-[11px] font-black leading-none tracking-[-0.04em]" aria-hidden="true">in</span>;
+};
 
 const AMMAN_MAP_SRC =
   "https://www.openstreetmap.org/export/embed.html?bbox=35.86%2C31.90%2C35.96%2C32.00&layer=mapnik&marker=31.9539%2C35.9106";
@@ -61,6 +88,23 @@ export const ContactPage = () => {
   const email = settings?.email || "Khalil@kbs.jo";
   const phones = [officialContact.phone];
   const address = settings ? pick(settings.addressEn || "", settings.addressAr || "", i18n.language) : "";
+  const socials = [
+    {
+      label: "Facebook",
+      href: settings?.facebook || officialContact.socials.facebook,
+      kind: "facebook" as const,
+    },
+    {
+      label: "Instagram",
+      href: settings?.instagram || officialContact.socials.instagram,
+      kind: "instagram" as const,
+    },
+    {
+      label: "LinkedIn",
+      href: settings?.linkedin || officialContact.socials.linkedin,
+      kind: "linkedin" as const,
+    },
+  ];
 
   return (
     <div>
@@ -118,6 +162,37 @@ export const ContactPage = () => {
             </li>
           </ul>
           <p className="mt-8 text-sm text-on-surface-variant/70">{t("contact.workingHours")}</p>
+
+          <div className="mt-8 border-t border-outline-variant/60 pt-7">
+            <h3 className="text-base font-bold text-on-surface">{t("contact.followUs")}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-on-surface-variant">
+              {t("contact.followDescription")}
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+              {socials.map(({ label, href, kind }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${label} — ${t("contact.opensNewTab")}`}
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-outline-variant/60 bg-surface-container-lowest px-3.5 py-3 shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-green-500/35 hover:shadow-premium-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 motion-reduce:transform-none"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-700 transition-colors duration-300 group-hover:bg-green-100">
+                      <SocialMark kind={kind} />
+                    </span>
+                    <span className="text-sm font-semibold text-on-surface">{label}</span>
+                  </span>
+                  <ExternalLink
+                    size={14}
+                    aria-hidden="true"
+                    className="shrink-0 text-on-surface-variant/55 transition-colors duration-300 group-hover:text-green-700"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
         </FadeIn>
 
         <FadeIn delay={0.1} className="lg:col-span-3">

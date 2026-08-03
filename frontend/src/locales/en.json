@@ -13,7 +13,7 @@
     "projects": "Projects",
     "news": "News",
     "careers": "Careers",
-    "contact": "Contact",
+    "contact": "Contact Us",
     "adminLogin": "Admin Login"
   },
   "common": {
@@ -334,6 +334,9 @@
     "info": "Get in touch",
     "address": "Address",
     "workingHours": "We usually respond within 1 business day.",
+    "followUs": "Connect with us",
+    "followDescription": "Follow KBS for company news, professional insights, and business updates.",
+    "opensNewTab": "opens in a new tab",
     "mapTitle": "Find Us",
     "formTitle": "Send a Message"
   },
