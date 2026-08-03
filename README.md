@@ -13,6 +13,7 @@ KBS (Khalil A. Business Solutions Enterprise) is a bilingual public company webs
 - React Router
 - React Hook Form and Zod
 - i18next for English/Arabic and RTL support
+- Google Analytics 4 through `react-ga4`
 
 ### Backend
 
@@ -24,6 +25,7 @@ KBS (Khalil A. Business Solutions Enterprise) is a bilingual public company webs
 - JWT authentication
 - bcrypt password hashing
 - Helmet, CORS, rate limiting, Multer, and Sharp
+- Google Analytics Data API for protected reporting
 
 ### Deployment
 
@@ -182,11 +184,14 @@ Do not commit certificates, private keys, `.env` files, uploads, or build output
 - `PORT`
 - `NODE_ENV`
 - `FRONTEND_URL`
+- `GA_PROPERTY_ID` — numeric GA4 property ID used by the server-side Data API.
+- `GOOGLE_APPLICATION_CREDENTIALS` — absolute path to the Google service-account JSON file.
 
 ### Frontend `frontend/.env`
 
 - `VITE_API_URL` — API base URL baked into the Vite build.
 - `VITE_ASSET_URL` — base URL for uploaded assets baked into the Vite build.
+- `VITE_GA_MEASUREMENT_ID` — public GA4 web-stream Measurement ID. The KBS stream uses `G-FFP1ESJ9PZ`.
 
 Environment templates contain placeholders only. Never place production credentials in the repository.
 
@@ -213,12 +218,16 @@ The production backend variables are used as follows:
   mounted `/app/uploads` path used by the Docker backend. The current upload
   implementation resolves this path from the application working directory
   and does not read the variable directly.
+- `GA_PROPERTY_ID` — numeric property ID from Google Analytics Admin → Property details.
+- `GOOGLE_APPLICATION_CREDENTIALS` — path to the read-only service-account key.
 
 The production frontend variables are baked into the Vite bundle:
 
 - `VITE_API_URL=/api` — same-origin API prefix routed by nginx.
 - `VITE_ASSET_URL=` — empty for same-origin uploaded assets; setting this
   explicitly prevents the development localhost fallback.
+- `VITE_GA_MEASUREMENT_ID=G-FFP1ESJ9PZ` — enables GA4 collection. If omitted
+  or empty, frontend tracking is disabled automatically without affecting the app.
 
 Docker Compose does not read `backend/.env.production` or
 `frontend/.env.production`. For Docker deployment, create the root `.env`
@@ -226,6 +235,103 @@ from `.env.example`; Compose uses its `POSTGRES_USER`, `POSTGRES_PASSWORD`,
 `POSTGRES_DB`, `JWT_SECRET`, and `FRONTEND_URL` values, while setting the
 container-specific backend and frontend production values in the Compose
 files.
+
+## Google Analytics 4
+
+The public React application sends page views and selected interaction events
+to GA4. Routes under `/admin` are excluded from collection. The protected admin
+Analytics page reads reporting data only through the backend; the GA property
+ID and service-account credentials are never included in the frontend bundle.
+
+### Required variables
+
+For local frontend development, set this in `frontend/.env`:
+
+```env
+VITE_GA_MEASUREMENT_ID=G-FFP1ESJ9PZ
+```
+
+For the backend, set these in `backend/.env`:
+
+```env
+GA_PROPERTY_ID=<numeric-ga4-property-id>
+GOOGLE_APPLICATION_CREDENTIALS=/absolute/path/to/google-analytics-service-account.json
+```
+
+`GA_PROPERTY_ID` is the numeric property ID, not the `G-...` Measurement ID.
+The frontend remains usable without a Measurement ID, and the backend remains
+usable without Analytics credentials; only the admin Analytics reports are
+unavailable when their backend configuration is missing.
+
+For Docker, set the same variables in the root `.env`. Put the JSON key at
+`secrets/google-analytics-service-account.json` and use the container path:
+
+```env
+VITE_GA_MEASUREMENT_ID=G-FFP1ESJ9PZ
+GA_PROPERTY_ID=<numeric-ga4-property-id>
+GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/google-analytics-service-account.json
+```
+
+The Compose stack mounts the local `secrets/` directory read-only at
+`/run/secrets`. The directory is gitignored. Never commit the service-account
+JSON file.
+
+### Create and authorize the service account
+
+1. Open Google Cloud Console and select or create a project for KBS.
+2. Enable **Google Analytics Data API** for that Cloud project.
+3. Open **IAM & Admin → Service Accounts**, create a service account, then
+   create and download a JSON key for it.
+4. Copy the service account email from the JSON file's `client_email` field.
+5. In Google Analytics, select the KBS GA4 property and open
+   **Admin → Property access management → Add users**.
+6. Add the service-account email with the **Viewer** role. No Editor or
+   Administrator permission is required for read-only reports.
+7. Copy the numeric property ID from **Admin → Property details** into
+   `GA_PROPERTY_ID`.
+
+See Google's official [Analytics Data API quickstart](https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart)
+for the Cloud API and service-account flow.
+
+### Run locally
+
+After configuring the files above:
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+In another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`, use the public pages, then sign in at
+`http://localhost:5173/admin` and open **Analytics**. Reports cover the last 30
+days and refresh automatically every 60 seconds. Google may take time to make
+new standard-report data available; Realtime is intended for immediate checks.
+
+### Verify DebugView and Realtime
+
+Development builds add GA4's `debug_mode` parameter to page views and events;
+production builds do not. To verify local events:
+
+1. Start both applications and open `http://localhost:5173` with browser
+   privacy extensions disabled for the site.
+2. In Google Analytics open **Admin → DebugView** for the KBS property.
+3. Navigate between public routes and trigger forms or contact links. Confirm
+   the page views and custom events appear in the debug device timeline.
+4. Confirm that visiting `/admin` does not produce a page view.
+
+To test Realtime, keep the public site open in a separate browser or private
+window, navigate through a few pages, and open **Reports → Realtime** in Google
+Analytics. The admin Analytics page also displays active users and active page
+titles from the Realtime Data API and refreshes every 60 seconds.
 
 ## API Overview
 

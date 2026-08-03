@@ -20,6 +20,21 @@ services:
       # in docker-compose.prod.yml.
       - "5433:5432"
 
+  analytics-credentials-init:
+    image: kbs-backend
+    restart: "no"
+    user: "0:0"
+    read_only: true
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        install -m 0400 -o 1000 -g 1000
+        /source/google-analytics-service-account.json
+        /target/google-analytics-service-account.json
+    volumes:
+      - ./secrets/google-analytics-service-account.json:/source/google-analytics-service-account.json:ro
+      - analytics_credentials:/target
+
   backend:
     build:
       context: ./backend
@@ -27,6 +42,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      analytics-credentials-init:
+        condition: service_completed_successfully
     environment:
       NODE_ENV: production
       PORT: 5000
@@ -34,10 +51,13 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       FRONTEND_URL: ${FRONTEND_URL}
       UPLOAD_PATH: /app/uploads
+      GA_PROPERTY_ID: ${GA_PROPERTY_ID:-}
+      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS:-}
       # Backend is always reached via the frontend nginx proxy in Docker.
       TRUST_PROXY: "1"
     volumes:
       - backend_uploads:/app/uploads
+      - analytics_credentials:/run/secrets:ro
     healthcheck:
       test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
       interval: 10s
@@ -54,12 +74,16 @@ services:
       args:
         VITE_API_URL: /api
         VITE_ASSET_URL: ""
+        VITE_GA_MEASUREMENT_ID: ${VITE_GA_MEASUREMENT_ID:-G-FFP1ESJ9PZ}
     restart: unless-stopped
     depends_on:
       - backend
     ports:
-      - "80:80"
+      # Rootless Docker cannot publish privileged host ports. Production
+      # overrides this with 80/443 in docker-compose.prod.yml.
+      - "${FRONTEND_PORT:-8080}:80"
 
 volumes:
   pgdata:
   backend_uploads:
+  analytics_credentials:

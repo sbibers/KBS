@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/cn";
+import { trackPublicEvent } from "@/analytics/ga";
 
 interface LanguageSwitcherProps {
   variant?: "light" | "dark";
@@ -10,7 +11,15 @@ export const LanguageSwitcher = ({ variant = "light" }: LanguageSwitcherProps) =
   const isLight = variant === "light";
 
   const toggle = () => {
-    i18n.changeLanguage(i18n.language.startsWith("ar") ? "en" : "ar");
+    const fromLanguage = i18n.language.startsWith("ar") ? "ar" : "en";
+    const toLanguage = fromLanguage === "ar" ? "en" : "ar";
+    void i18n.changeLanguage(toLanguage).then(() => {
+      trackPublicEvent("change_language", {
+        from_language: fromLanguage,
+        to_language: toLanguage,
+        page_path: window.location.pathname,
+      });
+    });
   };
 
   return (

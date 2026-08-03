@@ -28,6 +28,11 @@ const NODE_ENV = requireNonEmptyEnv("NODE_ENV");
 const JWT_SECRET = requireNonEmptyEnv("JWT_SECRET");
 const FRONTEND_URL = requireNonEmptyEnv("FRONTEND_URL");
 
+const optionalEnv = (key: string) => {
+    const value = process.env[key]?.trim();
+    return value || undefined;
+};
+
 const portRaw = requireNonEmptyEnv("PORT");
 const PORT = Number(portRaw);
 
@@ -54,5 +59,7 @@ export const env = {
     DATABASE_URL: requireNonEmptyEnv("DATABASE_URL"),
     JWT_SECRET,
     FRONTEND_URL,
-    PORT
+    PORT,
+    GA_PROPERTY_ID: optionalEnv("GA_PROPERTY_ID"),
+    GOOGLE_APPLICATION_CREDENTIALS: optionalEnv("GOOGLE_APPLICATION_CREDENTIALS")
 };

@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import { PublicLayout } from "@/layouts/PublicLayout";
 import { AdminLayout } from "@/layouts/AdminLayout";
 import { LoadingState } from "@/components/ui/States";
+import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 
 import { HomePage } from "@/pages/public/HomePage";
 
@@ -36,6 +37,7 @@ const AdminApplicationsPage = lazy(() =>
 );
 const AdminMessagesPage = lazy(() => import("@/admin/pages/MessagesPage").then((m) => ({ default: m.AdminMessagesPage })));
 const AdminImagesPage = lazy(() => import("@/admin/pages/ImagesPage").then((m) => ({ default: m.AdminImagesPage })));
+const AnalyticsPage = lazy(() => import("@/admin/pages/AnalyticsPage").then((m) => ({ default: m.AnalyticsPage })));
 const AdminSettingsPage = lazy(() => import("@/admin/pages/SettingsPage").then((m) => ({ default: m.AdminSettingsPage })));
 const AdminSecurityPage = lazy(() => import("@/admin/pages/SecurityPage").then((m) => ({ default: m.SecurityPage })));
 const AdminAuditLogsPage = lazy(() =>
@@ -44,7 +46,9 @@ const AdminAuditLogsPage = lazy(() =>
 
 function App() {
   return (
-    <Routes>
+    <>
+      <AnalyticsTracker />
+      <Routes>
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />
@@ -84,11 +88,13 @@ function App() {
         <Route path="applications" element={<AdminApplicationsPage />} />
         <Route path="messages" element={<AdminMessagesPage />} />
         <Route path="images" element={<AdminImagesPage />} />
+        <Route path="analytics" element={<AnalyticsPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />
         <Route path="security" element={<AdminSecurityPage />} />
         <Route path="audit-logs" element={<AdminAuditLogsPage />} />
       </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 }
 

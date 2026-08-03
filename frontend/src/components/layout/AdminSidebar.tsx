@@ -14,6 +14,7 @@ import {
   LogOut,
   ExternalLink,
   KeyRound,
+  ChartNoAxesCombined,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import { useAuth } from "@/context/AuthContext";
@@ -28,6 +29,7 @@ const items = [
   { to: "/admin/applications", key: "applications", icon: FileText },
   { to: "/admin/messages", key: "messages", icon: Mail },
   { to: "/admin/images", key: "images", icon: ImageIcon },
+  { to: "/admin/analytics", key: "analytics", icon: ChartNoAxesCombined },
   { to: "/admin/settings", key: "settings", icon: SettingsIcon },
   { to: "/admin/security", key: "security", icon: KeyRound },
   { to: "/admin/audit-logs", key: "auditLogs", icon: ScrollText },

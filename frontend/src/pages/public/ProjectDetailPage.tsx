@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, FolderKanban } from "lucide-react";
@@ -11,6 +12,7 @@ import { Badge } from "@/components/ui/Card";
 import { assetUrl, type ApiErrorShape } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { useSeo } from "@/hooks/useSeo";
+import { trackPublicEvent } from "@/analytics/ga";
 
 export const ProjectDetailPage = () => {
   const { id } = useParams();
@@ -26,7 +28,20 @@ export const ProjectDetailPage = () => {
   });
 
   const title = project ? pick(project.titleEn, project.titleAr, i18n.language) : "";
+  const trackedProjectId = useRef<number | null>(null);
   useSeo(title || t("projects.title"));
+
+  useEffect(() => {
+    if (!project || trackedProjectId.current === project.id) return;
+    trackedProjectId.current = project.id;
+    trackPublicEvent("view_project", {
+      project_id: project.id,
+      project_name: project.titleEn,
+      project_category: project.categoryEn,
+      language: i18n.language,
+      page_path: window.location.pathname,
+    });
+  }, [i18n.language, project]);
 
   if (isLoading) return <div className="pt-32 sm:pt-40"><LoadingState /></div>;
   if (isError && (error as ApiErrorShape)?.status !== 404) {

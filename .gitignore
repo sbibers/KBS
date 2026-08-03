@@ -8,6 +8,8 @@ pnpm-debug.log*
 # Environment files and secrets
 .env
 .env.*
+secrets/
+/*-analytics-api-*.json
 !.env.example
 !**/.env.example
 !.env.test.example

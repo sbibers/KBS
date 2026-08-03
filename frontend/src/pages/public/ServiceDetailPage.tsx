@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -12,6 +13,7 @@ import { pickServiceIcon } from "@/utils/serviceIcon";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { useSeo } from "@/hooks/useSeo";
 import { officialServices } from "@/content/officialContent";
+import { trackPublicEvent } from "@/analytics/ga";
 
 export const ServiceDetailPage = () => {
   const { id } = useParams();
@@ -27,7 +29,19 @@ export const ServiceDetailPage = () => {
   const services = data && data.length > 0 ? data : data ? officialServices : [];
   const service = services.find((s) => s.id === Number(id));
   const title = service ? pick(service.titleEn, service.titleAr, i18n.language) : "";
+  const trackedServiceId = useRef<number | null>(null);
   useSeo(title || t("services.title"));
+
+  useEffect(() => {
+    if (!service || trackedServiceId.current === service.id) return;
+    trackedServiceId.current = service.id;
+    trackPublicEvent("view_service", {
+      service_id: service.id,
+      service_name: service.titleEn,
+      language: i18n.language,
+      page_path: window.location.pathname,
+    });
+  }, [i18n.language, service]);
 
   if (isLoading) return <div className="pt-32 sm:pt-40"><LoadingState /></div>;
   if (isError) return <div className="pt-32 sm:pt-40"><ErrorState onRetry={() => refetch()} /></div>;

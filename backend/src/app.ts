@@ -19,6 +19,7 @@ import settingsRoutes from "./routes/settings/settings.routes";
 import messageRoutes from "./routes/message/message.routes";
 import statisticsRoutes from "./routes/statistics/statistics.routes";
 import auditLogRoutes from "./routes/auditLog/auditLog.routes";
+import analyticsRoutes from "./routes/analytics/analytics.routes";
 import { notFoundHandler, errorHandler } from "./middleware/error.middleware";
 
 
@@ -151,6 +152,13 @@ app.use(
 app.use(
     "/api/audit-logs",
     auditLogRoutes
+);
+
+
+// Google Analytics reports (authenticated administrators only)
+app.use(
+    "/api/admin/analytics",
+    analyticsRoutes
 );
 
 

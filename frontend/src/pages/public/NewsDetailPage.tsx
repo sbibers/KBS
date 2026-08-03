@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Newspaper } from "lucide-react";
@@ -11,6 +12,7 @@ import { Badge } from "@/components/ui/Card";
 import { assetUrl, type ApiErrorShape } from "@/api/axios";
 import { pick, formatDate } from "@/utils/localized";
 import { useSeo } from "@/hooks/useSeo";
+import { trackPublicEvent } from "@/analytics/ga";
 
 export const NewsDetailPage = () => {
   const { id } = useParams();
@@ -26,7 +28,19 @@ export const NewsDetailPage = () => {
   });
 
   const title = news ? pick(news.titleEn, news.titleAr, i18n.language) : "";
+  const trackedNewsId = useRef<number | null>(null);
   useSeo(title || t("news.title"));
+
+  useEffect(() => {
+    if (!news || trackedNewsId.current === news.id) return;
+    trackedNewsId.current = news.id;
+    trackPublicEvent("view_news", {
+      news_id: news.id,
+      news_title: news.titleEn,
+      language: i18n.language,
+      page_path: window.location.pathname,
+    });
+  }, [i18n.language, news]);
 
   if (isLoading) return <div className="pt-32 sm:pt-40"><LoadingState /></div>;
   if (isError && (error as ApiErrorShape)?.status !== 404) {
