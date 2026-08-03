@@ -4,8 +4,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
+  ArrowUpRight,
   CheckCircle2,
-  ExternalLink,
   Mail,
   MapPin,
   Phone,
@@ -15,6 +15,7 @@ import { messagesApi } from "@/api/messages.api";
 import { settingsApi } from "@/api/settings.api";
 import { Section } from "@/components/ui/Section";
 import { HeroBanner } from "@/components/shared/HeroBanner";
+import { SocialIcon, type SocialNetwork } from "@/components/shared/SocialIcon";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { Input, Textarea } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
@@ -34,27 +35,6 @@ const buildSchema = (t: (key: string) => string) =>
   });
 
 type FormValues = z.infer<ReturnType<typeof buildSchema>>;
-type SocialKind = "facebook" | "instagram" | "linkedin";
-
-const SocialMark = ({ kind }: { kind: SocialKind }) => {
-  if (kind === "facebook") {
-    return <span className="text-lg font-black leading-none" aria-hidden="true">f</span>;
-  }
-
-  if (kind === "instagram") {
-    return (
-      <span
-        aria-hidden="true"
-        className="relative h-4 w-4 rounded-[5px] border-[1.7px] border-current"
-      >
-        <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.4px] border-current" />
-        <span className="absolute right-[2px] top-[2px] h-0.5 w-0.5 rounded-full bg-current" />
-      </span>
-    );
-  }
-
-  return <span className="text-[11px] font-black leading-none tracking-[-0.04em]" aria-hidden="true">in</span>;
-};
 
 const AMMAN_MAP_SRC =
   "https://www.openstreetmap.org/export/embed.html?bbox=35.86%2C31.90%2C35.96%2C32.00&layer=mapnik&marker=31.9539%2C35.9106";
@@ -88,21 +68,21 @@ export const ContactPage = () => {
   const email = settings?.email || "Khalil@kbs.jo";
   const phones = [officialContact.phone];
   const address = settings ? pick(settings.addressEn || "", settings.addressAr || "", i18n.language) : "";
-  const socials = [
+  const socials: Array<{ label: string; href: string; network: SocialNetwork }> = [
     {
       label: "Facebook",
       href: settings?.facebook || officialContact.socials.facebook,
-      kind: "facebook" as const,
+      network: "facebook",
     },
     {
       label: "Instagram",
       href: settings?.instagram || officialContact.socials.instagram,
-      kind: "instagram" as const,
+      network: "instagram",
     },
     {
       label: "LinkedIn",
       href: settings?.linkedin || officialContact.socials.linkedin,
-      kind: "linkedin" as const,
+      network: "linkedin",
     },
   ];
 
@@ -163,34 +143,38 @@ export const ContactPage = () => {
           </ul>
           <p className="mt-8 text-sm text-on-surface-variant/70">{t("contact.workingHours")}</p>
 
-          <div className="mt-8 border-t border-outline-variant/60 pt-7">
-            <h3 className="text-base font-bold text-on-surface">{t("contact.followUs")}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-on-surface-variant">
-              {t("contact.followDescription")}
-            </p>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-              {socials.map(({ label, href, kind }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${label} — ${t("contact.opensNewTab")}`}
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-outline-variant/60 bg-surface-container-lowest px-3.5 py-3 shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-green-500/35 hover:shadow-premium-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 motion-reduce:transform-none"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-700 transition-colors duration-300 group-hover:bg-green-100">
-                      <SocialMark kind={kind} />
+          <div className="relative mt-8 overflow-hidden rounded-[1.75rem] bg-space-900 p-5 shadow-premium-sm sm:p-6">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -end-16 -top-16 h-40 w-40 rounded-full bg-green-500/15 blur-3xl"
+            />
+            <div className="relative">
+              <h3 className="text-lg font-extrabold text-white">{t("contact.followUs")}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-white/60">
+                {t("contact.followDescription")}
+              </p>
+              <div className="mt-5 grid grid-cols-1 gap-2.5">
+                {socials.map(({ label, href, network }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${label} — ${t("contact.opensNewTab")}`}
+                    className="group flex min-w-0 items-center gap-2.5 rounded-2xl border border-white/10 bg-white/5 p-2.5 text-white transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-green-400/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 motion-reduce:transform-none"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-400/15 text-green-400 transition-[background-color,color] duration-300 group-hover:bg-green-400 group-hover:text-space-950">
+                      <SocialIcon network={network} size={19} strokeWidth={2} />
                     </span>
-                    <span className="text-sm font-semibold text-on-surface">{label}</span>
-                  </span>
-                  <ExternalLink
-                    size={14}
-                    aria-hidden="true"
-                    className="shrink-0 text-on-surface-variant/55 transition-colors duration-300 group-hover:text-green-700"
-                  />
-                </a>
-              ))}
+                    <span className="min-w-0 flex-1 truncate text-sm font-bold">{label}</span>
+                    <ArrowUpRight
+                      size={15}
+                      aria-hidden="true"
+                      className="shrink-0 text-white/35 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green-400 motion-reduce:transform-none rtl:group-hover:-translate-x-0.5"
+                    />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </FadeIn>

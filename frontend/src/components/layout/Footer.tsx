@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Mail, Phone, MapPin, Globe2 } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, MapPin, Globe2 } from "lucide-react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
+import { SocialIcon, type SocialNetwork } from "@/components/shared/SocialIcon";
 import { settingsApi } from "@/api/settings.api";
 import { pick } from "@/utils/localized";
 import { officialContact } from "@/content/officialContent";
@@ -26,10 +27,22 @@ export const Footer = () => {
     ? pick(settings.addressEn || "", settings.addressAr || "", i18n.language)
     : "";
 
-  const socials = [
-    { label: "LinkedIn", href: settings?.linkedin || officialContact.socials.linkedin },
-    { label: "Facebook", href: settings?.facebook || officialContact.socials.facebook },
-    { label: "Instagram", href: settings?.instagram || officialContact.socials.instagram },
+  const socials: Array<{ label: string; href: string; network: SocialNetwork }> = [
+    {
+      label: "LinkedIn",
+      href: settings?.linkedin || officialContact.socials.linkedin,
+      network: "linkedin",
+    },
+    {
+      label: "Facebook",
+      href: settings?.facebook || officialContact.socials.facebook,
+      network: "facebook",
+    },
+    {
+      label: "Instagram",
+      href: settings?.instagram || officialContact.socials.instagram,
+      network: "instagram",
+    },
   ];
 
   return (
@@ -65,16 +78,25 @@ export const Footer = () => {
           {socials.length > 0 && (
             <div>
               <h4 className="text-lg font-bold text-fawn-400">{t("footer.socials")}</h4>
-              <ul className="mt-5 space-y-3">
-                {socials.map((social) => (
-                  <li key={social.label}>
+              <ul className="mt-5 space-y-2.5">
+                {socials.map(({ label, href, network }) => (
+                  <li key={label}>
                     <a
-                      href={social.href}
+                      href={href}
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex rounded-sm text-sm text-white/65 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-white motion-reduce:transform-none rtl:hover:-translate-x-0.5"
+                      rel="noopener noreferrer"
+                      aria-label={`${label} — ${t("contact.opensNewTab")}`}
+                      className="group flex items-center gap-3 rounded-2xl border border-white/8 bg-white/[0.035] p-2.5 text-white/70 transition-[border-color,background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:border-green-400/30 hover:bg-white/[0.07] hover:text-white motion-reduce:transform-none"
                     >
-                      {social.label}
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-green-400 transition-[background-color,color] duration-300 group-hover:bg-green-400 group-hover:text-space-950">
+                        <SocialIcon network={network} size={17} strokeWidth={2} />
+                      </span>
+                      <span className="flex-1 text-sm font-semibold">{label}</span>
+                      <ArrowUpRight
+                        size={14}
+                        aria-hidden="true"
+                        className="text-white/30 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green-400 motion-reduce:transform-none rtl:group-hover:-translate-x-0.5"
+                      />
                     </a>
                   </li>
                 ))}
