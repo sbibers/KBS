@@ -2,6 +2,7 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from "re
 import { authApi } from "@/api/auth.api";
 import { tokenStorage } from "@/api/axios";
 import { decodeToken, isTokenExpired, type DecodedAdminToken } from "@/utils/jwt";
+import { trackAnalyticsEvent } from "@/analytics/ga";
 
 interface AuthContextValue {
   admin: DecodedAdminToken | null;
@@ -27,10 +28,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const login = async (email: string, password: string) => {
     const res = await authApi.login({ email, password });
     tokenStorage.set(res.token);
-    setAdmin(decodeToken(res.token));
+    const decoded = decodeToken(res.token);
+    setAdmin(decoded);
+    trackAnalyticsEvent("login", {
+      method: "password",
+      role: decoded?.role,
+    });
   };
 
   const logout = () => {
+    trackAnalyticsEvent("logout", { page_path: window.location.pathname });
     tokenStorage.clear();
     setAdmin(null);
   };

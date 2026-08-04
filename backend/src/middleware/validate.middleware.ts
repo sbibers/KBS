@@ -37,3 +37,34 @@ export const validateQuery = (schema: ZodType) => {
         next();
     };
 };
+
+export const validateAnalyticsDateRange = (schema: ZodType) => {
+    return (req: Request, _res: Response, next: NextFunction) => {
+        const result = schema.safeParse(req.query);
+
+        if (!result.success) {
+            throw new AppError(
+                result.error.issues.map((issue) => issue.message).join(", "),
+                400
+            );
+        }
+
+        req.analyticsDateRange = result.data as Express.Request["analyticsDateRange"];
+        next();
+    };
+};
+
+export const validateEmptyQuery = (schema: ZodType) => {
+    return (req: Request, _res: Response, next: NextFunction) => {
+        const result = schema.safeParse(req.query);
+
+        if (!result.success) {
+            throw new AppError(
+                result.error.issues.map((issue) => issue.message).join(", "),
+                400
+            );
+        }
+
+        next();
+    };
+};

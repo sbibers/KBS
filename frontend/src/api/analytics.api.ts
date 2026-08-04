@@ -45,20 +45,53 @@ export interface AnalyticsDeviceItem {
   sessions: number;
 }
 
+export interface AnalyticsBrowserItem {
+  browser: string;
+  users: number;
+  sessions: number;
+}
+
+export interface AnalyticsEventItem {
+  event: string;
+  eventCount: number;
+  users: number;
+}
+
+export interface AnalyticsHealth {
+  googleAnalyticsConfigured: boolean;
+  credentialsFound: boolean;
+  propertyIdConfigured: boolean;
+  authentication: "success" | "failed" | "not_configured";
+  apiReachable: boolean;
+  lastCheck: string;
+  errors: string[];
+}
+
 export interface AnalyticsRealtime {
   activeUsers: number;
   topActivePages: Array<{ page: string; activeUsers: number }>;
 }
 
+export interface AnalyticsDateRange {
+  startDate?: string;
+  endDate?: string;
+}
+
 export const analyticsApi = {
-  overview: () => api.get<AnalyticsOverview>("/admin/analytics/overview").then((response) => response.data),
-  pages: () =>
-    api.get<{ pages: AnalyticsPageItem[] }>("/admin/analytics/pages").then((response) => response.data),
-  sources: () =>
-    api.get<{ sources: AnalyticsSourceItem[] }>("/admin/analytics/sources").then((response) => response.data),
-  countries: () =>
-    api.get<{ countries: AnalyticsCountryItem[] }>("/admin/analytics/countries").then((response) => response.data),
-  devices: () =>
-    api.get<{ devices: AnalyticsDeviceItem[] }>("/admin/analytics/devices").then((response) => response.data),
+  overview: (range?: AnalyticsDateRange) =>
+    api.get<AnalyticsOverview>("/admin/analytics/overview", { params: range }).then((response) => response.data),
+  pages: (range?: AnalyticsDateRange) =>
+    api.get<{ pages: AnalyticsPageItem[] }>("/admin/analytics/pages", { params: range }).then((response) => response.data),
+  sources: (range?: AnalyticsDateRange) =>
+    api.get<{ sources: AnalyticsSourceItem[] }>("/admin/analytics/sources", { params: range }).then((response) => response.data),
+  countries: (range?: AnalyticsDateRange) =>
+    api.get<{ countries: AnalyticsCountryItem[] }>("/admin/analytics/countries", { params: range }).then((response) => response.data),
+  devices: (range?: AnalyticsDateRange) =>
+    api.get<{ devices: AnalyticsDeviceItem[] }>("/admin/analytics/devices", { params: range }).then((response) => response.data),
+  browsers: (range?: AnalyticsDateRange) =>
+    api.get<{ browsers: AnalyticsBrowserItem[] }>("/admin/analytics/browsers", { params: range }).then((response) => response.data),
+  events: (range?: AnalyticsDateRange) =>
+    api.get<{ events: AnalyticsEventItem[] }>("/admin/analytics/events", { params: range }).then((response) => response.data),
   realtime: () => api.get<AnalyticsRealtime>("/admin/analytics/realtime").then((response) => response.data),
+  health: () => api.get<AnalyticsHealth>("/admin/analytics/health").then((response) => response.data),
 };

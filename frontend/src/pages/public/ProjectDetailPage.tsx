@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/Card";
 import { assetUrl, type ApiErrorShape } from "@/api/axios";
 import { pick } from "@/utils/localized";
 import { useSeo } from "@/hooks/useSeo";
-import { trackPublicEvent } from "@/analytics/ga";
+import { trackAnalyticsEvent } from "@/analytics/ga";
 
 export const ProjectDetailPage = () => {
   const { id } = useParams();
@@ -34,7 +34,7 @@ export const ProjectDetailPage = () => {
   useEffect(() => {
     if (!project || trackedProjectId.current === project.id) return;
     trackedProjectId.current = project.id;
-    trackPublicEvent("view_project", {
+    trackAnalyticsEvent("project_view", {
       project_id: project.id,
       project_name: project.titleEn,
       project_category: project.categoryEn,

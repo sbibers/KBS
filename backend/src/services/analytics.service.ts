@@ -1,10 +1,16 @@
 import { BetaAnalyticsDataClient, protos } from "@google-analytics/data";
+import fs from "fs";
 import { env } from "../config/env";
 import { AppError } from "../utils/AppError";
+import type { AnalyticsDateRange } from "../validation/analytics.validation";
 
 const CACHE_TTL_MS = 60_000;
 const REPORT_START_DATE = "29daysAgo";
 const REPORT_END_DATE = "today";
+const DEFAULT_DATE_RANGE: AnalyticsDateRange = {
+    startDate: REPORT_START_DATE,
+    endDate: REPORT_END_DATE
+};
 
 type AnalyticsRow = protos.google.analytics.data.v1beta.IRow;
 
@@ -27,6 +33,27 @@ export interface AnalyticsOverview {
     trafficOverTime: TrafficPoint[];
 }
 
+export interface AnalyticsHealth {
+    googleAnalyticsConfigured: boolean;
+    credentialsFound: boolean;
+    propertyIdConfigured: boolean;
+    authentication: "success" | "failed" | "not_configured";
+    apiReachable: boolean;
+    lastCheck: string;
+    errors: string[];
+}
+
+interface ServiceAccountCredentials {
+    client_email: string;
+    private_key: string;
+}
+
+export interface AnalyticsServiceOptions {
+    propertyId?: string | null;
+    credentialsPath?: string | null;
+    clientFactory?: (credentials: ServiceAccountCredentials) => BetaAnalyticsDataClient;
+}
+
 interface CacheEntry<T> {
     value: T;
     expiresAt: number;
@@ -38,6 +65,22 @@ const dimensionValue = (row: AnalyticsRow, index: number) =>
 const metricValue = (row: AnalyticsRow, index: number) => {
     const value = Number(row.metricValues?.[index]?.value ?? 0);
     return Number.isFinite(value) ? value : 0;
+};
+
+const safeErrorCode = (error: unknown) => {
+    if (!error || typeof error !== "object") return undefined;
+    const value = (error as { code?: unknown }).code;
+    return typeof value === "string" || typeof value === "number" ? String(value) : undefined;
+};
+
+const logAnalyticsFailure = (context: string, error: unknown) => {
+    const code = safeErrorCode(error);
+    console.error(`[analytics] ${context}${code ? ` (code: ${code})` : ""}`);
+};
+
+const diagnosticError = (message: string, error?: unknown) => {
+    const code = safeErrorCode(error);
+    return env.NODE_ENV !== "production" && code ? `${message} (code: ${code})` : message;
 };
 
 const formatAnalyticsDate = (value: string) =>
@@ -60,27 +103,164 @@ const publicPageFilter = () => ({
 
 export class AnalyticsService {
     private client: BetaAnalyticsDataClient | null = null;
+    private credentialsLoaded = false;
     private readonly cache = new Map<string, CacheEntry<unknown>>();
     private readonly inFlight = new Map<string, Promise<unknown>>();
+    private healthCache: CacheEntry<AnalyticsHealth> | null = null;
+    private readonly propertyId: string | undefined;
+    private readonly credentialsPath: string | undefined;
+    private readonly clientFactory: (credentials: ServiceAccountCredentials) => BetaAnalyticsDataClient;
+
+    constructor(options: AnalyticsServiceOptions = {}) {
+        this.propertyId = Object.prototype.hasOwnProperty.call(options, "propertyId")
+            ? options.propertyId?.trim() || undefined
+            : env.GA_PROPERTY_ID;
+        this.credentialsPath = Object.prototype.hasOwnProperty.call(options, "credentialsPath")
+            ? options.credentialsPath?.trim() || undefined
+            : env.GOOGLE_APPLICATION_CREDENTIALS;
+        this.clientFactory = options.clientFactory
+            ?? ((credentials) => new BetaAnalyticsDataClient({ credentials }));
+    }
 
     private get property() {
-        if (!env.GA_PROPERTY_ID) {
+        if (!this.propertyId) {
             throw new AppError("Google Analytics is not configured", 503);
         }
 
-        const propertyId = env.GA_PROPERTY_ID.replace(/^properties\//, "");
+        const propertyId = this.propertyId.replace(/^properties\//, "");
+        if (!/^\d+$/.test(propertyId)) {
+            throw new AppError("Google Analytics Property ID is invalid", 503);
+        }
         return `properties/${propertyId}`;
+    }
+
+    private credentialsFileFound() {
+        if (this.credentialsLoaded) return true;
+        if (!this.credentialsPath) return false;
+        try {
+            fs.accessSync(this.credentialsPath, fs.constants.R_OK);
+            return fs.statSync(this.credentialsPath).isFile();
+        } catch {
+            return false;
+        }
     }
 
     private getClient() {
         if (!this.client) {
-            this.client = new BetaAnalyticsDataClient(
-                env.GOOGLE_APPLICATION_CREDENTIALS
-                    ? { keyFilename: env.GOOGLE_APPLICATION_CREDENTIALS }
-                    : undefined
-            );
+            if (!this.credentialsPath) {
+                throw new AppError("Google Analytics credentials are not configured", 503);
+            }
+
+            try {
+                const rawCredentials = fs.readFileSync(this.credentialsPath, "utf8");
+                const parsedCredentials = JSON.parse(rawCredentials) as {
+                    client_email?: unknown;
+                    private_key?: unknown;
+                };
+
+                if (
+                    typeof parsedCredentials.client_email !== "string" ||
+                    typeof parsedCredentials.private_key !== "string"
+                ) {
+                    throw new Error("Required service-account fields are missing");
+                }
+
+                const credentials = {
+                    client_email: parsedCredentials.client_email,
+                    private_key: parsedCredentials.private_key
+                };
+                this.credentialsLoaded = true;
+
+                // Supplying the parsed object avoids a deferred key-file read
+                // inside google-auth-library. A missing key file can otherwise
+                // create a second, unhandled rejection after the API response
+                // has already been converted to a controlled 503.
+                this.client = this.clientFactory(credentials);
+            } catch (error) {
+                logAnalyticsFailure("credentials could not be loaded", error);
+                throw new AppError("Google Analytics credentials are unavailable", 503);
+            }
         }
         return this.client;
+    }
+
+    async getHealth(force = false): Promise<AnalyticsHealth> {
+        if (!force && this.healthCache && this.healthCache.expiresAt > Date.now()) {
+            return this.healthCache.value;
+        }
+
+        const errors: string[] = [];
+        const propertyIdConfigured = Boolean(this.propertyId);
+        const propertyIdValid = Boolean(
+            this.propertyId && /^\d+$/.test(this.propertyId.replace(/^properties\//, ""))
+        );
+        const credentialsFound = this.credentialsFileFound();
+        let authentication: AnalyticsHealth["authentication"] = "not_configured";
+        let apiReachable = false;
+        let client: BetaAnalyticsDataClient | null = null;
+
+        if (!propertyIdConfigured) {
+            errors.push("Google Analytics Property ID is not configured.");
+        } else if (!propertyIdValid) {
+            errors.push("Google Analytics Property ID is invalid.");
+        }
+
+        if (!this.credentialsPath) {
+            errors.push("Google Analytics credentials path is not configured.");
+        } else if (!credentialsFound) {
+            errors.push("Google Analytics credentials file was not found or is not readable.");
+        }
+
+        if (credentialsFound) {
+            try {
+                client = this.getClient();
+                const authClient = await client.auth.getClient();
+                await authClient.getAccessToken();
+                authentication = "success";
+            } catch (error) {
+                authentication = "failed";
+                logAnalyticsFailure("authentication diagnostic failed", error);
+                errors.push(diagnosticError("Google Analytics authentication failed.", error));
+            }
+        }
+
+        if (authentication === "success" && propertyIdValid && client) {
+            try {
+                await client.runReport({
+                    property: this.property,
+                    dateRanges: [{ startDate: "today", endDate: "today" }],
+                    metrics: [{ name: "activeUsers" }],
+                    limit: 1
+                });
+                apiReachable = true;
+            } catch (error) {
+                logAnalyticsFailure("Data API diagnostic failed", error);
+                errors.push(diagnosticError(
+                    "Google Analytics Data API is unavailable or the Property ID is inaccessible.",
+                    error
+                ));
+            }
+        }
+
+        const health: AnalyticsHealth = {
+            googleAnalyticsConfigured: propertyIdValid && credentialsFound,
+            credentialsFound,
+            propertyIdConfigured,
+            authentication,
+            apiReachable,
+            lastCheck: new Date().toISOString(),
+            errors
+        };
+
+        this.healthCache = { value: health, expiresAt: Date.now() + CACHE_TTL_MS };
+        return health;
+    }
+
+    async runStartupDiagnostic() {
+        const health = await this.getHealth(true);
+        const log = health.apiReachable ? console.info : console.error;
+        log("[analytics] startup diagnostic", health);
+        return health;
     }
 
     private async cached<T>(key: string, loader: () => Promise<T>): Promise<T> {
@@ -105,8 +285,7 @@ export class AnalyticsService {
                 }
                 if (error instanceof AppError) throw error;
 
-                const message = error instanceof Error ? error.message : "Unknown Google Analytics error";
-                console.error("Google Analytics Data API request failed:", message);
+                logAnalyticsFailure("Data API report request failed", error);
                 throw new AppError("Analytics data is temporarily unavailable", 503);
             })
             .finally(() => this.inFlight.delete(key));
@@ -115,14 +294,14 @@ export class AnalyticsService {
         return request;
     }
 
-    async getOverview(): Promise<AnalyticsOverview> {
-        return this.cached("overview", async () => {
+    async getOverview(dateRange: AnalyticsDateRange = DEFAULT_DATE_RANGE): Promise<AnalyticsOverview> {
+        return this.cached(`overview:${dateRange.startDate}:${dateRange.endDate}`, async () => {
             const property = this.property;
             const client = this.getClient();
             const [summaryResponse, trafficResponse] = await Promise.all([
                 client.runReport({
                     property,
-                    dateRanges: [{ startDate: REPORT_START_DATE, endDate: REPORT_END_DATE }],
+                    dateRanges: [dateRange],
                     metrics: [
                         { name: "totalUsers" },
                         { name: "newUsers" },
@@ -137,7 +316,7 @@ export class AnalyticsService {
                 }),
                 client.runReport({
                     property,
-                    dateRanges: [{ startDate: REPORT_START_DATE, endDate: REPORT_END_DATE }],
+                    dateRanges: [dateRange],
                     dimensions: [{ name: "date" }],
                     metrics: [
                         { name: "activeUsers" },
@@ -146,7 +325,7 @@ export class AnalyticsService {
                     ],
                     dimensionFilter: publicPageFilter(),
                     orderBys: [{ dimension: { dimensionName: "date" } }],
-                    limit: 31
+                    limit: 366
                 })
             ]);
 
@@ -172,13 +351,13 @@ export class AnalyticsService {
         });
     }
 
-    async getPages() {
-        return this.cached("pages", async () => {
+    async getPages(dateRange: AnalyticsDateRange = DEFAULT_DATE_RANGE) {
+        return this.cached(`pages:${dateRange.startDate}:${dateRange.endDate}`, async () => {
             const property = this.property;
             const client = this.getClient();
             const [response] = await client.runReport({
                 property,
-                dateRanges: [{ startDate: REPORT_START_DATE, endDate: REPORT_END_DATE }],
+                dateRanges: [dateRange],
                 dimensions: [{ name: "pagePath" }, { name: "pageTitle" }],
                 metrics: [{ name: "screenPageViews" }, { name: "activeUsers" }],
                 dimensionFilter: publicPageFilter(),
@@ -197,13 +376,13 @@ export class AnalyticsService {
         });
     }
 
-    async getSources() {
-        return this.cached("sources", async () => {
+    async getSources(dateRange: AnalyticsDateRange = DEFAULT_DATE_RANGE) {
+        return this.cached(`sources:${dateRange.startDate}:${dateRange.endDate}`, async () => {
             const property = this.property;
             const client = this.getClient();
             const [response] = await client.runReport({
                 property,
-                dateRanges: [{ startDate: REPORT_START_DATE, endDate: REPORT_END_DATE }],
+                dateRanges: [dateRange],
                 dimensions: [{ name: "sessionSource" }, { name: "sessionMedium" }],
                 metrics: [{ name: "sessions" }, { name: "activeUsers" }],
                 dimensionFilter: publicPageFilter(),
@@ -222,13 +401,13 @@ export class AnalyticsService {
         });
     }
 
-    async getCountries() {
-        return this.cached("countries", async () => {
+    async getCountries(dateRange: AnalyticsDateRange = DEFAULT_DATE_RANGE) {
+        return this.cached(`countries:${dateRange.startDate}:${dateRange.endDate}`, async () => {
             const property = this.property;
             const client = this.getClient();
             const [response] = await client.runReport({
                 property,
-                dateRanges: [{ startDate: REPORT_START_DATE, endDate: REPORT_END_DATE }],
+                dateRanges: [dateRange],
                 dimensions: [{ name: "country" }],
                 metrics: [{ name: "activeUsers" }, { name: "sessions" }],
                 dimensionFilter: publicPageFilter(),
@@ -246,13 +425,13 @@ export class AnalyticsService {
         });
     }
 
-    async getDevices() {
-        return this.cached("devices", async () => {
+    async getDevices(dateRange: AnalyticsDateRange = DEFAULT_DATE_RANGE) {
+        return this.cached(`devices:${dateRange.startDate}:${dateRange.endDate}`, async () => {
             const property = this.property;
             const client = this.getClient();
             const [response] = await client.runReport({
                 property,
-                dateRanges: [{ startDate: REPORT_START_DATE, endDate: REPORT_END_DATE }],
+                dateRanges: [dateRange],
                 dimensions: [{ name: "deviceCategory" }],
                 metrics: [{ name: "activeUsers" }, { name: "sessions" }],
                 dimensionFilter: publicPageFilter(),
@@ -272,6 +451,54 @@ export class AnalyticsService {
                         sessions: row ? metricValue(row, 1) : 0
                     };
                 })
+            };
+        });
+    }
+
+    async getBrowsers(dateRange: AnalyticsDateRange = DEFAULT_DATE_RANGE) {
+        return this.cached(`browsers:${dateRange.startDate}:${dateRange.endDate}`, async () => {
+            const property = this.property;
+            const client = this.getClient();
+            const [response] = await client.runReport({
+                property,
+                dateRanges: [dateRange],
+                dimensions: [{ name: "browser" }],
+                metrics: [{ name: "activeUsers" }, { name: "sessions" }],
+                dimensionFilter: publicPageFilter(),
+                orderBys: [{ metric: { metricName: "activeUsers" }, desc: true }],
+                limit: 10
+            });
+
+            return {
+                browsers: (response.rows ?? []).map((row) => ({
+                    browser: dimensionValue(row, 0),
+                    users: metricValue(row, 0),
+                    sessions: metricValue(row, 1)
+                }))
+            };
+        });
+    }
+
+    async getEvents(dateRange: AnalyticsDateRange = DEFAULT_DATE_RANGE) {
+        return this.cached(`events:${dateRange.startDate}:${dateRange.endDate}`, async () => {
+            const property = this.property;
+            const client = this.getClient();
+            const [response] = await client.runReport({
+                property,
+                dateRanges: [dateRange],
+                dimensions: [{ name: "eventName" }],
+                metrics: [{ name: "eventCount" }, { name: "activeUsers" }],
+                dimensionFilter: publicPageFilter(),
+                orderBys: [{ metric: { metricName: "eventCount" }, desc: true }],
+                limit: 20
+            });
+
+            return {
+                events: (response.rows ?? []).map((row) => ({
+                    event: dimensionValue(row, 0),
+                    eventCount: metricValue(row, 0),
+                    users: metricValue(row, 1)
+                }))
             };
         });
     }

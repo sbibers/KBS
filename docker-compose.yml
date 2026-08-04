@@ -20,30 +20,18 @@ services:
       # in docker-compose.prod.yml.
       - "5433:5432"
 
-  analytics-credentials-init:
-    image: kbs-backend
-    restart: "no"
-    user: "0:0"
-    read_only: true
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - >-
-        install -m 0400 -o 1000 -g 1000
-        /source/google-analytics-service-account.json
-        /target/google-analytics-service-account.json
-    volumes:
-      - ./secrets/google-analytics-service-account.json:/source/google-analytics-service-account.json:ro
-      - analytics_credentials:/target
-
   backend:
     build:
       context: ./backend
+    # Root is used only by the entrypoint and the Analytics startup preload.
+    # server.ts drops to UID/GID 1000 before opening the HTTP listener. This
+    # permits read-only bind credentials on rootless Docker/NFS hosts without
+    # leaving the application server privileged.
+    user: "0:0"
     restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
-      analytics-credentials-init:
-        condition: service_completed_successfully
     environment:
       NODE_ENV: production
       PORT: 5000
@@ -52,12 +40,12 @@ services:
       FRONTEND_URL: ${FRONTEND_URL}
       UPLOAD_PATH: /app/uploads
       GA_PROPERTY_ID: ${GA_PROPERTY_ID:-}
-      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS:-}
+      GOOGLE_APPLICATION_CREDENTIALS: /app/credentials/google-service-account.json
       # Backend is always reached via the frontend nginx proxy in Docker.
       TRUST_PROXY: "1"
     volumes:
       - backend_uploads:/app/uploads
-      - analytics_credentials:/run/secrets:ro
+      - ./credentials/google-service-account.json:/app/credentials/google-service-account.json:ro
     healthcheck:
       test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
       interval: 10s
@@ -86,4 +74,3 @@ services:
 volumes:
   pgdata:
   backend_uploads:
-  analytics_credentials:

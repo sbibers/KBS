@@ -1,4 +1,5 @@
 import type { AdminJwtPayload } from "../utils/jwt";
+import type { AnalyticsDateRange } from "../validation/analytics.validation";
 
 declare global {
     namespace Express {
@@ -8,6 +9,7 @@ declare global {
                 page: number;
                 limit: number;
             };
+            analyticsDateRange?: AnalyticsDateRange;
         }
     }
 }

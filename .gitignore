@@ -9,6 +9,7 @@ pnpm-debug.log*
 .env
 .env.*
 secrets/
+credentials/
 /*-analytics-api-*.json
 !.env.example
 !**/.env.example

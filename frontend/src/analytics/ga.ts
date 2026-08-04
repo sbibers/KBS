@@ -4,22 +4,12 @@ type AnalyticsValue = string | number | boolean;
 export type AnalyticsParameters = Record<string, AnalyticsValue | null | undefined>;
 
 let initialized = false;
-let lastPagePath = "";
+let initialPageViewTracked = false;
+let lastFallbackPageView: { path: string; sentAt: number } | null = null;
 const recentEvents = new Map<string, number>();
-
-const isPublicPath = (path: string) => !path.startsWith("/admin");
+const EVENT_DEDUPLICATION_WINDOW_MS = 300;
 
 const getMeasurementId = () => import.meta.env.VITE_GA_MEASUREMENT_ID?.trim();
-
-const setAnalyticsCollectionEnabled = (enabled: boolean) => {
-  const measurementId = getMeasurementId();
-  if (!measurementId || typeof window === "undefined") return;
-
-  // Google documents this property as the programmatic, per-stream opt-out.
-  // Keep it enabled for every admin route so enhanced-measurement events
-  // (scroll, history changes, engagement, etc.) cannot leak from the CMS.
-  (window as unknown as Record<string, unknown>)[`ga-disable-${measurementId}`] = !enabled;
-};
 
 const cleanParameters = (parameters: AnalyticsParameters) =>
   Object.fromEntries(
@@ -31,10 +21,6 @@ export const initializeAnalytics = () => {
 
   const measurementId = getMeasurementId();
   if (!measurementId) return false;
-
-  const canCollect = isPublicPath(window.location.pathname);
-  setAnalyticsCollectionEnabled(canCollect);
-  if (!canCollect) return false;
 
   try {
     ReactGA.initialize(measurementId, {
@@ -51,44 +37,57 @@ export const initializeAnalytics = () => {
   return initialized;
 };
 
-export const syncAnalyticsRoute = (path: string) => {
-  const canCollect = isPublicPath(path);
-  setAnalyticsCollectionEnabled(canCollect);
-
-  if (!canCollect) {
-    lastPagePath = "";
-    return false;
-  }
-
-  return initialized || initializeAnalytics();
+const sendPageView = (path: string) => {
+  ReactGA.send({
+    hitType: "pageview",
+    page: path,
+    page_path: path,
+    page_location: `${window.location.origin}${path}`,
+    title: document.title,
+    ...(import.meta.env.DEV ? { debug_mode: true } : {}),
+  });
 };
 
-export const trackPublicPageView = (path: string) => {
-  if (!isPublicPath(path)) {
-    setAnalyticsCollectionEnabled(false);
-    lastPagePath = "";
-    return;
-  }
-  if (!initialized && !initializeAnalytics()) return;
-  if (lastPagePath === path) return;
+const googleTagIsReady = () => {
+  const measurementId = getMeasurementId();
+  const tagManager = (window as Window & {
+    google_tag_manager?: Record<string, unknown>;
+  }).google_tag_manager;
 
-  lastPagePath = path;
+  return Boolean(measurementId && tagManager?.[measurementId]);
+};
+
+export const trackPageView = (path: string) => {
+  if (!initialized && !initializeAnalytics()) return;
+
   try {
-    ReactGA.send({
-      hitType: "pageview",
-      page: path,
-      page_path: path,
-      page_location: `${window.location.origin}${path}`,
-      title: document.title,
-      ...(import.meta.env.DEV ? { debug_mode: true } : {}),
-    });
+    if (!initialPageViewTracked) {
+      sendPageView(path);
+      initialPageViewTracked = true;
+      return;
+    }
+
+    // The GA4 stream owns SPA page views through Enhanced Measurement once
+    // its browser-history listener is installed. Before the async tag is
+    // ready, that listener does not exist yet, so send a fallback page view
+    // for early navigation. This closes the startup race without duplicating
+    // later history-based page views.
+    if (googleTagIsReady()) return;
+
+    const now = Date.now();
+    if (
+      lastFallbackPageView?.path === path &&
+      now - lastFallbackPageView.sentAt < EVENT_DEDUPLICATION_WINDOW_MS
+    ) return;
+
+    sendPageView(path);
+    lastFallbackPageView = { path, sentAt: now };
   } catch (error) {
     if (import.meta.env.DEV) console.warn("Google Analytics page view was not sent", error);
   }
 };
 
-export const trackPublicEvent = (name: string, parameters: AnalyticsParameters = {}) => {
-  if (!isPublicPath(window.location.pathname)) return;
+export const trackAnalyticsEvent = (name: string, parameters: AnalyticsParameters = {}) => {
   if (!initialized && !initializeAnalytics()) return;
 
   const cleaned = cleanParameters(parameters);
@@ -97,11 +96,16 @@ export const trackPublicEvent = (name: string, parameters: AnalyticsParameters =
   const lastSentAt = recentEvents.get(signature) ?? 0;
 
   // Prevent development StrictMode from duplicating effect-driven events.
-  if (now - lastSentAt < 300) return;
+  if (now - lastSentAt < EVENT_DEDUPLICATION_WINDOW_MS) return;
+  for (const [eventSignature, sentAt] of recentEvents) {
+    if (now - sentAt >= EVENT_DEDUPLICATION_WINDOW_MS) recentEvents.delete(eventSignature);
+  }
   recentEvents.set(signature, now);
 
   try {
     ReactGA.event(name, {
+      page_location: window.location.href,
+      page_title: document.title,
       ...cleaned,
       ...(import.meta.env.DEV ? { debug_mode: true } : {}),
     });

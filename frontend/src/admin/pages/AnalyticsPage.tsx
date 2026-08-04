@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import {
   analyticsApi,
+  type AnalyticsDateRange,
   type AnalyticsOverview,
   type TrafficPoint,
 } from "@/api/analytics.api";
@@ -34,6 +35,27 @@ const REFRESH_INTERVAL = 60_000;
 const CHART_WIDTH = 720;
 const CHART_HEIGHT = 230;
 const CHART_PADDING = 18;
+const MAX_DATE_RANGE_DAYS = 365;
+
+const dateInputValue = (date: Date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+const shiftDate = (value: string, days: number) => {
+  const date = new Date(`${value}T00:00:00`);
+  date.setDate(date.getDate() + days);
+  return dateInputValue(date);
+};
+
+const defaultDateRange = () => {
+  const endDate = new Date();
+  const startDate = new Date(endDate);
+  startDate.setDate(startDate.getDate() - 29);
+  return { startDate: dateInputValue(startDate), endDate: dateInputValue(endDate) };
+};
 
 const queryOptions = {
   refetchInterval: REFRESH_INTERVAL,
@@ -53,7 +75,7 @@ const AnalyticsSkeleton = () => (
       ))}
     </div>
     <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
-      {Array.from({ length: 6 }).map((_, index) => (
+      {Array.from({ length: 8 }).map((_, index) => (
         <Card key={index} className="h-80 p-6">
           <div className="h-5 w-40 rounded bg-space-800/10" />
           <div className="mt-8 h-56 rounded-2xl bg-space-800/5" />
@@ -208,14 +230,48 @@ const formatDuration = (seconds: number, locale: string) => {
 export const AnalyticsPage = () => {
   const { t, i18n } = useTranslation();
   useSeo(t("admin.analytics.title"));
+  const [dateRange, setDateRange] = useState<Required<AnalyticsDateRange>>(defaultDateRange);
+  const today = dateInputValue(new Date());
 
-  const overview = useQuery({ queryKey: ["analytics", "overview"], queryFn: analyticsApi.overview, ...queryOptions });
-  const pages = useQuery({ queryKey: ["analytics", "pages"], queryFn: analyticsApi.pages, ...queryOptions });
-  const sources = useQuery({ queryKey: ["analytics", "sources"], queryFn: analyticsApi.sources, ...queryOptions });
-  const countries = useQuery({ queryKey: ["analytics", "countries"], queryFn: analyticsApi.countries, ...queryOptions });
-  const devices = useQuery({ queryKey: ["analytics", "devices"], queryFn: analyticsApi.devices, ...queryOptions });
+  const updateStartDate = (startDate: string) => {
+    if (!startDate) return;
+    setDateRange((current) => ({
+      startDate,
+      endDate: current.endDate < startDate
+        ? startDate
+        : current.endDate > shiftDate(startDate, MAX_DATE_RANGE_DAYS)
+          ? shiftDate(startDate, MAX_DATE_RANGE_DAYS)
+          : current.endDate,
+    }));
+  };
+
+  const updateEndDate = (endDate: string) => {
+    if (!endDate) return;
+    setDateRange((current) => ({
+      startDate: current.startDate > endDate
+        ? endDate
+        : current.startDate < shiftDate(endDate, -MAX_DATE_RANGE_DAYS)
+          ? shiftDate(endDate, -MAX_DATE_RANGE_DAYS)
+          : current.startDate,
+      endDate,
+    }));
+  };
+
+  const rangeLabel = useMemo(() => {
+    const formatter = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" });
+    return `${formatter.format(new Date(`${dateRange.startDate}T00:00:00`))} – ${formatter.format(new Date(`${dateRange.endDate}T00:00:00`))}`;
+  }, [dateRange.endDate, dateRange.startDate, i18n.language]);
+
+  const rangeKey = [dateRange.startDate, dateRange.endDate];
+  const overview = useQuery({ queryKey: ["analytics", "overview", ...rangeKey], queryFn: () => analyticsApi.overview(dateRange), ...queryOptions });
+  const pages = useQuery({ queryKey: ["analytics", "pages", ...rangeKey], queryFn: () => analyticsApi.pages(dateRange), ...queryOptions });
+  const sources = useQuery({ queryKey: ["analytics", "sources", ...rangeKey], queryFn: () => analyticsApi.sources(dateRange), ...queryOptions });
+  const countries = useQuery({ queryKey: ["analytics", "countries", ...rangeKey], queryFn: () => analyticsApi.countries(dateRange), ...queryOptions });
+  const devices = useQuery({ queryKey: ["analytics", "devices", ...rangeKey], queryFn: () => analyticsApi.devices(dateRange), ...queryOptions });
+  const browsers = useQuery({ queryKey: ["analytics", "browsers", ...rangeKey], queryFn: () => analyticsApi.browsers(dateRange), ...queryOptions });
+  const events = useQuery({ queryKey: ["analytics", "events", ...rangeKey], queryFn: () => analyticsApi.events(dateRange), ...queryOptions });
   const realtime = useQuery({ queryKey: ["analytics", "realtime"], queryFn: analyticsApi.realtime, ...queryOptions });
-  const queries = [overview, pages, sources, countries, devices, realtime];
+  const queries = [overview, pages, sources, countries, devices, browsers, events, realtime];
   const isFetching = queries.some((query) => query.isFetching);
   const number = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 });
   const percent = new Intl.NumberFormat(i18n.language, { style: "percent", maximumFractionDigits: 1 });
@@ -238,12 +294,38 @@ export const AnalyticsPage = () => {
   return (
     <div>
       <AdminPageHeader title={t("admin.analytics.title")}>
-        <Button variant="outline" size="sm" icon={<RefreshCw size={15} />} loading={isFetching} onClick={retryAll}>
-          {t("admin.analytics.refresh")}
-        </Button>
+        <div className="flex flex-wrap items-end justify-end gap-2">
+          <label className="flex flex-col gap-1 text-xs font-medium text-space-800/55">
+            <span>{t("admin.analytics.startDate")}</span>
+            <input
+              type="date"
+              value={dateRange.startDate}
+              min="2015-08-14"
+              max={dateRange.endDate}
+              onChange={(event) => updateStartDate(event.target.value)}
+              className="w-[8.75rem] rounded-xl border border-space-800/15 bg-white px-3 py-2 text-sm text-space-900 focus:border-green-500/60 focus:outline-none focus:ring-2 focus:ring-green-500/30"
+              dir="ltr"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-xs font-medium text-space-800/55">
+            <span>{t("admin.analytics.endDate")}</span>
+            <input
+              type="date"
+              value={dateRange.endDate}
+              min={dateRange.startDate}
+              max={today}
+              onChange={(event) => updateEndDate(event.target.value)}
+              className="w-[8.75rem] rounded-xl border border-space-800/15 bg-white px-3 py-2 text-sm text-space-900 focus:border-green-500/60 focus:outline-none focus:ring-2 focus:ring-green-500/30"
+              dir="ltr"
+            />
+          </label>
+          <Button variant="outline" size="sm" icon={<RefreshCw size={15} />} loading={isFetching} onClick={retryAll}>
+            {t("admin.analytics.refresh")}
+          </Button>
+        </div>
       </AdminPageHeader>
 
-      <p className="-mt-5 mb-7 text-sm text-space-800/50">{t("admin.analytics.last30Days")}</p>
+      <p className="-mt-5 mb-7 text-sm text-space-800/50">{rangeLabel}</p>
 
       {overview.isPending && <AnalyticsSkeleton />}
       {overview.isError && !overview.data && <ErrorState message={t("admin.analytics.error")} onRetry={retryAll} />}
@@ -255,7 +337,7 @@ export const AnalyticsPage = () => {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
-            <ChartCard title={t("admin.analytics.trafficOverTime")} subtitle={t("admin.analytics.last30Days")}>
+            <ChartCard title={t("admin.analytics.trafficOverTime")} subtitle={rangeLabel}>
               <TrafficChart data={overview.data.trafficOverTime} emptyLabel={t("admin.analytics.noData")} />
             </ChartCard>
 
@@ -330,6 +412,36 @@ export const AnalyticsPage = () => {
                     );
                   })}
                 </div>
+              )}
+            </ChartCard>
+
+            <ChartCard title={t("admin.analytics.browsers")}>
+              {browsers.isPending && <PanelLoading />}
+              {browsers.isError && <ErrorState message={t("admin.analytics.error")} onRetry={() => void browsers.refetch()} />}
+              {browsers.data && (
+                <HorizontalBars
+                  items={browsers.data.browsers.map((item) => ({
+                    label: item.browser,
+                    detail: `${number.format(item.sessions)} ${t("admin.analytics.sessions")}`,
+                    value: item.users,
+                  }))}
+                  emptyLabel={t("admin.analytics.noData")}
+                />
+              )}
+            </ChartCard>
+
+            <ChartCard title={t("admin.analytics.events")}>
+              {events.isPending && <PanelLoading />}
+              {events.isError && <ErrorState message={t("admin.analytics.error")} onRetry={() => void events.refetch()} />}
+              {events.data && (
+                <HorizontalBars
+                  items={events.data.events.map((item) => ({
+                    label: item.event,
+                    detail: `${number.format(item.users)} ${t("admin.analytics.users")}`,
+                    value: item.eventCount,
+                  }))}
+                  emptyLabel={t("admin.analytics.noData")}
+                />
               )}
             </ChartCard>
           </div>

@@ -1,8 +1,16 @@
 import { Router } from "express";
 import { authenticate } from "../../middleware/auth.middleware";
+import { validateAnalyticsDateRange, validateEmptyQuery } from "../../middleware/validate.middleware";
 import {
+    analyticsDateRangeQuerySchema,
+    analyticsEmptyQuerySchema
+} from "../../validation/analytics.validation";
+import {
+    getBrowsers,
     getCountries,
     getDevices,
+    getEvents,
+    getHealth,
     getOverview,
     getPages,
     getRealtime,
@@ -12,11 +20,14 @@ import {
 const router = Router();
 
 router.use(authenticate);
-router.get("/overview", getOverview);
-router.get("/pages", getPages);
-router.get("/sources", getSources);
-router.get("/countries", getCountries);
-router.get("/devices", getDevices);
-router.get("/realtime", getRealtime);
+router.get("/overview", validateAnalyticsDateRange(analyticsDateRangeQuerySchema), getOverview);
+router.get("/pages", validateAnalyticsDateRange(analyticsDateRangeQuerySchema), getPages);
+router.get("/sources", validateAnalyticsDateRange(analyticsDateRangeQuerySchema), getSources);
+router.get("/countries", validateAnalyticsDateRange(analyticsDateRangeQuerySchema), getCountries);
+router.get("/devices", validateAnalyticsDateRange(analyticsDateRangeQuerySchema), getDevices);
+router.get("/browsers", validateAnalyticsDateRange(analyticsDateRangeQuerySchema), getBrowsers);
+router.get("/events", validateAnalyticsDateRange(analyticsDateRangeQuerySchema), getEvents);
+router.get("/realtime", validateEmptyQuery(analyticsEmptyQuerySchema), getRealtime);
+router.get("/health", validateEmptyQuery(analyticsEmptyQuerySchema), getHealth);
 
 export default router;

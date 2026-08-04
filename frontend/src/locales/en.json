@@ -386,6 +386,8 @@
     "analytics": {
       "title": "Analytics",
       "refresh": "Refresh",
+      "startDate": "Start date",
+      "endDate": "End date",
       "last30Days": "Last 30 days",
       "last30Minutes": "Last 30 minutes",
       "visitors": "Visitors",
@@ -401,6 +403,8 @@
       "trafficSources": "Traffic Sources",
       "countries": "Countries",
       "devices": "Devices",
+      "browsers": "Browsers",
+      "events": "Events",
       "realtimeVisitors": "Realtime Visitors",
       "activeNow": "Active now",
       "noData": "No analytics data for this period.",

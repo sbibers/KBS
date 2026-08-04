@@ -386,6 +386,8 @@
     "analytics": {
       "title": "التحليلات",
       "refresh": "تحديث",
+      "startDate": "تاريخ البدء",
+      "endDate": "تاريخ الانتهاء",
       "last30Days": "آخر 30 يومًا",
       "last30Minutes": "آخر 30 دقيقة",
       "visitors": "الزوار",
@@ -401,6 +403,8 @@
       "trafficSources": "مصادر الزيارات",
       "countries": "الدول",
       "devices": "الأجهزة",
+      "browsers": "المتصفحات",
+      "events": "الأحداث",
       "realtimeVisitors": "الزوار في الوقت الفعلي",
       "activeNow": "نشط الآن",
       "noData": "لا توجد بيانات تحليلية لهذه الفترة.",

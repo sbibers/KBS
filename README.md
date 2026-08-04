@@ -51,6 +51,7 @@ KBS/
 │   ├── Dockerfile
 │   └── package.json
 ├── nginx/                # Production/local HTTPS Nginx configurations and certs/
+├── credentials/          # Gitignored Google service-account key used by Docker
 ├── docker-compose.yml    # Local Docker stack
 ├── docker-compose.prod.yml
 ├── docker-compose.local-https.yml
@@ -176,6 +177,9 @@ Do not commit certificates, private keys, `.env` files, uploads, or build output
 - `POSTGRES_DB` — PostgreSQL database name.
 - `JWT_SECRET` — backend signing secret; production requires at least 32 characters.
 - `FRONTEND_URL` — public frontend origin used by the backend CORS policy.
+- `VITE_GA_MEASUREMENT_ID` — public GA4 web-stream Measurement ID baked into the frontend image.
+- `GA_PROPERTY_ID` — numeric GA4 property ID used by the backend reporting API.
+- `GOOGLE_APPLICATION_CREDENTIALS` — `/app/credentials/google-service-account.json` in Docker.
 
 ### Backend `backend/.env`
 
@@ -238,10 +242,12 @@ files.
 
 ## Google Analytics 4
 
-The public React application sends page views and selected interaction events
-to GA4. Routes under `/admin` are excluded from collection. The protected admin
-Analytics page reads reporting data only through the backend; the GA property
-ID and service-account credentials are never included in the frontend bundle.
+The React application sends page views and selected interaction events to GA4,
+including Login and authenticated Admin navigation. The protected Admin
+Analytics page reads reporting data only through the backend. The numeric
+property ID and service-account credentials are never included in the frontend
+bundle. Historical dashboard reports exclude `/admin` paths so public-site
+traffic is not mixed with CMS use; the Realtime diagnostic remains property-wide.
 
 ### Required variables
 
@@ -255,7 +261,7 @@ For the backend, set these in `backend/.env`:
 
 ```env
 GA_PROPERTY_ID=<numeric-ga4-property-id>
-GOOGLE_APPLICATION_CREDENTIALS=/absolute/path/to/google-analytics-service-account.json
+GOOGLE_APPLICATION_CREDENTIALS=/absolute/path/to/credentials/google-service-account.json
 ```
 
 `GA_PROPERTY_ID` is the numeric property ID, not the `G-...` Measurement ID.
@@ -264,17 +270,25 @@ usable without Analytics credentials; only the admin Analytics reports are
 unavailable when their backend configuration is missing.
 
 For Docker, set the same variables in the root `.env`. Put the JSON key at
-`secrets/google-analytics-service-account.json` and use the container path:
+`credentials/google-service-account.json` and use the required container path:
 
 ```env
 VITE_GA_MEASUREMENT_ID=G-FFP1ESJ9PZ
 GA_PROPERTY_ID=<numeric-ga4-property-id>
-GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/google-analytics-service-account.json
+GOOGLE_APPLICATION_CREDENTIALS=/app/credentials/google-service-account.json
 ```
 
-The Compose stack mounts the local `secrets/` directory read-only at
-`/run/secrets`. The directory is gitignored. Never commit the service-account
-JSON file.
+The base Compose file contains this read-only bind mount:
+
+```yaml
+volumes:
+  - ./credentials/google-service-account.json:/app/credentials/google-service-account.json:ro
+```
+
+It also sets `GOOGLE_APPLICATION_CREDENTIALS` inside the backend container to
+`/app/credentials/google-service-account.json`. The complete `credentials/`
+directory is gitignored. Never commit or copy the JSON contents into an image,
+frontend environment variable, log, issue, or report.
 
 ### Create and authorize the service account
 
@@ -292,6 +306,21 @@ JSON file.
 
 See Google's official [Analytics Data API quickstart](https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart)
 for the Cloud API and service-account flow.
+
+### Replace or rotate the service account
+
+1. Create/download the replacement JSON key from the intended Google Cloud
+   project.
+2. Grant its `client_email` Viewer access to the GA4 property.
+3. Replace only `credentials/google-service-account.json` on the Docker host.
+4. Restrict host access with `chmod 600 credentials/google-service-account.json`.
+5. Recreate the backend so the read-only bind mount points at the new inode:
+
+   ```bash
+   docker compose up -d --force-recreate backend
+   ```
+
+6. Verify the protected health endpoint and revoke the old key in Google Cloud.
 
 ### Run locally
 
@@ -312,9 +341,10 @@ npm run dev
 ```
 
 Open `http://localhost:5173`, use the public pages, then sign in at
-`http://localhost:5173/admin` and open **Analytics**. Reports cover the last 30
-days and refresh automatically every 60 seconds. Google may take time to make
-new standard-report data available; Realtime is intended for immediate checks.
+`http://localhost:5173/admin` and open **Analytics**. The default range is the
+last 30 days, the date controls support up to 366 days, and all panels refresh
+automatically every 60 seconds. Google may take time to make new standard-report
+data available; Realtime is intended for immediate checks.
 
 ### Verify DebugView and Realtime
 
@@ -324,14 +354,91 @@ production builds do not. To verify local events:
 1. Start both applications and open `http://localhost:5173` with browser
    privacy extensions disabled for the site.
 2. In Google Analytics open **Admin → DebugView** for the KBS property.
-3. Navigate between public routes and trigger forms or contact links. Confirm
-   the page views and custom events appear in the debug device timeline.
-4. Confirm that visiting `/admin` does not produce a page view.
+3. Navigate between routes and trigger forms, detail pages, language changes,
+   and search where available. Confirm page views and canonical custom events
+   appear once in the debug device timeline.
+4. In the browser Network panel, filter for `google-analytics.com/g/collect`
+   and confirm the request `tid` matches `VITE_GA_MEASUREMENT_ID`.
 
 To test Realtime, keep the public site open in a separate browser or private
 window, navigate through a few pages, and open **Reports → Realtime** in Google
 Analytics. The admin Analytics page also displays active users and active page
 titles from the Realtime Data API and refreshes every 60 seconds.
+
+### Protected Analytics API
+
+Every endpoint requires `Authorization: Bearer <admin-jwt>`:
+
+- `GET /api/admin/analytics/overview` — users/visitors, active users,
+  sessions, page views, engagement, bounce rate, average duration, and traffic chart.
+- `GET /api/admin/analytics/pages` — top pages.
+- `GET /api/admin/analytics/sources` — session traffic sources.
+- `GET /api/admin/analytics/devices` — desktop/mobile/tablet breakdown.
+- `GET /api/admin/analytics/browsers` — browser breakdown.
+- `GET /api/admin/analytics/countries` — country breakdown.
+- `GET /api/admin/analytics/events` — event names, event counts, and users.
+- `GET /api/admin/analytics/realtime` — active users and active pages for the last 30 minutes.
+- `GET /api/admin/analytics/health` — credential, property, authentication,
+  and Data API reachability diagnostic.
+
+The historical endpoints accept both `startDate` and `endDate` as real
+`YYYY-MM-DD` values. They must be supplied together, cannot be reversed, and
+cannot span more than 366 inclusive days. Realtime and health reject query
+parameters because they are not date-range reports.
+
+Example health response when the integration is working:
+
+```json
+{
+  "googleAnalyticsConfigured": true,
+  "credentialsFound": true,
+  "propertyIdConfigured": true,
+  "authentication": "success",
+  "apiReachable": true,
+  "lastCheck": "2026-08-04T12:00:00.000Z",
+  "errors": []
+}
+```
+
+The endpoint returns 200 when Google is reachable and 503 with non-secret,
+actionable fields when configuration, authentication, property access, or the
+Data API is unavailable. The backend performs the same check asynchronously at
+startup. A failed Analytics diagnostic never terminates the website server.
+
+### Verify Docker Analytics
+
+```bash
+docker compose config
+docker compose up -d --build
+docker compose exec backend sh -lc \
+  'test "$GOOGLE_APPLICATION_CREDENTIALS" = /app/credentials/google-service-account.json && test -r "$GOOGLE_APPLICATION_CREDENTIALS"'
+docker compose logs backend | grep '\[analytics\] startup diagnostic'
+```
+
+Then authenticate as an administrator and call `/api/admin/analytics/health`,
+or open the Admin Analytics page. Do not paste the JWT into logs or committed
+scripts.
+
+### Common Analytics troubleshooting
+
+- **`credentialsFound: false`** — confirm the host file is named exactly
+  `credentials/google-service-account.json`, is a regular readable file, and
+  recreate the backend container.
+- **`propertyIdConfigured: false`** — set the numeric property ID in
+  `GA_PROPERTY_ID`; do not use the `G-...` Measurement ID.
+- **`authentication: failed`** — replace an invalid/revoked JSON key, confirm
+  the host file was not truncated, and verify the container can read it.
+- **`apiReachable: false` with successful authentication** — enable Google
+  Analytics Data API, verify property access for `client_email`, and check that
+  the property ID belongs to the intended GA4 property.
+- **Dashboard is empty** — widen the date range, verify frontend collector
+  requests, and allow time for standard GA4 reports to process. Check Realtime
+  for immediate traffic.
+- **Frontend sends no events** — confirm `VITE_GA_MEASUREMENT_ID` was present at
+  image build time and disable browser privacy/ad-blocking for the test origin.
+- **Duplicate page views** — ensure GA4 Enhanced Measurement history tracking
+  and the frontend tracking strategy are not both configured as independent
+  owners of every SPA route event.
 
 ## API Overview
 
