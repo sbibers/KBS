@@ -8,6 +8,7 @@ import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { ApproachSection } from "@/components/home/ApproachSection";
 import { GoalSection } from "@/components/home/GoalSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { BackToTopButton } from "@/components/home/BackToTopButton";
 import { useSeo } from "@/hooks/useSeo";
 
 export const HomePage = () => {
@@ -25,6 +26,7 @@ export const HomePage = () => {
       <ApproachSection />
       <GoalSection />
       <FinalCtaSection />
+      <BackToTopButton />
     </div>
   );
 };

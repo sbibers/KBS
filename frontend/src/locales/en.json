@@ -67,6 +67,7 @@
     "noResults": "No results found"
   },
   "home": {
+    "backToTop": "Back to top",
     "hero": {
       "ctaContact": "Contact Us",
       "ctaServices": "Explore Services"
