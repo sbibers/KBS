@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Lightbulb, LineChart, Rocket, MessageCircle, Check, ArrowRight } from "lucide-react";
+import { Lightbulb, LineChart, Rocket, MessageCircle, Check, ArrowRight, Search, Settings } from "lucide-react";
 import { servicesApi } from "@/api/services.api";
 import { Section, EyebrowPill } from "@/components/ui/Section";
 import { HeroBanner } from "@/components/shared/HeroBanner";
@@ -11,17 +11,19 @@ import { StaggerGroup, StaggerChild, FadeIn } from "@/components/animation/FadeI
 import { SkeletonGrid, ErrorState, EmptyState } from "@/components/ui/States";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { pick } from "@/utils/localized";
-import { pickServiceIcon, pickServiceCategory } from "@/utils/serviceIcon";
+import { pickServiceIcon } from "@/utils/serviceIcon";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { placeholders } from "@/utils/placeholders";
 import { useSeo } from "@/hooks/useSeo";
-import { officialServices } from "@/content/officialContent";
+import { officialServiceDetails, officialServices } from "@/content/officialContent";
 
 const processSteps = [
   { key: "consultation", icon: MessageCircle },
-  { key: "analysis", icon: LineChart },
+  { key: "analysis", icon: Search },
   { key: "solution", icon: Lightbulb },
-  { key: "growth", icon: Rocket },
+  { key: "implementation", icon: Settings },
+  { key: "monitoring", icon: LineChart },
+  { key: "improvement", icon: Rocket },
 ] as const;
 
 export const ServicesPage = () => {
@@ -69,8 +71,8 @@ export const ServicesPage = () => {
               const title = pick(service.titleEn, service.titleAr, i18n.language);
               const description = pick(service.descriptionEn, service.descriptionAr, i18n.language);
               const Icon = pickServiceIcon(service.titleEn);
-              const category = pickServiceCategory(service.titleEn);
-              const benefits = t(`services.benefits.${category}`, { returnObjects: true }) as string[];
+              const details = officialServiceDetails[service.id];
+              const benefits = details ? (i18n.language.startsWith("ar") ? details.ar : details.en) : [];
               const image = resolveServiceImage(service);
 
               return (
@@ -96,18 +98,21 @@ export const ServicesPage = () => {
                       <h3 className="mt-5 text-xl font-bold text-on-surface">{title}</h3>
                       <p className="mt-2.5 text-sm leading-relaxed text-on-surface-variant">{description}</p>
 
-                      <p className="mt-5 text-xs font-bold uppercase tracking-wider text-green-700">
-                        {t("services.benefitsLabel")}
-                      </p>
-                      <ul className="mt-2.5 flex flex-col gap-2">
-                        {Array.isArray(benefits) &&
-                          benefits.map((benefit) => (
+                      {benefits.length > 0 && (
+                        <>
+                          <p className="mt-5 text-xs font-bold uppercase tracking-wider text-green-700">
+                            {t("services.benefitsLabel")}
+                          </p>
+                          <ul className="mt-2.5 flex flex-col gap-2">
+                            {benefits.map((benefit) => (
                             <li key={benefit} className="flex items-start gap-2 text-sm text-on-surface-variant">
                               <Check size={16} className="mt-0.5 shrink-0 text-green-600" />
                               {benefit}
                             </li>
-                          ))}
-                      </ul>
+                            ))}
+                          </ul>
+                        </>
+                      )}
 
                       <Link to={`/services/${service.id}`} className="mt-auto pt-6">
                         <Button variant="outline" size="sm" className="w-full">

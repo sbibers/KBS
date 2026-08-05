@@ -2,31 +2,52 @@
   "brand": {
     "name": "KBS",
     "fullName": "Khalil A. Business Solutions Enterprise",
-    "tagline": "Numbers that Grow, Taxes that Flow.",
-    "taglineLine1": "Numbers that Grow,",
-    "taglineLine2": "Taxes that Flow.",
-    "message": "At KBS, we provide a comprehensive suite of accounting and advisory services tailored to meet the diverse needs of businesses."
+    "tagline": "ACCOUNTING · TAX ADVISORY · VIRTUAL CFO · BUSINESS ADVISORY",
+    "taglineLine1": "KBS Accounting",
+    "taglineLine2": "& Business Advisory",
+    "message": "Financial Solutions Powered by Expertise, Technology, and Innovation"
   },
   "nav": {
     "home": "Home",
     "about": "About Us",
     "services": "Services",
-    "projects": "Projects",
-    "news": "News",
-    "careers": "Careers",
+    "projects": "Industries",
+    "news": "Reporting",
+    "careers": "Our Team",
     "contact": "Contact Us",
     "adminLogin": "Admin Login"
   },
   "about": {
-    "title": "About KBS",
-    "subtitle": "Learn more about Khalil A. Business Solutions Enterprise and the people behind our success.",
-    "aboutEyebrow": "Who we are",
-    "aboutHeading": "A strategic financial partner for sustainable growth",
-    "whyEyebrow": "Why KBS",
-    "whyHeading": "Experience, clarity, and confidence in every decision",
-    "teamEyebrow": "Our team",
-    "teamHeading": "The people behind our success",
-    "noTeam": "Our team profiles will be available soon."
+    "title": "About Us",
+    "subtitle": "A specialised financial partner for growing business",
+    "aboutEyebrow": "About Us",
+    "aboutHeading": "A specialised financial partner for growing business",
+    "whyEyebrow": "Why KBS?",
+    "whyHeading": "A partner chosen for substance, not scale",
+    "whyIntro": "Comprehensive financial and business solutions under one roof — delivered by a strategic partner committed to long-term value.",
+    "teamEyebrow": "Our Team",
+    "teamHeading": "Experience behind every engagement",
+    "teamIntro": "KBS is backed by a team of experienced accountants and financial consultants with extensive expertise across various industries. Combining technical knowledge with practical experience, our professionals deliver integrated financial solutions that help clients achieve their business objectives with confidence and efficiency.",
+    "noTeam": "Team profiles to be added",
+    "qualityEyebrow": "Quality & Compliance",
+    "qualityHeading": "Built on standards clients can trust",
+    "qualityBody": "We are committed to delivering accounting and financial services that comply with the highest professional standards, local regulations, and international best practices. Through strong governance and effective internal controls, we ensure service excellence, accurate financial reporting, and lasting client confidence.",
+    "qualityPillars": {
+      "professional": { "title": "Professional standards", "description": "Work delivered to recognised professional benchmarks." },
+      "regulatory": { "title": "Regulatory alignment", "description": "Local regulations and international best practice applied." },
+      "governance": { "title": "Governance & controls", "description": "Strong governance with effective internal controls." },
+      "confidence": { "title": "Client confidence", "description": "Service excellence that earns lasting trust." }
+    },
+    "qualityStatement": "Accuracy is not a deliverable — it is the standard by which every engagement is measured.",
+    "contactEyebrow": "Contact Us",
+    "contactHeading": "Start your journey toward smarter financial management",
+    "contactBody": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
+    "contactDetails": {
+      "website": "Website",
+      "email": "Email",
+      "phone": "Phone",
+      "socialMedia": "Social media"
+    }
   },
   "common": {
     "loading": "Loading…",
@@ -70,259 +91,285 @@
     "backToTop": "Back to top",
     "hero": {
       "ctaContact": "Contact Us",
-      "ctaServices": "Explore Services"
+      "ctaServices": "Our Solutions & Services"
     },
     "trust": {
-      "title": "Our Core Values",
-      "subtitle": "Our team brings over 20 years of multi-industry expertise, proven capability in tax planning and innovative financial solutions, comprehensive coverage of clients' accounting and financial needs, and commitment to compliance with both local and international regulations.",
+      "title": "What Defines Our Practice",
+      "subtitle": "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, tax advisory, and business consulting services. We help businesses build robust financial systems, streamline their financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data. As a strategic financial partner, we deliver integrated financial solutions that combine professional expertise, modern technology, and industry best practices to support business growth, improve financial performance, and achieve long-term sustainability.",
       "values": {
         "trustworthiness": {
-          "title": "Respect",
-          "description": "Building long-term relationships based on mutual trust."
+          "title": "Financial expertise",
+          "description": "Over 20 years of practical experience across accounting, tax, and financial advisory disciplines."
         },
         "innovation": {
-          "title": "Commitment",
-          "description": "Delivering on promises with integrity and professionalism."
+          "title": "Technology-driven",
+          "description": "Cloud-based platforms, automation, and AI-supported reporting built into every engagement."
         },
         "precision": {
-          "title": "Expertise",
-          "description": "Over 20 years of experience across multiple industries."
+          "title": "Regulatory compliance",
+          "description": "Full financial and tax compliance, supported by strong governance and internal controls."
         },
         "growth": {
-          "title": "Integrity",
-          "description": "Transparency and adherence to ethical business practices. Growth & Development: keeping pace with global best practices and standards."
+          "title": "Sustainable growth",
+          "description": "A long-term partnership focused on measurable results and lasting business value."
         }
       }
     },
     "services": {
-      "badge": "Our Services",
-      "title": "Our Expertise",
-      "subtitle": "A comprehensive suite of accounting and advisory services tailored to meet the diverse needs of businesses.",
-      "viewAll": "View All Services",
-      "learnMore": "Learn More",
-      "bookConsultation": "Book Consultation",
+      "badge": "Our Solutions & Services",
+      "title": "Eight service lines, one integrated practice",
+      "subtitle": "From day-to-day bookkeeping to AI-enabled financial transformation, our services are designed to work together — so your finance function stays accurate, compliant, and decision-ready.",
+      "viewAll": "Our Solutions & Services",
+      "learnMore": "Service Detail",
+      "bookConsultation": "Contact Us",
       "ctaCard": {
-        "titleBefore": "Start Your ",
-        "titleEmphasis": "Growth",
-        "titleAfter": " Journey",
-        "button": "Get in Touch"
+        "titleBefore": "Financial Solutions Powered by ",
+        "titleEmphasis": "Expertise, Technology, and Innovation",
+        "titleAfter": "",
+        "button": "Contact Us"
       }
     },
     "stats": {
-      "eyebrow": "By the numbers",
-      "badge": "About KBS",
-      "titleBefore": "KBS is a trusted and ",
-      "titleEmphasis": "independent",
-      "titleAfter": " accounting firm in Jordan."
+      "eyebrow": "Why KBS?",
+      "badge": "Why KBS?",
+      "titleBefore": "A partner chosen for ",
+      "titleEmphasis": "substance",
+      "titleAfter": ", not scale"
     },
     "contentCounts": {
-      "badge": "Live Content",
-      "titleBefore": "KBS at a ",
-      "titleEmphasis": "glance",
-      "titleAfter": ".",
-      "services": "Services",
-      "projects": "Projects",
-      "news": "News",
-      "jobs": "Jobs"
+      "badge": "The Value We Deliver",
+      "titleBefore": "Outcomes our clients ",
+      "titleEmphasis": "can measure",
+      "titleAfter": "",
+      "services": "Improve efficiency",
+      "projects": "Strengthen controls",
+      "news": "Better reporting",
+      "jobs": "Reduce risks"
     },
     "caseStudies": {
-      "badge": "Case Studies",
-      "titleBefore": "Proven ",
-      "titleEmphasis": "Results",
-      "titleAfter": " Across Industries",
-      "viewCaseStudy": "View Case Study",
-      "viewMore": "View More Projects"
+      "badge": "Industries We Serve",
+      "titleBefore": "Sector experience across ",
+      "titleEmphasis": "the business landscape",
+      "titleAfter": "",
+      "viewCaseStudy": "Industries We Serve",
+      "viewMore": "Industries We Serve"
     },
     "approach": {
-      "badge": "Ethics & Quality Assurance",
-      "titleBefore": "We take full responsibility toward our clients and ",
-      "titleEmphasis": "strive to exceed expectations",
-      "titleAfter": " through:",
+      "badge": "How We Work",
+      "titleBefore": "A structured, ",
+      "titleEmphasis": "six-stage",
+      "titleAfter": " engagement methodology",
       "steps": {
         "understand": {
-          "title": "IFRS Compliance",
-          "description": "Compliance with International Financial Reporting Standards (IFRS)."
+          "title": "Understand business needs",
+          "description": "We start by understanding your business model, priorities, and where finance must support them."
         },
-        "strategize": {
-          "title": "Professionalism & Objectivity",
-          "description": "Upholding the highest levels of professionalism and objectivity."
+        "assess": {
+          "title": "Assess financial position",
+          "description": "A clear-eyed assessment of your current financial position, records, controls, and exposure."
+        },
+        "design": {
+          "title": "Design financial solutions",
+          "description": "We design the most suitable financial solution — structure, systems, policies, and reporting."
         },
         "implement": {
-          "title": "Independent Review",
-          "description": "Independent review and quality control monitoring."
+          "title": "Implement systems",
+          "description": "Implementation of the financial system, with your team trained on the way it will be run."
         },
-        "measure": {
-          "title": "Global Best Practices",
-          "description": "Specialized technical advisory services and adoption of global best practices in financial reporting."
+        "monitor": {
+          "title": "Monitor and report",
+          "description": "Ongoing support, monitoring, and reporting so performance stays visible month to month."
+        },
+        "improve": {
+          "title": "Continuous improvement",
+          "description": "Optimisation as the business evolves — refining process, cost, and reporting over time."
         }
       }
     },
     "goal": {
       "badge": "Our Mission",
-      "titleBefore": "Helping clients ",
-      "titleEmphasis": "overcome financial challenges",
-      "titleAfter": ", balance compliance with growth",
-      "body": "To provide comprehensive accounting, tax, and advisory services based on expertise and international standards. We aim to help clients overcome financial challenges, balance compliance with growth, and make strategic decisions that drive sustainable business success.",
-      "cta": "Get in Touch"
+      "titleBefore": "Expertise · Innovation · Compliance · ",
+      "titleEmphasis": "Sustainable Growth",
+      "titleAfter": "",
+      "body": "To empower businesses to manage their financial resources efficiently by providing integrated accounting and advisory services built on expertise, innovation, and modern technologies — ensuring compliance, enhancing financial performance, and supporting sustainable growth.",
+      "cta": "Contact Us"
     },
     "finalCta": {
-      "titleBefore": "More Than an ",
-      "titleEmphasis": "Accounting Firm",
-      "titleAfter": " – Partners in Success",
-      "subtitle": "Trusted advisors with extensive industry knowledge. Strong reputation and professionalism in the Jordanian market. Personalized service delivering measurable results. Deep expertise in taxation and accounting practices. Long-term client relationships built on trust. Transparent service packages at well-structured prices.",
-      "cta": "Get Started Today"
+      "titleBefore": "Start your journey toward ",
+      "titleEmphasis": "smarter financial management",
+      "titleAfter": "",
+      "subtitle": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
+      "cta": "Contact Us"
     },
     "projects": {
-      "eyebrow": "Our work"
+      "eyebrow": "Industries We Serve"
     },
     "news": {
-      "eyebrow": "Stay updated"
+      "eyebrow": "Financial Dashboards & Reporting"
     }
   },
   "services": {
-    "title": "Our Services",
-    "subtitle": "Comprehensive accounting, tax, and advisory services based on expertise and international standards.",
+    "title": "Our Solutions & Services",
+    "subtitle": "From day-to-day bookkeeping to AI-enabled financial transformation, our services are designed to work together — so your finance function stays accurate, compliant, and decision-ready.",
     "detailNotFound": "Service not found",
     "intro": {
-      "title": "Our Integrated Services & Solutions",
-      "body": "At KBS, we provide a comprehensive suite of accounting and advisory services tailored to meet the diverse needs of businesses. Our core services include tax advisory, accounting services, accounting systems development, training & professional development for accountants, and financial & managerial consulting."
+      "title": "Eight service lines, one integrated practice",
+      "body": "From day-to-day bookkeeping to AI-enabled financial transformation, our services are designed to work together — so your finance function stays accurate, compliant, and decision-ready."
     },
-    "benefitsLabel": "What's Included",
+    "benefitsLabel": "Service Detail",
     "benefits": {
       "accounting": [
-        "Accounts reconciliation with creditors and debtors",
-        "End-to-end accounting services for SMEs and large corporations",
-        "Preparation of accurate financial reports to support decision-making"
+        "Online Accounting",
+        "Bookkeeping",
+        "Monthly Financial Closing",
+        "Bank Reconciliation",
+        "Financial Statements & Reporting"
       ],
       "tax": [
-        "Preparation and submission of income tax returns",
-        "VAT registration and deregistration",
-        "Preparation and submission of VAT returns",
-        "Advisory on amendments and new legislation",
-        "Specialized VAT training programs",
-        "Tax advisory and compliance support",
-        "Obtaining tax clearance certificates",
-        "Expert guidance in Jordanian tax law"
+        "Income Tax",
+        "Sales Tax (VAT)",
+        "Tax Compliance",
+        "Tax Planning",
+        "Tax Clearance Certificates",
+        "Tax Advisory Services"
       ],
       "programming": [
-        "Designing accounting systems compliant with Jordanian regulations",
-        "Streamlining accounting and tax procedures"
+        "Financial System Design",
+        "Chart of Accounts Development",
+        "Financial Process Automation",
+        "Financial Policies & Procedures",
+        "Accounting System Implementation"
       ],
       "generic": [
-        "Dedicated specialist support",
-        "Transparent, predictable pricing",
-        "Solutions tailored to your business"
+        "Financial Dashboards",
+        "Key Performance Indicators (KPIs)",
+        "Management Reporting",
+        "Financial Performance Analysis",
+        "Decision Support"
       ]
     },
     "process": {
       "badge": "How We Work",
-      "titleBefore": "A Process Built for ",
-      "titleEmphasis": "Clarity",
-      "titleAfter": "",
+      "titleBefore": "A structured, ",
+      "titleEmphasis": "six-stage",
+      "titleAfter": " engagement methodology",
       "steps": {
         "consultation": {
-          "title": "Consultation",
-          "description": "We start by understanding your business, your numbers, and your goals."
+          "title": "Understand business needs",
+          "description": "We start by understanding your business model, priorities, and where finance must support them."
         },
         "analysis": {
-          "title": "Analysis",
-          "description": "We dig into the details to identify risks, gaps, and opportunities."
+          "title": "Assess financial position",
+          "description": "A clear-eyed assessment of your current financial position, records, controls, and exposure."
         },
         "solution": {
-          "title": "Solution",
-          "description": "We design and implement a plan tailored to your business."
+          "title": "Design financial solutions",
+          "description": "We design the most suitable financial solution — structure, systems, policies, and reporting."
         },
-        "growth": {
-          "title": "Growth",
-          "description": "We stay close, tracking results and adjusting as you grow."
+        "implementation": {
+          "title": "Implement systems",
+          "description": "Implementation of the financial system, with your team trained on the way it will be run."
+        },
+        "monitoring": {
+          "title": "Monitor and report",
+          "description": "Ongoing support, monitoring, and reporting so performance stays visible month to month."
+        },
+        "improvement": {
+          "title": "Continuous improvement",
+          "description": "Optimisation as the business evolves — refining process, cost, and reporting over time."
         }
       }
     },
     "cta": {
-      "titleBefore": "Why Outsource ",
-      "titleEmphasis": "Accounting",
-      "titleAfter": " Services?",
-      "subtitle": "Reduced costs compared to hiring in-house accountants. Access to specialized accounting and tax expertise. Enhanced efficiency of internal operations. Adoption of best accounting practices. Flexibility to delegate tasks fully or partially through an integrated team.",
-      "button": "Talk to Us"
+      "titleBefore": "Start your journey toward ",
+      "titleEmphasis": "smarter financial management",
+      "titleAfter": "",
+      "subtitle": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
+      "button": "Contact Us"
     }
   },
   "projects": {
-    "title": "Our Projects",
-    "subtitle": "A selection of work across industries and disciplines.",
+    "title": "Industries We Serve",
+    "subtitle": "Each sector carries its own cost structure, compliance profile, and reporting rhythm. We adapt our methodology to the industry we are serving.",
+    "flexible": "Flexible solutions tailored to businesses of all sizes — comprehensive financial and business services under one roof.",
     "allCategories": "All",
     "detailNotFound": "Project not found",
     "category": "Category",
     "intro": {
-      "title": "Work That Speaks for Itself",
-      "body": "A look at the engagements where we've helped businesses simplify their finances, stay compliant, and build the technology that powers their growth."
+      "title": "Sector experience across the business landscape",
+      "body": "Each sector carries its own cost structure, compliance profile, and reporting rhythm. We adapt our methodology to the industry we are serving."
     },
     "cta": {
-      "titleBefore": "Have a Project in ",
-      "titleEmphasis": "Mind",
-      "titleAfter": "?",
-      "subtitle": "Let's talk about what you're building and how KBS can help.",
-      "button": "Start a Conversation"
+      "titleBefore": "Start your journey toward ",
+      "titleEmphasis": "smarter financial management",
+      "titleAfter": "",
+      "subtitle": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
+      "button": "Contact Us"
     }
   },
   "news": {
-    "title": "News & Insights",
-    "subtitle": "Updates, announcements, and insights from the KBS team.",
+    "title": "Financial Dashboards & Reporting",
+    "subtitle": "Financial dashboards, KPIs, management reporting, performance analysis, and decision support.",
     "detailNotFound": "Article not found",
     "publishedOn": "Published on",
     "featured": "Featured",
     "cta": {
-      "titleBefore": "Stay ",
-      "titleEmphasis": "Ahead",
-      "titleAfter": " of What's Next",
-      "subtitle": "Have a question about a recent update or how it affects your business? Get in touch with our team.",
+      "titleBefore": "Start your journey toward ",
+      "titleEmphasis": "smarter financial management",
+      "titleAfter": "",
+      "subtitle": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
       "button": "Contact Us"
     }
   },
   "careers": {
-    "title": "Careers",
-    "subtitle": "Join a team building the future of tax, accounting, and technology.",
+    "title": "Our Team",
+    "subtitle": "KBS is backed by a team of experienced accountants and financial consultants with extensive expertise across various industries. Combining technical knowledge with practical experience, our professionals deliver integrated financial solutions that help clients achieve their business objectives with confidence and efficiency.",
     "noOpenings": "No open positions right now — check back soon.",
     "applyNow": "Apply now",
     "location": "Location",
     "employmentType": "Employment type",
     "closed": "Closed",
     "why": {
-      "badge": "Why KBS",
-      "titleBefore": "Built for People Who ",
-      "titleEmphasis": "Care",
-      "titleAfter": " About the Work",
+      "badge": "Core Values",
+      "titleBefore": "The principles behind ",
+      "titleEmphasis": "every engagement",
+      "titleAfter": "",
       "values": {
-        "growth": {
-          "title": "Real Growth",
-          "description": "Hands-on work across accounting, tax, and technology from day one."
+        "integrity": {
+          "title": "Integrity",
+          "description": "We uphold the highest standards of transparency, ethics, and honesty in everything we do."
         },
-        "impact": {
-          "title": "Direct Impact",
-          "description": "Small teams mean your work reaches clients fast, without layers of bureaucracy."
+        "professionalism": {
+          "title": "Professionalism",
+          "description": "We are committed to delivering high-quality services that meet the highest professional standards."
         },
-        "balance": {
-          "title": "Respect for Balance",
-          "description": "A culture that values sustainable, focused work over long hours."
+        "innovation": {
+          "title": "Innovation",
+          "description": "We leverage technology and digital solutions to modernise financial management and improve business performance."
         },
-        "learning": {
-          "title": "Continuous Learning",
-          "description": "Support to grow your skills across finance and technology."
+        "partnership": {
+          "title": "Partnership",
+          "description": "We build long-term relationships based on trust, collaboration, and shared success."
+        },
+        "commitment": {
+          "title": "Commitment",
+          "description": "We are dedicated to delivering measurable results and sustainable value for our clients."
         }
       }
     },
     "culture": {
-      "badge": "Our Culture",
-      "titleBefore": "A Team That ",
-      "titleEmphasis": "Grows",
-      "titleAfter": " Together",
-      "body": "We're a small, close-knit team that values precision, curiosity, and clear communication. Whether you're deep in a tax filing or shipping a new feature, you'll be working alongside people who care about getting it right."
+      "badge": "Our Team",
+      "titleBefore": "Experience behind ",
+      "titleEmphasis": "every engagement",
+      "titleAfter": "",
+      "body": "KBS is backed by a team of experienced accountants and financial consultants with extensive expertise across various industries. Combining technical knowledge with practical experience, our professionals deliver integrated financial solutions that help clients achieve their business objectives with confidence and efficiency."
     },
     "cta": {
-      "titleBefore": "Don't See the Right ",
-      "titleEmphasis": "Role",
-      "titleAfter": "?",
-      "subtitle": "We're always glad to hear from people who want to do great work. Reach out and introduce yourself.",
-      "button": "Get in Touch"
+      "titleBefore": "Start your journey toward ",
+      "titleEmphasis": "smarter financial management",
+      "titleAfter": "",
+      "subtitle": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
+      "button": "Contact Us"
     }
   },
   "application": {
@@ -337,21 +384,22 @@
   },
   "contact": {
     "title": "Contact Us",
-    "subtitle": "Have a question? Send us a message and we'll respond promptly.",
+    "subtitle": "Start your journey toward smarter financial management",
     "name": "Name",
     "email": "Email address",
+    "website": "Website",
     "phone": "Phone number (optional)",
     "subject": "Subject",
     "message": "Message",
     "success": "Your message has been sent. Thank you for reaching out.",
-    "info": "Get in touch",
-    "address": "Address",
-    "workingHours": "We usually respond within 1 business day.",
-    "followUs": "Connect with us",
-    "followDescription": "Follow KBS for company news, professional insights, and business updates.",
+    "info": "Contact Us",
+    "address": "Website",
+    "workingHours": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
+    "followUs": "Contact Us",
+    "followDescription": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
     "opensNewTab": "opens in a new tab",
-    "mapTitle": "Find Us",
-    "formTitle": "Send a Message"
+    "mapTitle": "Website",
+    "formTitle": "Contact Us"
   },
   "footer": {
     "rights": "All rights reserved.",

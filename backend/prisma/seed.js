@@ -2,159 +2,206 @@ const { PrismaClient } = require("@prisma/client");
 
 const prisma = new PrismaClient();
 
-// These IDs are reserved for KBS-owned seed content. The public frontend's
-// built-in fallback content already uses the same range, so they also keep
-// service detail URLs stable after the database is populated.
 const OFFICIAL_SERVICES = Object.freeze([
     {
         id: 1001,
-        slug: "accounting-bookkeeping",
-        icon: "calculator",
-        published: true,
-        titleEn: "Accounting & Bookkeeping",
-        titleAr: "المحاسبة ومسك الدفاتر",
-        descriptionEn:
-            "Professional accounting, bookkeeping, payroll, financial statements, monthly and annual closing, and financial reporting services.",
-        descriptionAr:
-            "خدمات احترافية في المحاسبة ومسك الدفاتر والرواتب وإعداد القوائم المالية والإقفالات الشهرية والسنوية والتقارير المالية."
+        titleEn: "Accounting Services",
+        titleAr: "الخدمات المحاسبية",
+        descriptionEn: "Online accounting, bookkeeping, monthly closing, bank reconciliation, and financial statements.",
+        descriptionAr: "المحاسبة الإلكترونية، ومسك الدفاتر، والإغلاق المالي الشهري، والتسوية البنكية، والقوائم المالية."
     },
     {
         id: 1002,
-        slug: "tax-consulting-compliance",
-        icon: "landmark",
-        published: true,
-        titleEn: "Tax Consulting & Compliance",
-        titleAr: "الاستشارات والامتثال الضريبي",
-        descriptionEn:
-            "Tax planning, VAT, income tax, tax registration, compliance, filing, and tax advisory services.",
-        descriptionAr:
-            "خدمات التخطيط الضريبي وضريبة القيمة المضافة وضريبة الدخل والتسجيل الضريبي والامتثال وتقديم الإقرارات والاستشارات الضريبية."
+        titleEn: "Tax Compliance & Advisory",
+        titleAr: "الامتثال والاستشارات الضريبية",
+        descriptionEn: "Income tax, sales tax (VAT), tax planning, clearance certificates, and advisory support.",
+        descriptionAr: "ضريبة الدخل، وضريبة المبيعات (القيمة المضافة)، والتخطيط الضريبي، وشهادات المخالصة، والدعم الاستشاري."
     },
     {
         id: 1003,
-        slug: "business-consulting",
-        icon: "briefcase",
-        published: true,
-        titleEn: "Business Consulting",
-        titleAr: "استشارات الأعمال",
-        descriptionEn:
-            "Business consulting, feasibility studies, financial planning, business restructuring, operational improvement, and strategic advisory.",
-        descriptionAr:
-            "خدمات استشارات الأعمال ودراسات الجدوى والتخطيط المالي وإعادة هيكلة الأعمال وتحسين العمليات والاستشارات الاستراتيجية."
+        titleEn: "Virtual CFO Services",
+        titleAr: "خدمات المدير المالي الافتراضي",
+        descriptionEn: "Budgeting, financial planning, cash flow management, executive reporting, and KPI dashboards.",
+        descriptionAr: "إعداد الموازنات، والتخطيط المالي، وإدارة التدفقات النقدية، والتقارير التنفيذية، ولوحات مؤشرات الأداء الرئيسية."
     },
     {
         id: 1004,
-        slug: "auditing-assurance",
-        icon: "shield-check",
-        published: true,
-        titleEn: "Auditing & Assurance",
-        titleAr: "التدقيق وخدمات التأكيد",
-        descriptionEn:
-            "Internal audit, external audit support, compliance reviews, financial reviews, risk assessment, and assurance services.",
-        descriptionAr:
-            "خدمات التدقيق الداخلي ودعم التدقيق الخارجي ومراجعات الامتثال والمراجعات المالية وتقييم المخاطر وخدمات التأكيد."
+        titleEn: "Payroll Management",
+        titleAr: "إدارة الرواتب",
+        descriptionEn: "Payroll processing, social security calculations, reporting, and labour law compliance.",
+        descriptionAr: "معالجة الرواتب، وحسابات الضمان الاجتماعي، وإعداد التقارير، والامتثال لقانون العمل."
     },
     {
         id: 1005,
-        slug: "software-digital-solutions",
-        icon: "code-2",
-        published: true,
-        titleEn: "Software & Digital Solutions",
-        titleAr: "الحلول البرمجية والرقمية",
-        descriptionEn:
-            "ERP systems, accounting software, business systems, website development, digital transformation, and IT consulting.",
-        descriptionAr:
-            "أنظمة تخطيط موارد المؤسسات وبرامج المحاسبة وأنظمة الأعمال وتطوير المواقع الإلكترونية والتحول الرقمي واستشارات تقنية المعلومات."
+        titleEn: "Financial Systems Design",
+        titleAr: "تصميم الأنظمة المالية",
+        descriptionEn: "System design, chart of accounts, process automation, policies, and system implementation.",
+        descriptionAr: "تصميم الأنظمة، ودليل الحسابات، وأتمتة العمليات، والسياسات، وتنفيذ الأنظمة."
+    },
+    {
+        id: 1006,
+        titleEn: "Business Advisory",
+        titleAr: "استشارات الأعمال",
+        descriptionEn: "Restructuring, cost analysis, pricing strategy, internal controls, SOPs, and efficiency gains.",
+        descriptionAr: "إعادة الهيكلة، وتحليل التكاليف، واستراتيجية التسعير، والضوابط الداخلية، وإجراءات التشغيل القياسية، وتحسين الكفاءة."
+    },
+    {
+        id: 1007,
+        titleEn: "Dashboards & Reporting",
+        titleAr: "لوحات المعلومات والتقارير",
+        descriptionEn: "Financial dashboards, KPIs, management reporting, performance analysis, and decision support.",
+        descriptionAr: "لوحات المعلومات المالية، ومؤشرات الأداء الرئيسية، والتقارير الإدارية، وتحليل الأداء، ودعم القرار."
+    },
+    {
+        id: 1008,
+        titleEn: "AI-Powered Finance",
+        titleAr: "الحلول المالية المدعومة بالذكاء الاصطناعي",
+        descriptionEn: "Process automation, AI-driven reporting, digital transformation, and cloud-based solutions.",
+        descriptionAr: "أتمتة العمليات، والتقارير المدعومة بالذكاء الاصطناعي، والتحول الرقمي، والحلول السحابية."
     }
 ]);
 
-const OFFICIAL_SERVICE_IDS = OFFICIAL_SERVICES.map(({ id }) => id);
+const LEGACY_OFFICIAL_TITLES = new Map([
+    [1001, new Set(["Accounting & Bookkeeping", "Accounting Services"])],
+    [1002, new Set(["Tax Consulting & Compliance", "Tax Compliance & Advisory"])],
+    [1003, new Set(["Business Consulting", "Virtual CFO Services"])],
+    [1004, new Set(["Auditing & Assurance", "Payroll Management"])],
+    [1005, new Set(["Software & Digital Solutions", "Financial Systems Design"])],
+    [1006, new Set(["Business Advisory"])],
+    [1007, new Set(["Dashboards & Reporting"])],
+    [1008, new Set(["AI-Powered Finance"])]
+]);
 
-function toPrismaData(service, includeId = false) {
+const OFFICIAL_ABOUT = {
+    aboutTextEn:
+        "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, tax advisory, and business consulting services. We help businesses build robust financial systems, streamline their financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data.\n\n" +
+        "As a strategic financial partner, we deliver integrated financial solutions that combine professional expertise, modern technology, and industry best practices to support business growth, improve financial performance, and achieve long-term sustainability.",
+    aboutTextAr:
+        "KBS هي شركة متخصصة في المحاسبة واستشارات الأعمال، تقدم خدمات الإدارة المالية والمحاسبة الإلكترونية والاستشارات الضريبية واستشارات الأعمال. نساعد الشركات على بناء أنظمة مالية متينة، وتبسيط عملياتها المالية، وضمان الامتثال للأنظمة، واتخاذ قرارات مدروسة تستند إلى بيانات مالية دقيقة.\n\n" +
+        "وباعتبارنا شريكاً مالياً استراتيجياً، نقدم حلولاً مالية متكاملة تجمع بين الخبرة المهنية والتقنية الحديثة وأفضل الممارسات في القطاع لدعم نمو الأعمال وتحسين الأداء المالي وتحقيق الاستدامة على المدى الطويل.",
+    whyKbs: [
+        {
+            en: "Specialised professional team\nAccounting, tax, and financial advisory specialists with deep cross-industry exposure.",
+            ar: "فريق مهني متخصص\nمتخصصون في المحاسبة والضرائب والاستشارات المالية يتمتعون بخبرة واسعة في مختلف القطاعات."
+        },
+        {
+            en: "Technology-driven solutions\nCloud-based platforms and automation that replace manual effort with reliable process.",
+            ar: "حلول قائمة على التقنية\nمنصات سحابية وأتمتة تستبدل الجهد اليدوي بعمليات موثوقة."
+        },
+        {
+            en: "Accurate financial reporting\nReporting you can act on — built for informed, timely management decisions.",
+            ar: "تقارير مالية دقيقة\nتقارير قابلة للتنفيذ، مصممة لاتخاذ قرارات إدارية مدروسة وفي الوقت المناسب."
+        },
+        {
+            en: "Compliance expertise\nFull financial and tax compliance, managed proactively rather than reactively.",
+            ar: "خبرة في الامتثال\nامتثال مالي وضريبي كامل يُدار بصورة استباقية لا تفاعلية."
+        },
+        {
+            en: "Long-term business partnership\nFlexible engagement models that scale as your business grows.",
+            ar: "شراكة أعمال طويلة الأمد\nنماذج تعاون مرنة تتوسع مع نمو أعمالك."
+        }
+    ]
+};
+
+const OFFICIAL_STATISTICS = [
+    { id: 1001, titleEn: "Years of Experience", titleAr: "عاماً من الخبرة", value: "20+" },
+    { id: 1002, titleEn: "Service Lines", titleAr: "خطوط خدمات", value: "8" },
+    { id: 1003, titleEn: "Integrated Practice", titleAr: "ممارسة متكاملة", value: "1" },
+    { id: 1004, titleEn: "Stage Engagement Methodology", titleAr: "مراحل لمنهجية العمل", value: "6" }
+];
+
+const OFFICIAL_SETTINGS = {
+    companyNameEn: "Khalil A. Business Solutions Enterprise",
+    companyNameAr: "مؤسسة خليل أ. لحلول الأعمال",
+    email: "info@kbsjo.com",
+    phone: "+962 79 200 2224",
+    instagram: "https://www.instagram.com/kbs_enterprise",
+    linkedin: "https://www.linkedin.com/company/khalil-a-business-soluations-enterprise/",
+    facebook: "https://web.facebook.com/Khalil.A.Business.Solutions.Enterprise"
+};
+
+const toServiceData = (service, includeId = false) => {
     const data = {
         titleEn: service.titleEn,
         titleAr: service.titleAr,
         descriptionEn: service.descriptionEn,
         descriptionAr: service.descriptionAr,
-        // Service.status is the existing schema's publication flag.
-        status: service.published
+        status: true
     };
-
     return includeId ? { id: service.id, ...data } : data;
-}
+};
 
 async function seedOfficialServices() {
     return prisma.$transaction(async (tx) => {
-        // Serialize seed attempts when multiple backend replicas start at once.
-        await tx.$queryRaw`
-            SELECT 1 AS "locked"
-            FROM pg_advisory_xact_lock(12625719)
-        `;
+        await tx.$queryRaw`SELECT 1 AS "locked" FROM pg_advisory_xact_lock(12625719)`;
 
-        const serviceCount = await tx.service.count();
-
-        if (serviceCount === 0) {
-            await tx.service.createMany({
-                data: OFFICIAL_SERVICES.map((service) =>
-                    toPrismaData(service, true)
-                )
-            });
-
-            // Explicit IDs do not advance a PostgreSQL sequence. Move it past
-            // the reserved range so future CMS-created services cannot collide.
-            await tx.$queryRaw`
-                SELECT setval(
-                    pg_get_serial_sequence('"Service"', 'id'),
-                    (SELECT MAX(id) FROM "Service"),
-                    true
-                )
-            `;
-
-            return { created: OFFICIAL_SERVICES.length, updated: 0, skipped: 0 };
-        }
-
-        // A non-empty database may contain user-created content. Update only
-        // records carrying IDs reserved for this seed; never infer ownership
-        // from a user-editable title or description, and never create missing
-        // seed records in an already-populated database.
-        const existingOfficialServices = await tx.service.findMany({
-            where: { id: { in: OFFICIAL_SERVICE_IDS } },
-            select: { id: true }
+        const existing = await tx.service.findMany({
+            where: { id: { in: OFFICIAL_SERVICES.map(({ id }) => id) } },
+            select: { id: true, titleEn: true }
         });
-        const existingIds = new Set(
-            existingOfficialServices.map(({ id }) => id)
-        );
+        const existingById = new Map(existing.map((service) => [service.id, service]));
+
+        let created = 0;
+        let updated = 0;
+        let skipped = 0;
 
         for (const service of OFFICIAL_SERVICES) {
-            if (!existingIds.has(service.id)) {
+            const current = existingById.get(service.id);
+            if (!current) {
+                await tx.service.create({ data: toServiceData(service, true) });
+                created += 1;
                 continue;
             }
 
-            await tx.service.update({
-                where: { id: service.id },
-                data: toPrismaData(service)
-            });
+            if (!LEGACY_OFFICIAL_TITLES.get(service.id)?.has(current.titleEn)) {
+                skipped += 1;
+                continue;
+            }
+
+            await tx.service.update({ where: { id: service.id }, data: toServiceData(service) });
+            updated += 1;
         }
 
-        return {
-            created: 0,
-            updated: existingIds.size,
-            skipped: OFFICIAL_SERVICES.length - existingIds.size
-        };
+        await tx.$queryRaw`
+            SELECT setval(
+                pg_get_serial_sequence('"Service"', 'id'),
+                GREATEST((SELECT MAX(id) FROM "Service"), 1008),
+                true
+            )
+        `;
+
+        return { created, updated, skipped };
     });
 }
 
+async function seedSingletonDefaults() {
+    if ((await prisma.aboutPage.count()) === 0) {
+        await prisma.aboutPage.create({ data: OFFICIAL_ABOUT });
+    }
+
+    if ((await prisma.settings.count()) === 0) {
+        await prisma.settings.create({ data: OFFICIAL_SETTINGS });
+    }
+
+    if ((await prisma.statistic.count()) === 0) {
+        await prisma.statistic.createMany({
+            data: OFFICIAL_STATISTICS.map((statistic) => ({ ...statistic, status: true }))
+        });
+    }
+}
+
 async function main() {
-    const result = await seedOfficialServices();
+    const services = await seedOfficialServices();
+    await seedSingletonDefaults();
 
     console.log(
-        `[seed] Official KBS services: ${result.created} created, ${result.updated} updated, ${result.skipped} skipped.`
+        `[seed] Official KBS services: ${services.created} created, ${services.updated} updated, ${services.skipped} skipped.`
     );
 }
 
 main()
     .catch((error) => {
-        console.error("[seed] Failed to seed official KBS services.", error);
+        console.error("[seed] Failed to seed official KBS content.", error);
         process.exitCode = 1;
     })
     .finally(async () => {

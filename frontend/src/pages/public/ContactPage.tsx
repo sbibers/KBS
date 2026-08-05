@@ -6,8 +6,8 @@ import { z } from "zod";
 import {
   ArrowUpRight,
   CheckCircle2,
+  Globe2,
   Mail,
-  MapPin,
   Phone,
 } from "lucide-react";
 import { useState } from "react";
@@ -19,7 +19,6 @@ import { SocialIcon, type SocialNetwork } from "@/components/shared/SocialIcon";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { Input, Textarea } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
-import { pick } from "@/utils/localized";
 import { useToast } from "@/context/ToastContext";
 import { useSeo } from "@/hooks/useSeo";
 import { placeholders } from "@/utils/placeholders";
@@ -36,9 +35,6 @@ const buildSchema = (t: (key: string) => string) =>
   });
 
 type FormValues = z.infer<ReturnType<typeof buildSchema>>;
-
-const AMMAN_MAP_SRC =
-  "https://www.openstreetmap.org/export/embed.html?bbox=35.86%2C31.90%2C35.96%2C32.00&layer=mapnik&marker=31.9539%2C35.9106";
 
 export const ContactPage = () => {
   const { t, i18n } = useTranslation();
@@ -72,23 +68,22 @@ export const ContactPage = () => {
     onError: (error: { message: string }) => show(error.message, "error"),
   });
 
-  const email = settings?.email || "Khalil@kbs.jo";
-  const phones = [officialContact.phone];
-  const address = settings ? pick(settings.addressEn || "", settings.addressAr || "", i18n.language) : "";
+  const email = settings?.email || officialContact.email;
+  const phones = [settings?.phone || officialContact.phone];
   const socials: Array<{ label: string; href: string; network: SocialNetwork }> = [
     {
-      label: "Facebook",
-      href: settings?.facebook || officialContact.socials.facebook,
+      label: officialContact.socials.facebook.label,
+      href: settings?.facebook || officialContact.socials.facebook.href,
       network: "facebook",
     },
     {
-      label: "Instagram",
-      href: settings?.instagram || officialContact.socials.instagram,
+      label: officialContact.socials.instagram.label,
+      href: settings?.instagram || officialContact.socials.instagram.href,
       network: "instagram",
     },
     {
-      label: "LinkedIn",
-      href: settings?.linkedin || officialContact.socials.linkedin,
+      label: officialContact.socials.linkedin.label,
+      href: settings?.linkedin || officialContact.socials.linkedin.href,
       network: "linkedin",
     },
   ];
@@ -108,11 +103,13 @@ export const ContactPage = () => {
           <ul className="mt-6 flex flex-col gap-5">
             <li className="group flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 motion-reduce:transform-none">
-                <MapPin size={18} />
+                <Globe2 size={18} />
               </span>
               <div>
-                <p className="text-sm font-semibold text-on-surface">{t("contact.address")}</p>
-                <p className="text-sm text-on-surface-variant">{address || officialContact.address}</p>
+                <p className="text-sm font-semibold text-on-surface">{t("contact.website")}</p>
+                <a href={`https://${officialContact.website}`} target="_blank" rel="noreferrer" className="text-sm text-on-surface-variant transition-colors hover:text-green-600">
+                  {officialContact.website}
+                </a>
               </div>
             </li>
             <li className="group flex items-start gap-3">
@@ -163,7 +160,7 @@ export const ContactPage = () => {
               <div className="mt-5 grid grid-cols-1 gap-2.5">
                 {socials.map(({ label, href, network }) => (
                   <a
-                    key={label}
+                    key={network}
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -223,19 +220,6 @@ export const ContactPage = () => {
         </FadeIn>
       </Section>
 
-      <Section className="bg-surface-container-low">
-        <FadeIn>
-          <h2 className="mb-6 text-xl font-bold text-on-surface">{t("contact.mapTitle")}</h2>
-          <div className="premium-panel overflow-hidden rounded-3xl">
-            <iframe
-              title={t("contact.mapTitle")}
-              src={AMMAN_MAP_SRC}
-              className="h-96 w-full grayscale-15"
-              loading="lazy"
-            />
-          </div>
-        </FadeIn>
-      </Section>
     </div>
   );
 };

@@ -40,15 +40,19 @@ export const Navbar = () => {
     };
   }, []);
 
+  const backgroundVisible = scrolled || open;
+
   return (
-    <div className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <div className="fixed inset-x-0 top-0 z-50">
       <header
         className={cn(
-          "mx-auto max-w-7xl rounded-2xl transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-          scrolled ? "bg-space-900/95 shadow-premium-sm backdrop-blur-lg" : "bg-space-900/75 backdrop-blur-lg"
+          "w-full border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+          backgroundVisible
+            ? "border-white/10 bg-space-900/95 shadow-premium-sm backdrop-blur-lg"
+            : "border-transparent bg-transparent shadow-none hover:border-white/10 hover:bg-space-900/95 hover:shadow-premium-sm hover:backdrop-blur-lg"
         )}
       >
-        <nav className="flex items-center justify-between px-4 py-3 sm:px-6">
+        <nav className="flex w-full items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
           <Link to="/" aria-label="KBS home" className="rounded-xl focus-visible:outline-offset-4">
             <Logo />
           </Link>

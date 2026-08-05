@@ -1,46 +1,44 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, Mail, Phone, MapPin, Globe2 } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, Globe2 } from "lucide-react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
 import { SocialIcon, type SocialNetwork } from "@/components/shared/SocialIcon";
 import { settingsApi } from "@/api/settings.api";
-import { pick } from "@/utils/localized";
 import { officialContact } from "@/content/officialContent";
 
 const menuLinks = [
   { to: "/", key: "home" },
+  { to: "/about", key: "about" },
   { to: "/services", key: "services" },
   { to: "/projects", key: "projects" },
   { to: "/news", key: "news" },
   { to: "/careers", key: "careers" },
+  { to: "/contact", key: "contact" },
 ];
 
 export const Footer = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { data: settings } = useQuery({ queryKey: ["settings"], queryFn: settingsApi.get });
 
-  const email = settings?.email || "Khalil@kbs.jo";
-  const phones = [officialContact.phone];
-  const address = settings
-    ? pick(settings.addressEn || "", settings.addressAr || "", i18n.language)
-    : "";
+  const email = settings?.email || officialContact.email;
+  const phones = [settings?.phone || officialContact.phone];
 
   const socials: Array<{ label: string; href: string; network: SocialNetwork }> = [
     {
-      label: "LinkedIn",
-      href: settings?.linkedin || officialContact.socials.linkedin,
+      label: officialContact.socials.linkedin.label,
+      href: settings?.linkedin || officialContact.socials.linkedin.href,
       network: "linkedin",
     },
     {
-      label: "Facebook",
-      href: settings?.facebook || officialContact.socials.facebook,
+      label: officialContact.socials.facebook.label,
+      href: settings?.facebook || officialContact.socials.facebook.href,
       network: "facebook",
     },
     {
-      label: "Instagram",
-      href: settings?.instagram || officialContact.socials.instagram,
+      label: officialContact.socials.instagram.label,
+      href: settings?.instagram || officialContact.socials.instagram.href,
       network: "instagram",
     },
   ];
@@ -80,7 +78,7 @@ export const Footer = () => {
               <h4 className="text-lg font-bold text-fawn-400">{t("footer.socials")}</h4>
               <ul className="mt-5 space-y-2.5">
                 {socials.map(({ label, href, network }) => (
-                  <li key={label}>
+                  <li key={network}>
                     <a
                       href={href}
                       target="_blank"
@@ -107,10 +105,6 @@ export const Footer = () => {
           <div>
             <h4 className="text-lg font-bold text-fawn-400">{t("footer.contactInfo")}</h4>
             <ul className="mt-5 space-y-3 text-sm text-white/65">
-              <li className="flex items-start gap-2.5">
-                <MapPin size={16} className="mt-0.5 shrink-0 text-green-400" />
-                <span>{address || officialContact.address}</span>
-              </li>
               <li className="flex items-center gap-2.5">
                 <Mail size={16} className="shrink-0 text-green-400" />
                 <a href={`mailto:${email}`} className="rounded-sm transition-colors duration-300 hover:text-white">

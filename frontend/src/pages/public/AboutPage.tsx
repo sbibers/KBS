@@ -6,6 +6,9 @@ import {
   Handshake,
   History,
   Landmark,
+  Mail,
+  Phone,
+  Globe2,
   ShieldCheck,
   SlidersHorizontal,
   UsersRound,
@@ -18,10 +21,12 @@ import { HeroBanner } from "@/components/shared/HeroBanner";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
+import { SocialIcon, type SocialNetwork } from "@/components/shared/SocialIcon";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/States";
 import { placeholders } from "@/utils/placeholders";
 import { pick } from "@/utils/localized";
 import { useSeo } from "@/hooks/useSeo";
+import { officialContact } from "@/content/officialContent";
 
 const WHY_ICONS: LucideIcon[] = [
   Landmark,
@@ -33,6 +38,8 @@ const WHY_ICONS: LucideIcon[] = [
   ShieldCheck,
   Handshake,
 ];
+
+const assurancePillars = ["professional", "regulatory", "governance", "confidence"] as const;
 
 export const AboutPage = () => {
   const { t, i18n } = useTranslation();
@@ -86,6 +93,7 @@ export const AboutPage = () => {
               <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
                 {t("about.whyHeading")}
               </h2>
+              <p className="mt-4 text-balance leading-relaxed text-on-surface-variant">{t("about.whyIntro")}</p>
             </FadeIn>
 
             <StaggerGroup className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -98,7 +106,7 @@ export const AboutPage = () => {
                       <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-green-50 text-green-600">
                         <Icon size={21} />
                       </div>
-                      <p className="mt-5 leading-relaxed text-on-surface">{text}</p>
+                      <p className="mt-5 whitespace-pre-line leading-relaxed text-on-surface">{text}</p>
                     </Card>
                   </StaggerChild>
                 );
@@ -112,6 +120,7 @@ export const AboutPage = () => {
               <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
                 {t("about.teamHeading")}
               </h2>
+              <p className="mt-4 text-balance leading-relaxed text-on-surface-variant">{t("about.teamIntro")}</p>
             </FadeIn>
 
             {data.employees.length === 0 ? (
@@ -150,6 +159,72 @@ export const AboutPage = () => {
                 })}
               </StaggerGroup>
             )}
+          </Section>
+
+          <Section className="bg-surface-container-low">
+            <FadeIn className="mx-auto max-w-3xl text-center">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-green-600">{t("about.qualityEyebrow")}</p>
+              <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
+                {t("about.qualityHeading")}
+              </h2>
+              <p className="mt-5 leading-relaxed text-on-surface-variant">{t("about.qualityBody")}</p>
+            </FadeIn>
+            <StaggerGroup className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {assurancePillars.map((pillar) => (
+                <StaggerChild key={pillar}>
+                  <Card className="h-full p-6 text-center">
+                    <h3 className="font-bold text-on-surface">{t(`about.qualityPillars.${pillar}.title`)}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-on-surface-variant">
+                      {t(`about.qualityPillars.${pillar}.description`)}
+                    </p>
+                  </Card>
+                </StaggerChild>
+              ))}
+            </StaggerGroup>
+            <FadeIn className="mx-auto mt-10 max-w-3xl text-center font-semibold text-on-surface">
+              {t("about.qualityStatement")}
+            </FadeIn>
+          </Section>
+
+          <Section className="bg-surface">
+            <FadeIn className="mx-auto max-w-3xl text-center">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-green-600">{t("about.contactEyebrow")}</p>
+              <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
+                {t("about.contactHeading")}
+              </h2>
+              <p className="mt-5 leading-relaxed text-on-surface-variant">{t("about.contactBody")}</p>
+            </FadeIn>
+            <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <a href={`https://${officialContact.website}`} target="_blank" rel="noreferrer">
+                <Card className="flex h-full items-center gap-4 p-5">
+                  <Globe2 className="text-green-600" />
+                  <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.website")}</p><p className="mt-1 font-semibold text-on-surface">{officialContact.website}</p></div>
+                </Card>
+              </a>
+              <a href={`mailto:${officialContact.email}`}>
+                <Card className="flex h-full items-center gap-4 p-5">
+                  <Mail className="text-green-600" />
+                  <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.email")}</p><p className="mt-1 font-semibold text-on-surface">{officialContact.email}</p></div>
+                </Card>
+              </a>
+              <a href={`tel:${officialContact.phone.replace(/\s/g, "")}`}>
+                <Card className="flex h-full items-center gap-4 p-5">
+                  <Phone className="text-green-600" />
+                  <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.phone")}</p><p className="mt-1 font-semibold text-on-surface" dir="ltr">{officialContact.phone}</p></div>
+                </Card>
+              </a>
+              {(["instagram", "linkedin", "facebook"] as const).map((network) => {
+                const social = officialContact.socials[network];
+                return (
+                  <a key={network} href={social.href} target="_blank" rel="noreferrer">
+                    <Card className="flex h-full items-center gap-4 p-5">
+                      <SocialIcon network={network as SocialNetwork} className="text-green-600" />
+                      <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.socialMedia")}</p><p className="mt-1 font-semibold text-on-surface">{social.label}</p></div>
+                    </Card>
+                  </a>
+                );
+              })}
+            </div>
           </Section>
         </>
       )}

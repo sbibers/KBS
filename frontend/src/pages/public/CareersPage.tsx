@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { MapPin, Clock, ArrowRight, ArrowLeft, Briefcase, Sparkles, Users, Scale, GraduationCap } from "lucide-react";
+import { MapPin, Clock, ArrowRight, ArrowLeft, Briefcase, ShieldCheck, BadgeCheck, Lightbulb, Handshake, Target } from "lucide-react";
 import { jobsApi } from "@/api/jobs.api";
 import { Section, EyebrowPill } from "@/components/ui/Section";
 import { HeroBanner } from "@/components/shared/HeroBanner";
@@ -17,10 +17,11 @@ import { placeholders } from "@/utils/placeholders";
 import { useSeo } from "@/hooks/useSeo";
 
 const whyValues = [
-  { key: "growth", icon: Sparkles },
-  { key: "impact", icon: Users },
-  { key: "balance", icon: Scale },
-  { key: "learning", icon: GraduationCap },
+  { key: "integrity", icon: ShieldCheck },
+  { key: "professionalism", icon: BadgeCheck },
+  { key: "innovation", icon: Lightbulb },
+  { key: "partnership", icon: Handshake },
+  { key: "commitment", icon: Target },
 ] as const;
 
 export const CareersPage = () => {

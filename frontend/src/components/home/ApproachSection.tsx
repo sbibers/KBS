@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Lightbulb, LineChart, Rocket, Search } from "lucide-react";
+import { Lightbulb, LineChart, Rocket, Search, Settings, ClipboardCheck } from "lucide-react";
 import { Section, EyebrowPill } from "@/components/ui/Section";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { FadeIn, StaggerGroup, StaggerChild } from "@/components/animation/FadeIn";
@@ -8,9 +8,11 @@ import { placeholders } from "@/utils/placeholders";
 
 const steps = [
   { key: "understand", icon: Lightbulb },
-  { key: "strategize", icon: LineChart },
-  { key: "implement", icon: Rocket },
-  { key: "measure", icon: Search },
+  { key: "assess", icon: Search },
+  { key: "design", icon: ClipboardCheck },
+  { key: "implement", icon: Settings },
+  { key: "monitor", icon: LineChart },
+  { key: "improve", icon: Rocket },
 ] as const;
 
 export const ApproachSection = () => {

@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { servicesApi } from "@/api/services.api";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
@@ -12,7 +12,7 @@ import { pick } from "@/utils/localized";
 import { pickServiceIcon } from "@/utils/serviceIcon";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { useSeo } from "@/hooks/useSeo";
-import { officialServices } from "@/content/officialContent";
+import { officialServiceDetails, officialServices } from "@/content/officialContent";
 import { trackEvent } from "@/analytics/umami";
 
 export const ServiceDetailPage = () => {
@@ -59,6 +59,8 @@ export const ServiceDetailPage = () => {
   const description = pick(service.descriptionEn, service.descriptionAr, i18n.language);
   const image = resolveServiceImage(service);
   const Icon = pickServiceIcon(service.titleEn);
+  const details = officialServiceDetails[service.id];
+  const serviceDetails = details ? (i18n.language.startsWith("ar") ? details.ar : details.en) : [];
 
   return (
     <Section className="bg-surface max-w-4xl pt-32 sm:pt-40">
@@ -89,6 +91,19 @@ export const ServiceDetailPage = () => {
         </div>
         <h1 className="mt-4 text-3xl font-extrabold text-on-surface sm:text-4xl">{title}</h1>
         <p className="mt-5 whitespace-pre-line text-lg leading-relaxed text-on-surface-variant">{description}</p>
+        {serviceDetails.length > 0 && (
+          <div className="mt-8">
+            <h2 className="text-xl font-bold text-on-surface">{t("services.benefitsLabel")}</h2>
+            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {serviceDetails.map((detail) => (
+                <li key={detail} className="flex items-start gap-2 text-on-surface-variant">
+                  <Check size={17} className="mt-1 shrink-0 text-green-600" />
+                  {detail}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </FadeIn>
     </Section>
   );
