@@ -15,7 +15,7 @@ import { pickServiceIcon } from "@/utils/serviceIcon";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { placeholders } from "@/utils/placeholders";
 import { useSeo } from "@/hooks/useSeo";
-import { officialServiceDetails, officialServices } from "@/content/officialContent";
+import { officialIndustries, officialServiceDetails, officialServices } from "@/content/officialContent";
 
 const processSteps = [
   { key: "consultation", icon: MessageCircle },
@@ -126,6 +126,29 @@ export const ServicesPage = () => {
             })}
           </StaggerGroup>
         )}
+      </Section>
+
+      <Section className="bg-surface text-center">
+        <FadeIn className="mx-auto max-w-3xl">
+          <span className="inline-block">
+            <EyebrowPill>{t("services.industries.badge")}</EyebrowPill>
+          </span>
+          <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
+            {t("services.industries.title")}
+          </h2>
+          <p className="mt-4 leading-relaxed text-on-surface-variant">{t("services.industries.subtitle")}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+            {officialIndustries.map((industry) => (
+              <span
+                key={industry.en}
+                className="rounded-full bg-surface-container-low px-4 py-2 text-sm font-semibold text-on-surface"
+              >
+                {pick(industry.en, industry.ar, i18n.language)}
+              </span>
+            ))}
+          </div>
+          <p className="mt-7 font-semibold text-on-surface">{t("services.industries.flexible")}</p>
+        </FadeIn>
       </Section>
 
       <Section className="bg-surface">

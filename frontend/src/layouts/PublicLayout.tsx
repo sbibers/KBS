@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Suspense, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { BackToTopButton } from "@/components/home/BackToTopButton";
 import { LoadingState } from "@/components/ui/States";
 import { useDirection } from "@/hooks/useDirection";
 
@@ -27,6 +28,7 @@ export const PublicLayout = () => {
           <Outlet />
         </Suspense>
       </main>
+      <BackToTopButton />
       <Footer />
     </div>
   );

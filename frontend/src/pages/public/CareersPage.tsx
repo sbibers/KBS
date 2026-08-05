@@ -38,7 +38,7 @@ export const CareersPage = () => {
         <div className="mx-auto flex w-fit">
           <a href="#openings">
             <Button size="lg">
-              {t("careers.applyNow")}
+              {t("careers.viewJobs")}
               <ArrowIcon size={18} />
             </Button>
           </a>
@@ -73,6 +73,15 @@ export const CareersPage = () => {
       </Section>
 
       <Section id="openings" className="bg-surface-container-low max-w-4xl">
+        <FadeIn className="mx-auto mb-12 max-w-2xl text-center">
+          <span className="inline-block">
+            <EyebrowPill>{t("careers.openings.badge")}</EyebrowPill>
+          </span>
+          <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
+            {t("careers.openings.title")}
+          </h2>
+          <p className="mt-4 leading-relaxed text-on-surface-variant">{t("careers.openings.subtitle")}</p>
+        </FadeIn>
         {isLoading && <LoadingState />}
         {isError && <ErrorState onRetry={() => refetch()} />}
         {!isLoading && !isError && data && data.length === 0 && (

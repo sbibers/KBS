@@ -18,7 +18,6 @@ import { pick } from "@/utils/localized";
 import { cn } from "@/utils/cn";
 import { placeholders } from "@/utils/placeholders";
 import { useSeo } from "@/hooks/useSeo";
-import { officialIndustries } from "@/content/officialContent";
 
 export const ProjectsPage = () => {
   const { t, i18n } = useTranslation();
@@ -72,14 +71,6 @@ export const ProjectsPage = () => {
             {t("projects.intro.title")}
           </h2>
           <p className="mt-4 leading-relaxed text-on-surface-variant">{t("projects.intro.body")}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-            {officialIndustries.map((industry) => (
-              <span key={industry.en} className="rounded-full bg-surface-container-low px-4 py-2 text-sm font-semibold text-on-surface">
-                {pick(industry.en, industry.ar, i18n.language)}
-              </span>
-            ))}
-          </div>
-          <p className="mt-7 font-semibold text-on-surface">{t("projects.flexible")}</p>
         </FadeIn>
       </Section>
 

@@ -11,9 +11,9 @@
     "home": "Home",
     "about": "About Us",
     "services": "Services",
-    "projects": "Industries",
+    "projects": "Projects",
     "news": "Reporting",
-    "careers": "Our Team",
+    "careers": "Careers",
     "contact": "Contact Us",
     "adminLogin": "Admin Login"
   },
@@ -166,12 +166,12 @@
       "jobs": "Reduce risks"
     },
     "caseStudies": {
-      "badge": "Industries We Serve",
-      "titleBefore": "Sector experience across ",
-      "titleEmphasis": "the business landscape",
+      "badge": "Projects",
+      "titleBefore": "Explore our latest ",
+      "titleEmphasis": "projects",
       "titleAfter": "",
-      "viewCaseStudy": "Industries We Serve",
-      "viewMore": "Industries We Serve"
+      "viewCaseStudy": "View Project",
+      "viewMore": "View More Projects"
     },
     "approach": {
       "badge": "How We Work",
@@ -221,7 +221,7 @@
       "cta": "Contact Us"
     },
     "projects": {
-      "eyebrow": "Industries We Serve"
+      "eyebrow": "Our Projects"
     },
     "news": {
       "eyebrow": "Financial Dashboards & Reporting"
@@ -234,6 +234,12 @@
     "intro": {
       "title": "Eight service lines, one integrated practice",
       "body": "From day-to-day bookkeeping to AI-enabled financial transformation, our services are designed to work together — so your finance function stays accurate, compliant, and decision-ready."
+    },
+    "industries": {
+      "badge": "Industries We Serve",
+      "title": "Sector experience across the business landscape",
+      "subtitle": "Each sector carries its own cost structure, compliance profile, and reporting rhythm. We adapt our methodology to the industry we are serving.",
+      "flexible": "Flexible solutions tailored to businesses of all sizes — comprehensive financial and business services under one roof."
     },
     "benefitsLabel": "Service Detail",
     "benefits": {
@@ -308,15 +314,14 @@
     }
   },
   "projects": {
-    "title": "Industries We Serve",
-    "subtitle": "Each sector carries its own cost structure, compliance profile, and reporting rhythm. We adapt our methodology to the industry we are serving.",
-    "flexible": "Flexible solutions tailored to businesses of all sizes — comprehensive financial and business services under one roof.",
+    "title": "Projects",
+    "subtitle": "Explore the projects added by the KBS team across different sectors and business needs.",
     "allCategories": "All",
     "detailNotFound": "Project not found",
     "category": "Category",
     "intro": {
-      "title": "Sector experience across the business landscape",
-      "body": "Each sector carries its own cost structure, compliance profile, and reporting rhythm. We adapt our methodology to the industry we are serving."
+      "title": "Our Projects",
+      "body": "Browse our latest projects and select a category to find the work most relevant to your business."
     },
     "cta": {
       "titleBefore": "Start your journey toward ",
@@ -341,53 +346,59 @@
     }
   },
   "careers": {
-    "title": "Our Team",
-    "subtitle": "KBS is backed by a team of experienced accountants and financial consultants with extensive expertise across various industries. Combining technical knowledge with practical experience, our professionals deliver integrated financial solutions that help clients achieve their business objectives with confidence and efficiency.",
-    "noOpenings": "No open positions right now — check back soon.",
+    "title": "Careers",
+    "subtitle": "Join KBS and build your career with a professional team working across accounting, tax, financial advisory, and modern financial technology.",
+    "noOpenings": "There are no available jobs right now. Please check again soon.",
+    "viewJobs": "View available jobs",
     "applyNow": "Apply now",
     "location": "Location",
     "employmentType": "Employment type",
     "closed": "Closed",
+    "openings": {
+      "badge": "Career Opportunities",
+      "title": "Available Jobs",
+      "subtitle": "Explore our current job opportunities and apply for the role that matches your experience and career goals."
+    },
     "why": {
-      "badge": "Core Values",
-      "titleBefore": "The principles behind ",
-      "titleEmphasis": "every engagement",
+      "badge": "Why Join KBS",
+      "titleBefore": "Build your career in a team that values ",
+      "titleEmphasis": "growth and excellence",
       "titleAfter": "",
       "values": {
         "integrity": {
-          "title": "Integrity",
-          "description": "We uphold the highest standards of transparency, ethics, and honesty in everything we do."
+          "title": "Work with Integrity",
+          "description": "Be part of a professional environment built on transparency, ethics, and trust."
         },
         "professionalism": {
-          "title": "Professionalism",
-          "description": "We are committed to delivering high-quality services that meet the highest professional standards."
+          "title": "Professional Growth",
+          "description": "Develop your practical skills through meaningful work and high professional standards."
         },
         "innovation": {
-          "title": "Innovation",
-          "description": "We leverage technology and digital solutions to modernise financial management and improve business performance."
+          "title": "Modern Finance",
+          "description": "Work with cloud platforms, automation, and modern financial technologies."
         },
         "partnership": {
-          "title": "Partnership",
-          "description": "We build long-term relationships based on trust, collaboration, and shared success."
+          "title": "Collaborative Team",
+          "description": "Share knowledge and solve business challenges with experienced professionals."
         },
         "commitment": {
-          "title": "Commitment",
-          "description": "We are dedicated to delivering measurable results and sustainable value for our clients."
+          "title": "Meaningful Contribution",
+          "description": "Help clients strengthen their financial operations and achieve sustainable growth."
         }
       }
     },
     "culture": {
-      "badge": "Our Team",
-      "titleBefore": "Experience behind ",
-      "titleEmphasis": "every engagement",
+      "badge": "Life at KBS",
+      "titleBefore": "Learn, contribute, and ",
+      "titleEmphasis": "grow with us",
       "titleAfter": "",
-      "body": "KBS is backed by a team of experienced accountants and financial consultants with extensive expertise across various industries. Combining technical knowledge with practical experience, our professionals deliver integrated financial solutions that help clients achieve their business objectives with confidence and efficiency."
+      "body": "At KBS, you will work alongside experienced accountants and financial consultants, contribute to real client engagements, and continue developing your professional knowledge in a supportive and collaborative environment."
     },
     "cta": {
-      "titleBefore": "Start your journey toward ",
-      "titleEmphasis": "smarter financial management",
-      "titleAfter": "",
-      "subtitle": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
+      "titleBefore": "Interested in ",
+      "titleEmphasis": "joining KBS",
+      "titleAfter": "?",
+      "subtitle": "Review our available jobs or contact us to introduce yourself and tell us how you can contribute to our team.",
       "button": "Contact Us"
     }
   },
