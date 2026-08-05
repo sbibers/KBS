@@ -38,6 +38,9 @@ const AdminApplicationsPage = lazy(() =>
   import("@/admin/pages/ApplicationsPage").then((m) => ({ default: m.AdminApplicationsPage }))
 );
 const AdminMessagesPage = lazy(() => import("@/admin/pages/MessagesPage").then((m) => ({ default: m.AdminMessagesPage })));
+const AdminServiceRequestsPage = lazy(() =>
+  import("@/admin/pages/MessagesPage").then((m) => ({ default: m.AdminServiceRequestsPage }))
+);
 const AdminImagesPage = lazy(() => import("@/admin/pages/ImagesPage").then((m) => ({ default: m.AdminImagesPage })));
 const AnalyticsPage = lazy(() => import("@/admin/pages/AnalyticsPage").then((m) => ({ default: m.AnalyticsPage })));
 const AdminSettingsPage = lazy(() => import("@/admin/pages/SettingsPage").then((m) => ({ default: m.AdminSettingsPage })));
@@ -90,6 +93,7 @@ function App() {
         <Route path="about" element={<AdminAboutPage />} />
         <Route path="jobs" element={<AdminJobsPage />} />
         <Route path="applications" element={<AdminApplicationsPage />} />
+        <Route path="service-requests" element={<AdminServiceRequestsPage />} />
         <Route path="messages" element={<AdminMessagesPage />} />
         <Route path="images" element={<AdminImagesPage />} />
         <Route path="analytics" element={<AnalyticsPage />} />

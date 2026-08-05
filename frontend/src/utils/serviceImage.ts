@@ -7,6 +7,9 @@ const officialServiceImages: Readonly<Record<number, string>> = {
   1003: "/assets/images/service-business-consulting.webp",
   1004: "/assets/images/service-auditing-assurance.webp",
   1005: "/assets/images/service-software-digital.webp",
+  1006: "/assets/images/service-business-advisory.webp",
+  1007: "/assets/images/service-dashboards-reporting.webp",
+  1008: "/assets/images/service-ai-powered-finance.webp",
 };
 
 /** Prefer an administrator-uploaded image, then use the bundled official art. */

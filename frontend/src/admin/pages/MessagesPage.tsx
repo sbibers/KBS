@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { messagesApi } from "@/api/messages.api";
+import { messagesApi, SERVICE_REQUEST_SUBJECT_PREFIX } from "@/api/messages.api";
 import type { ContactMessage, MessageStatus } from "@/types/models";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { DataTable, type Column } from "@/components/admin/DataTable";
@@ -10,19 +10,36 @@ import { Modal } from "@/components/ui/Modal";
 import { LoadingState, ErrorState } from "@/components/ui/States";
 import { useToast } from "@/context/ToastContext";
 import { useSeo } from "@/hooks/useSeo";
-import { formatDate } from "@/utils/localized";
+import { formatDate, pick } from "@/utils/localized";
+import { officialServices } from "@/content/officialContent";
 
 const STATUSES: MessageStatus[] = ["NEW", "READ", "REPLIED"];
 
-export const AdminMessagesPage = () => {
+const displaySubject = (subject: string | null, language: string) => {
+  if (!subject?.startsWith(SERVICE_REQUEST_SUBJECT_PREFIX)) return subject;
+
+  const storedValue = subject.slice(SERVICE_REQUEST_SUBJECT_PREFIX.length);
+  const service = officialServices.find((item) => item.id === Number(storedValue));
+  return service ? pick(service.titleEn, service.titleAr, language) : storedValue;
+};
+
+interface AdminMessagesPageProps {
+  requestOnly?: boolean;
+}
+
+export const AdminMessagesPage = ({ requestOnly = false }: AdminMessagesPageProps = {}) => {
   const { t, i18n } = useTranslation();
-  useSeo(t("admin.messages.title"));
+  const pageTitle = t(requestOnly ? "admin.serviceRequests.title" : "admin.messages.title");
+  useSeo(pageTitle);
   const { show } = useToast();
   const queryClient = useQueryClient();
   const [deleteTarget, setDeleteTarget] = useState<ContactMessage | null>(null);
   const [viewTarget, setViewTarget] = useState<ContactMessage | null>(null);
 
   const { data, isLoading, isError, refetch } = useQuery({ queryKey: ["messages"], queryFn: messagesApi.list });
+  const messages = requestOnly
+    ? data?.filter((message) => message.subject?.startsWith(SERVICE_REQUEST_SUBJECT_PREFIX))
+    : data;
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["messages"] });
 
@@ -55,7 +72,7 @@ export const AdminMessagesPage = () => {
   const columns: Column<ContactMessage>[] = [
     { header: t("admin.table.name"), key: "name", render: (row) => row.name },
     { header: t("admin.table.email"), key: "email", render: (row) => row.email },
-    { header: t("admin.table.subject"), key: "subject", render: (row) => row.subject ?? "—" },
+    { header: t("admin.table.subject"), key: "subject", render: (row) => displaySubject(row.subject, i18n.language) ?? "—" },
     {
       header: t("admin.table.createdAt"),
       key: "createdAt",
@@ -83,13 +100,13 @@ export const AdminMessagesPage = () => {
 
   return (
     <div>
-      <AdminPageHeader title={t("admin.messages.title")} />
+      <AdminPageHeader title={pageTitle} />
       {isLoading && <LoadingState />}
       {isError && <ErrorState onRetry={() => refetch()} />}
-      {!isLoading && !isError && data && (
+      {!isLoading && !isError && messages && (
         <DataTable
           columns={columns}
-          rows={data}
+          rows={messages}
           onDelete={setDeleteTarget}
           renderExtraActions={(row) => (
             <button
@@ -102,7 +119,7 @@ export const AdminMessagesPage = () => {
         />
       )}
 
-      <Modal open={!!viewTarget} onClose={() => setViewTarget(null)} title={viewTarget?.subject ?? t("admin.messages.title")}>
+      <Modal open={!!viewTarget} onClose={() => setViewTarget(null)} title={displaySubject(viewTarget?.subject ?? null, i18n.language) ?? pageTitle}>
         {viewTarget && (
           <div className="flex flex-col gap-3 text-sm">
             <p>
@@ -135,3 +152,5 @@ export const AdminMessagesPage = () => {
     </div>
   );
 };
+
+export const AdminServiceRequestsPage = () => <AdminMessagesPage requestOnly />;

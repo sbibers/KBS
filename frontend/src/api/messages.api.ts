@@ -1,6 +1,8 @@
 import { api } from "./axios";
 import type { ContactMessage, MessageStatus } from "@/types/models";
 
+export const SERVICE_REQUEST_SUBJECT_PREFIX = "[SERVICE_REQUEST] ";
+
 export interface SubmitMessagePayload {
   name: string;
   email: string;

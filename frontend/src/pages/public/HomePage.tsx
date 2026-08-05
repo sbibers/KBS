@@ -6,6 +6,7 @@ import { ServicesPreview } from "@/components/home/ServicesPreview";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { ApproachSection } from "@/components/home/ApproachSection";
 import { GoalSection } from "@/components/home/GoalSection";
+import { ServiceRequestSection } from "@/components/home/ServiceRequestSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { BackToTopButton } from "@/components/home/BackToTopButton";
 import { useSeo } from "@/hooks/useSeo";
@@ -23,6 +24,7 @@ export const HomePage = () => {
       <CaseStudiesSection />
       <ApproachSection />
       <GoalSection />
+      <ServiceRequestSection />
       <FinalCtaSection />
       <BackToTopButton />
     </div>

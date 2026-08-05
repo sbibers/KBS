@@ -93,6 +93,25 @@
       "ctaContact": "Contact Us",
       "ctaServices": "Our Solutions & Services"
     },
+    "request": {
+      "badge": "Service Request",
+      "titleBefore": "Tell us what your business ",
+      "titleEmphasis": "needs",
+      "titleAfter": "",
+      "subtitle": "Choose the service you need and describe the problem or challenge you are facing. Our team will review your request and contact you.",
+      "name": "Name",
+      "email": "Email address",
+      "phone": "Phone number (optional)",
+      "service": "Required service",
+      "chooseService": "Choose a service",
+      "problem": "Service need or problem",
+      "problemPlaceholder": "Describe what you need help with…",
+      "submit": "Send request",
+      "successTitle": "Request received",
+      "success": "Your service request has been sent. Our team will contact you soon.",
+      "sendAnother": "Send another request",
+      "invalidService": "Choose a valid service"
+    },
     "trust": {
       "title": "What Defines Our Practice",
       "subtitle": "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, tax advisory, and business consulting services. We help businesses build robust financial systems, streamline their financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data. As a strategic financial partner, we deliver integrated financial solutions that combine professional expertise, modern technology, and industry best practices to support business growth, improve financial performance, and achieve long-term sustainability.",
@@ -425,6 +444,7 @@
       "news": "News",
       "jobs": "Jobs",
       "applications": "Applications",
+      "serviceRequests": "Service Requests",
       "messages": "Messages",
       "images": "Images",
       "analytics": "Analytics",
@@ -544,6 +564,9 @@
     },
     "messages": {
       "title": "Messages"
+    },
+    "serviceRequests": {
+      "title": "Service Requests"
     },
     "images": {
       "title": "Media Library",
