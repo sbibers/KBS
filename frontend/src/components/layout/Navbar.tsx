@@ -9,6 +9,7 @@ import { cn } from "@/utils/cn";
 
 const links = [
   { to: "/", key: "home" },
+  { to: "/about", key: "about" },
   { to: "/services", key: "services" },
   { to: "/projects", key: "projects" },
   { to: "/news", key: "news" },

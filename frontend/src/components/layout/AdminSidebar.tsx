@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   LayoutDashboard,
+  Info,
   Briefcase,
   FolderKanban,
   Newspaper,
@@ -22,6 +23,7 @@ import { cn } from "@/utils/cn";
 
 const items = [
   { to: "/admin", key: "dashboard", icon: LayoutDashboard, end: true },
+  { to: "/admin/about", key: "about", icon: Info },
   { to: "/admin/services", key: "services", icon: Briefcase },
   { to: "/admin/projects", key: "projects", icon: FolderKanban },
   { to: "/admin/news", key: "news", icon: Newspaper },

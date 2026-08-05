@@ -20,6 +20,7 @@ import messageRoutes from "./routes/message/message.routes";
 import statisticsRoutes from "./routes/statistics/statistics.routes";
 import auditLogRoutes from "./routes/auditLog/auditLog.routes";
 import analyticsRoutes from "./routes/analytics/analytics.routes";
+import aboutRoutes from "./routes/about/about.routes";
 import { notFoundHandler, errorHandler } from "./middleware/error.middleware";
 
 
@@ -145,6 +146,13 @@ app.use(
 app.use(
     "/api/statistics",
     statisticsRoutes
+);
+
+
+// About Us (Website Content)
+app.use(
+    "/api/about",
+    aboutRoutes
 );
 
 

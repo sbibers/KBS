@@ -57,6 +57,7 @@ model Image {
   services Service[]
   projects Project[]
   news     News[]
+  employees Employee[]
 
   settings Settings?
   sections Section[]
@@ -235,6 +236,36 @@ model Section {
   updatedAt DateTime @updatedAt
 
   image Image? @relation(fields: [imageId], references: [id])
+}
+
+// ======================
+// ABOUT PAGE
+// ======================
+
+model AboutPage {
+  id          Int      @id @default(autoincrement())
+  aboutTextEn String
+  aboutTextAr String
+  whyKbs      Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Employee {
+  id           Int      @id @default(autoincrement())
+  nameEn       String   @db.VarChar(150)
+  nameAr       String   @db.VarChar(150)
+  positionEn   String   @db.VarChar(150)
+  positionAr   String   @db.VarChar(150)
+  biographyEn  String
+  biographyAr  String
+  imageId      Int?
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  image Image? @relation(fields: [imageId], references: [id], onDelete: SetNull)
 }
 
 // ======================

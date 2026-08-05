@@ -20,4 +20,5 @@ export const placeholders = {
   careersHero: "/assets/images/careers-placeholder.jpg",
   careersCulture: "/assets/images/careers-culture-placeholder.jpg",
   contactHero: "/assets/images/contact-placeholder.jpg",
+  aboutHero: "/assets/images/services-placeholder.jpg",
 } as const;

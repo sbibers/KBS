@@ -8,6 +8,7 @@ import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 import { HomePage } from "@/pages/public/HomePage";
 
 const ServicesPage = lazy(() => import("@/pages/public/ServicesPage").then((m) => ({ default: m.ServicesPage })));
+const AboutPage = lazy(() => import("@/pages/public/AboutPage").then((m) => ({ default: m.AboutPage })));
 const ServiceDetailPage = lazy(() =>
   import("@/pages/public/ServiceDetailPage").then((m) => ({ default: m.ServiceDetailPage }))
 );
@@ -31,6 +32,7 @@ const DashboardPage = lazy(() => import("@/admin/pages/DashboardPage").then((m) 
 const AdminServicesPage = lazy(() => import("@/admin/pages/ServicesPage").then((m) => ({ default: m.AdminServicesPage })));
 const AdminProjectsPage = lazy(() => import("@/admin/pages/ProjectsPage").then((m) => ({ default: m.AdminProjectsPage })));
 const AdminNewsPage = lazy(() => import("@/admin/pages/NewsPage").then((m) => ({ default: m.AdminNewsPage })));
+const AdminAboutPage = lazy(() => import("@/admin/pages/AboutPage").then((m) => ({ default: m.AdminAboutPage })));
 const AdminJobsPage = lazy(() => import("@/admin/pages/JobsPage").then((m) => ({ default: m.AdminJobsPage })));
 const AdminApplicationsPage = lazy(() =>
   import("@/admin/pages/ApplicationsPage").then((m) => ({ default: m.AdminApplicationsPage }))
@@ -52,6 +54,7 @@ function App() {
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/services/:id" element={<ServiceDetailPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:id" element={<ProjectDetailPage />} />
@@ -84,6 +87,7 @@ function App() {
         <Route path="services" element={<AdminServicesPage />} />
         <Route path="projects" element={<AdminProjectsPage />} />
         <Route path="news" element={<AdminNewsPage />} />
+        <Route path="about" element={<AdminAboutPage />} />
         <Route path="jobs" element={<AdminJobsPage />} />
         <Route path="applications" element={<AdminApplicationsPage />} />
         <Route path="messages" element={<AdminMessagesPage />} />

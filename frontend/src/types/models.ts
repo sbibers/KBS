@@ -114,6 +114,32 @@ export interface Settings {
   updatedAt: string;
 }
 
+export interface Employee {
+  id: number;
+  nameEn: string;
+  nameAr: string;
+  positionEn: string;
+  positionAr: string;
+  biographyEn: string;
+  biographyAr: string;
+  imageId: number | null;
+  image?: ImageRecord | null;
+  displayOrder: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AboutPage {
+  id: number;
+  aboutTextEn: string;
+  aboutTextAr: string;
+  whyKbs: Array<{ en: string; ar: string }>;
+  employees: Employee[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Statistic {
   id: number;
   titleEn: string;

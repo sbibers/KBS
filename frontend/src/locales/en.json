@@ -9,12 +9,24 @@
   },
   "nav": {
     "home": "Home",
+    "about": "About Us",
     "services": "Services",
     "projects": "Projects",
     "news": "News",
     "careers": "Careers",
     "contact": "Contact Us",
     "adminLogin": "Admin Login"
+  },
+  "about": {
+    "title": "About KBS",
+    "subtitle": "Learn more about Khalil A. Business Solutions Enterprise and the people behind our success.",
+    "aboutEyebrow": "Who we are",
+    "aboutHeading": "A strategic financial partner for sustainable growth",
+    "whyEyebrow": "Why KBS",
+    "whyHeading": "Experience, clarity, and confidence in every decision",
+    "teamEyebrow": "Our team",
+    "teamHeading": "The people behind our success",
+    "noTeam": "Our team profiles will be available soon."
   },
   "common": {
     "loading": "Loading…",
@@ -358,6 +370,7 @@
     },
     "sidebar": {
       "dashboard": "Dashboard",
+      "about": "About Us",
       "services": "Services",
       "projects": "Projects",
       "news": "News",
@@ -446,6 +459,35 @@
       "employmentType": "Employment type",
       "value": "Value",
       "icon": "Icon (optional)"
+    },
+    "about": {
+      "title": "About Us",
+      "companyInformation": "Company information",
+      "aboutText": "About Us text",
+      "aboutTextEn": "About Us text (English)",
+      "aboutTextAr": "About Us text (Arabic)",
+      "whyKbs": "Why KBS points",
+      "pointEn": "Point (English)",
+      "pointAr": "Point (Arabic)",
+      "addPoint": "Add point",
+      "removePoint": "Remove point",
+      "team": "Our team",
+      "addEmployee": "Add employee",
+      "name": "Full name",
+      "nameEn": "Full name (English)",
+      "nameAr": "Full name (Arabic)",
+      "position": "Job position",
+      "positionEn": "Job position (English)",
+      "positionAr": "Job position (Arabic)",
+      "biography": "Short biography",
+      "biographyEn": "Short biography (English)",
+      "biographyAr": "Short biography (Arabic)",
+      "displayOrder": "Display order",
+      "visibility": "Visibility",
+      "published": "Published",
+      "hidden": "Hidden",
+      "photo": "Profile photo",
+      "noEmployees": "No employees added yet."
     },
     "applications": {
       "title": "Applications",
