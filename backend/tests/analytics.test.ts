@@ -4,16 +4,26 @@ import request from "supertest";
 describe("Admin analytics API", () => {
     let app: Express;
     let signToken: typeof import("../src/utils/jwt").signToken;
-    let analyticsService: typeof import("../src/services/analytics.service").analyticsService;
+    let umamiService: typeof import("../src/services/umami.service").umamiService;
     let token: string;
-    const originalPropertyId = process.env.GA_PROPERTY_ID;
+    const originalUmamiEnv = {
+        UMAMI_URL: process.env.UMAMI_URL,
+        UMAMI_WEBSITE_ID: process.env.UMAMI_WEBSITE_ID,
+        UMAMI_API_KEY: process.env.UMAMI_API_KEY,
+        UMAMI_USERNAME: process.env.UMAMI_USERNAME,
+        UMAMI_PASSWORD: process.env.UMAMI_PASSWORD
+    };
 
     beforeAll(() => {
-        delete process.env.GA_PROPERTY_ID;
+        delete process.env.UMAMI_URL;
+        delete process.env.UMAMI_WEBSITE_ID;
+        delete process.env.UMAMI_API_KEY;
+        delete process.env.UMAMI_USERNAME;
+        delete process.env.UMAMI_PASSWORD;
         jest.resetModules();
         app = require("../src/app").default;
         signToken = require("../src/utils/jwt").signToken;
-        analyticsService = require("../src/services/analytics.service").analyticsService;
+        umamiService = require("../src/services/umami.service").umamiService;
         token = signToken({
             id: 1,
             email: "analytics-test@example.com",
@@ -23,8 +33,10 @@ describe("Admin analytics API", () => {
     });
 
     afterAll(() => {
-        if (originalPropertyId === undefined) delete process.env.GA_PROPERTY_ID;
-        else process.env.GA_PROPERTY_ID = originalPropertyId;
+        for (const [key, value] of Object.entries(originalUmamiEnv)) {
+            if (value === undefined) delete process.env[key];
+            else process.env[key] = value;
+        }
     });
 
     it.each([
@@ -45,13 +57,29 @@ describe("Admin analytics API", () => {
         }
     );
 
+    it("rejects authenticated admins without the SUPER_ADMIN role", async () => {
+        const adminToken = signToken({
+            id: 2,
+            email: "admin@example.com",
+            roleId: 2,
+            role: "ADMIN"
+        });
+
+        const response = await request(app)
+            .get("/api/admin/analytics/overview")
+            .set("Authorization", `Bearer ${adminToken}`);
+
+        expect(response.status).toBe(403);
+        expect(response.body).toEqual({ message: "Forbidden: insufficient permissions" });
+    });
+
     it("returns a controlled error when Analytics is not configured", async () => {
         const response = await request(app)
             .get("/api/admin/analytics/overview")
             .set("Authorization", `Bearer ${token}`);
 
         expect(response.status).toBe(503);
-        expect(response.body).toEqual({ message: "Google Analytics is not configured" });
+        expect(response.body).toEqual({ message: "Umami is not configured" });
     });
 
     it.each([
@@ -78,11 +106,11 @@ describe("Admin analytics API", () => {
         // Validation succeeded and execution reached the deliberately
         // unconfigured Analytics service used by this test suite.
         expect(response.status).toBe(503);
-        expect(response.body).toEqual({ message: "Google Analytics is not configured" });
+        expect(response.body).toEqual({ message: "Umami is not configured" });
     });
 
     it("returns event reports and passes the validated date range to the service", async () => {
-        const getEvents = jest.spyOn(analyticsService, "getEvents").mockResolvedValueOnce({
+        const getEvents = jest.spyOn(umamiService, "getEvents").mockResolvedValueOnce({
             events: [{ event: "page_view", eventCount: 12, users: 4 }]
         });
 
@@ -118,14 +146,14 @@ describe("Admin analytics API", () => {
 
         expect(response.status).toBe(503);
         expect(response.body).toMatchObject({
-            googleAnalyticsConfigured: false,
-            credentialsFound: false,
-            propertyIdConfigured: false,
+            umamiConfigured: false,
+            urlConfigured: false,
+            websiteIdConfigured: false,
             authentication: "not_configured",
             apiReachable: false
         });
         expect(response.body.lastCheck).toEqual(expect.any(String));
         expect(response.body.errors).toEqual(expect.any(Array));
-        expect(JSON.stringify(response.body)).not.toContain("private_key");
+        expect(JSON.stringify(response.body)).not.toContain("UMAMI_PASSWORD");
     });
 });

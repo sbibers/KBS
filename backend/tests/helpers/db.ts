@@ -8,7 +8,14 @@ export const resetDatabase = async () => {
     // Defense-in-depth: refuse to wipe anything that isn't obviously a test
     // database, even if this is somehow called outside the normal Jest
     // setupEnv.ts flow that already guards DATABASE_URL.
-    if (!process.env.DATABASE_URL?.toLowerCase().includes("test")) {
+    let databaseName = "";
+    try {
+        databaseName = new URL(process.env.DATABASE_URL ?? "").pathname.slice(1).toLowerCase();
+    } catch {
+        // The guard below rejects missing and malformed URLs.
+    }
+
+    if (!databaseName.includes("test")) {
         throw new Error(
             `resetDatabase() refused to run: DATABASE_URL does not look like a test database ` +
             `("${process.env.DATABASE_URL}"). Refusing to delete data.`

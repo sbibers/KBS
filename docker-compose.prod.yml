@@ -28,6 +28,36 @@ services:
   postgres:
     ports: !reset []   # clears the dev-only 5433:5432 mapping
 
+  umami-postgres:
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+
+  umami:
+    restart: always
+    # The Umami UI is loopback-only in production. Use an SSH tunnel or the
+    # dedicated HTTPS virtual host in nginx; never publish port 3000 publicly.
+    ports: !override
+      - "127.0.0.1:${UMAMI_PORT:-3000}:3000"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+
   # ---------------------------------------------------------------------------
   # backend
   # ---------------------------------------------------------------------------
@@ -62,7 +92,8 @@ services:
       args:
         VITE_API_URL: /api
         VITE_ASSET_URL: ""
-        VITE_GA_MEASUREMENT_ID: ${VITE_GA_MEASUREMENT_ID:-G-FFP1ESJ9PZ}
+        VITE_UMAMI_URL: ${VITE_UMAMI_URL:-/umami}
+        VITE_UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
     # !reset clears the base list and discards the replacement values. Use
     # !override so production publishes only the HTTP/HTTPS ports below.
     ports: !override

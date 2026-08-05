@@ -32,6 +32,7 @@ import { EmptyState, ErrorState } from "@/components/ui/States";
 import { useSeo } from "@/hooks/useSeo";
 
 const REFRESH_INTERVAL = 60_000;
+const REALTIME_REFRESH_INTERVAL = 10_000;
 const CHART_WIDTH = 720;
 const CHART_HEIGHT = 230;
 const CHART_PADDING = 18;
@@ -61,6 +62,13 @@ const queryOptions = {
   refetchInterval: REFRESH_INTERVAL,
   staleTime: 55_000,
   retry: 1,
+} as const;
+
+const realtimeQueryOptions = {
+  refetchInterval: REALTIME_REFRESH_INTERVAL,
+  staleTime: 5_000,
+  retry: 1,
+  refetchOnWindowFocus: true,
 } as const;
 
 const AnalyticsSkeleton = () => (
@@ -270,7 +278,7 @@ export const AnalyticsPage = () => {
   const devices = useQuery({ queryKey: ["analytics", "devices", ...rangeKey], queryFn: () => analyticsApi.devices(dateRange), ...queryOptions });
   const browsers = useQuery({ queryKey: ["analytics", "browsers", ...rangeKey], queryFn: () => analyticsApi.browsers(dateRange), ...queryOptions });
   const events = useQuery({ queryKey: ["analytics", "events", ...rangeKey], queryFn: () => analyticsApi.events(dateRange), ...queryOptions });
-  const realtime = useQuery({ queryKey: ["analytics", "realtime"], queryFn: analyticsApi.realtime, ...queryOptions });
+  const realtime = useQuery({ queryKey: ["analytics", "realtime"], queryFn: analyticsApi.realtime, ...realtimeQueryOptions });
   const queries = [overview, pages, sources, countries, devices, browsers, events, realtime];
   const isFetching = queries.some((query) => query.isFetching);
   const number = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 });

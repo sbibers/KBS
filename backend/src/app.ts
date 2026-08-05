@@ -155,7 +155,7 @@ app.use(
 );
 
 
-// Google Analytics reports (authenticated administrators only)
+// Self-hosted analytics reports (authenticated administrators only)
 app.use(
     "/api/admin/analytics",
     analyticsRoutes

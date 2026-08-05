@@ -13,7 +13,7 @@ import { pickServiceIcon } from "@/utils/serviceIcon";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { useSeo } from "@/hooks/useSeo";
 import { officialServices } from "@/content/officialContent";
-import { trackAnalyticsEvent } from "@/analytics/ga";
+import { trackEvent } from "@/analytics/umami";
 
 export const ServiceDetailPage = () => {
   const { id } = useParams();
@@ -35,7 +35,7 @@ export const ServiceDetailPage = () => {
   useEffect(() => {
     if (!service || trackedServiceId.current === service.id) return;
     trackedServiceId.current = service.id;
-    trackAnalyticsEvent("service_view", {
+    trackEvent("service_view", {
       service_id: service.id,
       service_name: service.titleEn,
       language: i18n.language,

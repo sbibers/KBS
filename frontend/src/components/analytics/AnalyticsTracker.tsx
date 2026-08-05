@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { trackAnalyticsEvent, trackPageView } from "@/analytics/ga";
+import { trackEvent, trackPageView } from "@/analytics/umami";
 
 const socialDomains: Record<string, string> = {
   "facebook.com": "facebook",
@@ -32,7 +32,7 @@ export const AnalyticsTracker = () => {
       if (!link) {
         const button = target.closest("button");
         if (!button) return;
-        trackAnalyticsEvent("button_click", {
+        trackEvent("button_click", {
           button_text: button.textContent?.trim().replace(/\s+/g, " ").slice(0, 100),
           button_type: button.type || "button",
           page_path: window.location.pathname,
@@ -45,17 +45,17 @@ export const AnalyticsTracker = () => {
       const locationPath = window.location.pathname;
 
       if (rawHref.startsWith("tel:")) {
-        trackAnalyticsEvent("click_phone", { language, page_path: locationPath });
+        trackEvent("click_phone", { language, page_path: locationPath });
         return;
       }
 
       if (rawHref.startsWith("mailto:")) {
-        trackAnalyticsEvent("click_email", { language, page_path: locationPath });
+        trackEvent("click_email", { language, page_path: locationPath });
         return;
       }
 
       if (rawHref.startsWith("whatsapp:") || /(?:wa\.me|whatsapp\.com)/i.test(rawHref)) {
-        trackAnalyticsEvent("click_whatsapp", { language, page_path: locationPath });
+        trackEvent("click_whatsapp", { language, page_path: locationPath });
         return;
       }
 
@@ -68,7 +68,7 @@ export const AnalyticsTracker = () => {
 
       const network = getSocialNetwork(url.hostname);
       if (network) {
-        trackAnalyticsEvent("click_social", {
+        trackEvent("click_social", {
           social_network: network,
           link_domain: url.hostname,
           language,
@@ -79,7 +79,7 @@ export const AnalyticsTracker = () => {
 
       const downloadName = `${link.download} ${url.pathname}`.toLowerCase();
       if (/(?:cv|resume).*(?:pdf|doc|docx)|(?:pdf|doc|docx).*(?:cv|resume)/.test(downloadName)) {
-        trackAnalyticsEvent("download_cv", {
+        trackEvent("download_cv", {
           file_extension: url.pathname.split(".").pop()?.toLowerCase(),
           link_domain: url.hostname,
           language,
@@ -90,19 +90,19 @@ export const AnalyticsTracker = () => {
 
       if (url.origin === window.location.origin) {
         const destination = `${url.pathname}${url.search}${url.hash}`;
-        trackAnalyticsEvent("navigation_click", {
+        trackEvent("navigation_click", {
           link_url: destination,
           link_text: link.textContent?.trim().replace(/\s+/g, " ").slice(0, 100),
           page_path: locationPath,
         });
 
         if (/^\/services\/[^/]+\/?$/.test(url.pathname)) {
-          trackAnalyticsEvent("click_service", {
+          trackEvent("click_service", {
             service_id: url.pathname.split("/")[2],
             page_path: locationPath,
           });
         } else if (/^\/projects\/[^/]+\/?$/.test(url.pathname)) {
-          trackAnalyticsEvent("open_project", {
+          trackEvent("open_project", {
             project_id: url.pathname.split("/")[2],
             page_path: locationPath,
           });
@@ -120,7 +120,7 @@ export const AnalyticsTracker = () => {
       const searchTerm = searchInput?.value.trim();
       if (!searchTerm) return;
 
-      trackAnalyticsEvent("search", {
+      trackEvent("search", {
         search_term: searchTerm.slice(0, 100),
         page_path: window.location.pathname,
       });

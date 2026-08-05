@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/cn";
-import { trackAnalyticsEvent } from "@/analytics/ga";
+import { trackEvent } from "@/analytics/umami";
 
 interface LanguageSwitcherProps {
   variant?: "light" | "dark";
@@ -14,7 +14,7 @@ export const LanguageSwitcher = ({ variant = "light" }: LanguageSwitcherProps) =
     const fromLanguage = i18n.language.startsWith("ar") ? "ar" : "en";
     const toLanguage = fromLanguage === "ar" ? "en" : "ar";
     void i18n.changeLanguage(toLanguage).then(() => {
-      trackAnalyticsEvent("language_change", {
+      trackEvent("language_change", {
         from_language: fromLanguage,
         to_language: toLanguage,
         page_path: window.location.pathname,

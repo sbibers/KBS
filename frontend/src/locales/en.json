@@ -406,7 +406,7 @@
       "browsers": "Browsers",
       "events": "Events",
       "realtimeVisitors": "Realtime Visitors",
-      "activeNow": "Active now",
+      "activeNow": "Online users now",
       "noData": "No analytics data for this period.",
       "noRealtimeData": "No active visitors right now.",
       "error": "Analytics data is currently unavailable. Check the backend Analytics configuration and try again.",

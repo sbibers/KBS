@@ -16,7 +16,7 @@ import { pick } from "@/utils/localized";
 import { useToast } from "@/context/ToastContext";
 import { useSeo } from "@/hooks/useSeo";
 import { useState } from "react";
-import { trackAnalyticsEvent } from "@/analytics/ga";
+import { trackEvent } from "@/analytics/umami";
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
@@ -61,7 +61,7 @@ export const ApplicationFormPage = () => {
     onSuccess: (_data, values) => {
       setSubmitted(true);
       show(t("application.success"), "success");
-      trackAnalyticsEvent("job_application_submit", {
+      trackEvent("job_application_submit", {
         job_id: jobId,
         job_title: job?.titleEn,
         has_message: Boolean(values.message),

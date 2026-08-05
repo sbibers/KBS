@@ -58,9 +58,9 @@ export interface AnalyticsEventItem {
 }
 
 export interface AnalyticsHealth {
-  googleAnalyticsConfigured: boolean;
-  credentialsFound: boolean;
-  propertyIdConfigured: boolean;
+  umamiConfigured: boolean;
+  urlConfigured: boolean;
+  websiteIdConfigured: boolean;
   authentication: "success" | "failed" | "not_configured";
   apiReachable: boolean;
   lastCheck: string;

@@ -60,6 +60,9 @@ export const env = {
     JWT_SECRET,
     FRONTEND_URL,
     PORT,
-    GA_PROPERTY_ID: optionalEnv("GA_PROPERTY_ID"),
-    GOOGLE_APPLICATION_CREDENTIALS: optionalEnv("GOOGLE_APPLICATION_CREDENTIALS")
+    UMAMI_URL: optionalEnv("UMAMI_URL"),
+    UMAMI_WEBSITE_ID: optionalEnv("UMAMI_WEBSITE_ID"),
+    UMAMI_API_KEY: optionalEnv("UMAMI_API_KEY"),
+    UMAMI_USERNAME: optionalEnv("UMAMI_USERNAME"),
+    UMAMI_PASSWORD: optionalEnv("UMAMI_PASSWORD")
 };

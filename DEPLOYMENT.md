@@ -2,249 +2,199 @@
 
 ## Architecture
 
-```
-Internet (browser)
-      │
-      │  HTTPS :443  (Cloudflare edge terminates TLS → sends to origin)
-      │  HTTP  :80   (nginx redirects to HTTPS)
-      │
-  Nginx container  (frontend)
-      │
-      ├── /            → React SPA static files  (dist/)
-      ├── /api/*       → http://backend:5000
-      └── /uploads/*   → http://backend:5000
-      
-  backend container  (Express, HTTP only, port 5000 – internal only)
-  postgres container  (port 5432 – internal only, no host mapping)
+```text
+Browser → Cloudflare → frontend Nginx :443
+                         ├─ React SPA
+                         ├─ /api/* → backend:5000
+                         ├─ /uploads/* → backend:5000
+                         └─ /umami/api/send → umami:3000
+
+analytics.yourdomain.com → frontend Nginx → umami:3000
+
+backend → postgres:5432          (KBS database)
+backend → umami:3000             (protected reporting API)
+umami   → umami-postgres:5432    (separate analytics database)
 ```
 
----
+Only ports 80 and 443 are public. Both PostgreSQL services and the Express API remain Docker-internal. The production overlay binds Umami's direct port to server loopback only.
 
 ## Prerequisites
 
-| Requirement | Notes |
-|---|---|
-| Linux VPS (Ubuntu 22.04+ recommended) | Minimum 1 vCPU / 1 GB RAM |
-| Docker Engine ≥ 25 | https://docs.docker.com/engine/install/ |
-| Docker Compose plugin ≥ 2.20 | Included with Docker Engine |
-| Domain pointed at server IP | A record: `yourdomain.com` → `<server-ip>` |
-| Cloudflare account with domain | Proxy mode enabled (orange cloud ☁️) |
+- Ubuntu 22.04 or newer, with at least 2 GB RAM recommended
+- Docker Engine 25 or newer and Docker Compose 2.20 or newer
+- Main, `www`, and `analytics` DNS records pointed to the server
+- Cloudflare SSL mode set to **Full (strict)**
 
----
+## 1. DNS and certificate
 
-## Step 1 – Point DNS to Your Server
+Create proxied records for:
 
-In Cloudflare Dashboard → DNS → Records:
+```text
+yourdomain.com
+www.yourdomain.com
+analytics.yourdomain.com
+```
 
-| Type | Name | Content | Proxy |
-|---|---|---|---|
-| A | `@` | `<your-server-IP>` | ✅ Proxied (orange cloud) |
-| A | `www` | `<your-server-IP>` | ✅ Proxied (orange cloud) |
-
----
-
-## Step 2 – Configure Cloudflare SSL Settings
-
-In Cloudflare Dashboard → yourdomain.com → **SSL/TLS**:
-
-1. **Overview** → Set encryption mode to **Full (strict)**
-   - "Flexible" sends unencrypted traffic to your server – do not use it
-   - "Full (strict)" validates the origin certificate – most secure
-2. **Edge Certificates** → Enable **Always Use HTTPS** ✅
-3. **Edge Certificates** → Enable **Automatic HTTPS Rewrites** ✅
-
----
-
-## Step 3 – Generate Cloudflare Origin Certificate
-
-In Cloudflare Dashboard → yourdomain.com → **SSL/TLS → Origin Server**:
-
-1. Click **Create Certificate**
-2. Key type: **RSA (2048)** (default is fine)
-3. Hostnames: `yourdomain.com`, `*.yourdomain.com`
-4. Expiry: **15 years** (maximum, free)
-5. Click **Create**
-6. Copy the two files to your server:
+Create a Cloudflare Origin Certificate containing `yourdomain.com` and `*.yourdomain.com`. Save it on the host:
 
 ```bash
-# On your server (inside the KBS repo directory):
 mkdir -p nginx/certs
 chmod 700 nginx/certs
-
-# Paste the certificate (from Cloudflare "Origin Certificate" field):
-nano nginx/certs/origin.crt
-
-# Paste the private key (from Cloudflare "Private key" field):
-nano nginx/certs/origin.key
+# Save the certificate as nginx/certs/origin.crt
+# Save the private key as nginx/certs/origin.key
 chmod 600 nginx/certs/origin.key
 ```
 
-> ⚠️ **Never commit these files to git.** They are gitignored via `*.crt` and `*.key`.
+Never commit either file.
 
----
-
-## Step 4 – Update `nginx/nginx.conf` with Your Domain
-
-Replace the placeholder `yourdomain.com` with your real domain in `nginx/nginx.conf`:
+Replace every `yourdomain.com` placeholder in `nginx/nginx.conf` with the production domain:
 
 ```bash
 sed -i 's/yourdomain.com/your-actual-domain.com/g' nginx/nginx.conf
 ```
 
-Or open the file and edit manually:
-- Line with `server_name` in the HTTP block
-- Line with `server_name` in the HTTPS block
-
----
-
-## Step 5 – Create Production `.env` on the Server
+## 2. Production environment
 
 ```bash
 cp .env.example .env
-nano .env
+chmod 600 .env
 ```
 
-Set real production values:
+Generate unrelated secrets for every role:
+
+```bash
+openssl rand -hex 24  # KBS database password
+openssl rand -hex 24  # Umami database password
+openssl rand -hex 32  # JWT secret
+openssl rand -hex 32  # Umami application secret
+openssl rand -hex 16  # desired Umami administrator password
+```
+
+Populate `.env`:
 
 ```env
 POSTGRES_USER=kbs
-POSTGRES_PASSWORD=<strong-random-password-min-20-chars>
+POSTGRES_PASSWORD=<url-safe-random-value>
 POSTGRES_DB=kbs
-JWT_SECRET=<random-hex-string-min-32-chars>
+JWT_SECRET=<random-hex-value>
 FRONTEND_URL=https://yourdomain.com
+
+UMAMI_DB_USER=umami
+UMAMI_DB_PASSWORD=<different-url-safe-random-value>
+UMAMI_DB_NAME=umami
+UMAMI_APP_SECRET=<different-random-hex-value>
+UMAMI_PORT=3000
+UMAMI_URL=http://umami:3000
+UMAMI_WEBSITE_ID=
+UMAMI_API_KEY=
+UMAMI_USERNAME=admin
+UMAMI_PASSWORD=<desired-umami-admin-password>
+VITE_UMAMI_URL=/umami
 ```
 
-Generate secrets:
-```bash
-# Strong password
-openssl rand -base64 32
+Keep `UMAMI_WEBSITE_ID` empty only for the first startup.
 
-# JWT secret
-openssl rand -hex 32
-```
-
----
-
-## Step 6 – Clone / Upload the Repository
+## 3. First startup and Umami website
 
 ```bash
-# Clone (or git pull if already on server):
-git clone https://github.com/your-org/KBS.git /opt/kbs
-cd /opt/kbs
-```
-
----
-
-## Step 7 – Build and Start the Stack
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.prod.yml build
-docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
-```
-
-Check that all containers are healthy:
-```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
 ```
 
-Expected output – all three services `healthy` or `running`:
-```
-NAME                 STATUS          PORTS
-kbs-postgres-1       healthy         5432/tcp
-kbs-backend-1        healthy         5000/tcp
-kbs-frontend-1       running         0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp
+Open `https://analytics.yourdomain.com` and sign in with the initial `admin` / `umami` account. Immediately change that password to the `UMAMI_PASSWORD` value stored in `.env`.
+
+Create a website for the public KBS domain, copy its UUID, and set:
+
+```env
+UMAMI_WEBSITE_ID=<website-uuid>
 ```
 
----
-
-## Step 8 – Verify the Deployment
+Rebuild the browser bundle and recreate the reporting backend:
 
 ```bash
-# HTTPS loads the React SPA
-curl -L https://yourdomain.com
+docker compose -f docker-compose.yml -f docker-compose.prod.yml \
+  up -d --build --force-recreate backend frontend
+```
 
-# API health check
-curl https://yourdomain.com/api/health
-# Expected: {"status":"ok","service":"kbs-backend","timestamp":"<ISO timestamp>"}
+## 4. Seed the first KBS administrator
 
-# HTTP redirects to HTTPS (should see 301)
+After the backend is healthy:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml exec \
+  -e SEED_ADMIN_EMAIL=admin@your-production-domain \
+  -e 'SEED_ADMIN_PASSWORD=<temporary-strong-password>' \
+  backend node dist/scripts/seedAdmin.js
+```
+
+Change the temporary password after the first KBS login.
+
+## 5. Verification
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
 curl -I http://yourdomain.com
+curl https://yourdomain.com/api/health
+curl -I https://analytics.yourdomain.com
 ```
 
-Manual checks:
-- [ ] `https://yourdomain.com` – home page loads in English and Arabic
-- [ ] `https://yourdomain.com/admin/login` – login page loads
-- [ ] Login with admin credentials works
-- [ ] Admin dashboard accessible after login
-- [ ] Image upload in admin works
-- [ ] Language switcher (Arabic / English) works
-- [ ] All CRUD operations work (projects, services, news, jobs, etc.)
+Verify manually:
 
-SSL quality check (optional but recommended):
-```
-https://www.ssllabs.com/ssltest/analyze.html?d=yourdomain.com
-```
-Expected grade: **A** or **A+**
+- Public pages load in English and Arabic.
+- KBS administrator login and content management work.
+- Umami administrator login works only over HTTPS.
+- Navigating public pages creates pageviews in Umami.
+- A custom interaction creates an Umami event.
+- KBS Admin → Analytics loads overview, pages, sources, countries, devices, browsers, events, and realtime visitors.
+- The protected `/api/admin/analytics/health` response reports a reachable Umami API.
 
----
-
-## Step 9 – Firewall Configuration
-
-Allow only the ports nginx needs:
+## 6. Firewall
 
 ```bash
-# UFW (Ubuntu):
-ufw allow 22/tcp   # SSH
-ufw allow 80/tcp   # HTTP (redirect to HTTPS)
-ufw allow 443/tcp  # HTTPS
+ufw allow 22/tcp
+ufw allow 80/tcp
+ufw allow 443/tcp
 ufw enable
 ```
 
-> Ports 5000 (backend) and 5432 (postgres) must **not** be open to the internet.
-> Docker Compose keeps them internal-only. ✅
+Do not allow public access to ports 3000, 5000, 5432, or 5433.
 
----
+## 7. Backups
 
-## Ongoing Maintenance
+Back up the two databases independently:
 
-### View logs
 ```bash
-# All services
-docker compose -f docker-compose.yml -f docker-compose.prod.yml logs -f
+docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T postgres \
+  pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" > kbs_$(date +%Y%m%d).sql
 
-# Backend only
-docker compose -f docker-compose.yml -f docker-compose.prod.yml logs -f backend
+docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T umami-postgres \
+  pg_dump -U "$UMAMI_DB_USER" "$UMAMI_DB_NAME" > umami_$(date +%Y%m%d).sql
 ```
 
-### Deploy updates
+Back up the `backend_uploads` volume as well. Test database and upload restores before relying on them.
+
+## 8. Updates
+
+Before updating the Umami image, review its release notes and back up `umami_pgdata`.
+
 ```bash
 git pull
-docker compose -f docker-compose.yml -f docker-compose.prod.yml build
-docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
-```
-Database migrations run automatically on startup via `docker-entrypoint.sh`.
-
-### Backup the database
-```bash
-docker compose -f docker-compose.yml -f docker-compose.prod.yml exec postgres \
-  pg_dump -U kbs kbs > backup_$(date +%Y%m%d).sql
+docker compose -f docker-compose.yml -f docker-compose.prod.yml pull
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 ```
 
-### Renew Cloudflare Origin Certificate
-Cloudflare Origin Certificates last up to 15 years. When you need to renew:
-1. Generate a new cert in Cloudflare Dashboard → SSL/TLS → Origin Server
-2. Replace `nginx/certs/origin.crt` and `nginx/certs/origin.key` on the server
-3. Reload nginx: `docker compose ... exec frontend nginx -s reload`
-
----
+After a major Umami upgrade, verify its migrations, refresh PostgreSQL statistics if the release notes request it, and re-test every analytics endpoint.
 
 ## Troubleshooting
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| `502 Bad Gateway` | Backend container not healthy | Check `docker compose ... logs backend` |
-| `SSL_ERROR_RX_RECORD_TOO_LONG` | Cloudflare SSL mode set to "Flexible" | Set to "Full (strict)" |
-| Rate limiting not working | `TRUST_PROXY=1` missing | Verify it's in `docker-compose.prod.yml` |
-| Images not loading | `VITE_ASSET_URL` not set to empty string | Check build args in compose |
-| 413 Request Entity Too Large | nginx `client_max_body_size` | Already set to 10m in nginx.conf |
-| Database connection refused | Postgres not healthy yet | Wait ~30s, check healthcheck |
+| Symptom | Resolution |
+|---|---|
+| `umami-postgres` unhealthy | Verify the dedicated database variables and volume permissions |
+| `umami` unhealthy | Inspect `docker compose logs umami umami-postgres` |
+| Analytics health is 503 | Verify website UUID, URL, username, and password |
+| Tracking returns 404/502 | Verify the `/umami/api/send` Nginx location and Umami health |
+| No pageviews | Rebuild frontend after setting the website UUID |
+| Umami UI certificate error | Ensure the wildcard certificate covers the analytics hostname |
+| KBS API returns 502 | Verify backend and KBS PostgreSQL health |
+
+Never use `docker compose down -v` during normal operations; it deletes both database volumes.

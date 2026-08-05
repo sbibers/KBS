@@ -11,7 +11,14 @@ if (result.error && !process.env.DATABASE_URL) {
     );
 }
 
-if (!process.env.DATABASE_URL?.toLowerCase().includes("test")) {
+let testDatabaseName = "";
+try {
+    testDatabaseName = new URL(process.env.DATABASE_URL ?? "").pathname.slice(1).toLowerCase();
+} catch {
+    // The check below reports the existing safety error for malformed URLs.
+}
+
+if (!testDatabaseName.includes("test")) {
     throw new Error(
         `Refusing to run tests: DATABASE_URL does not look like a test ` +
         `database ("${process.env.DATABASE_URL}"). Expected the database name to contain "test".`

@@ -24,7 +24,7 @@ import { useToast } from "@/context/ToastContext";
 import { useSeo } from "@/hooks/useSeo";
 import { placeholders } from "@/utils/placeholders";
 import { officialContact } from "@/content/officialContent";
-import { trackAnalyticsEvent } from "@/analytics/ga";
+import { trackEvent } from "@/analytics/umami";
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
@@ -61,7 +61,7 @@ export const ContactPage = () => {
     onSuccess: (_data, values) => {
       setSubmitted(true);
       show(t("contact.success"), "success");
-      trackAnalyticsEvent("contact_form_submit", {
+      trackEvent("contact_form_submit", {
         form_name: "contact",
         has_phone: Boolean(values.phone),
         language: i18n.language,

@@ -20,10 +20,49 @@ services:
       # in docker-compose.prod.yml.
       - "5433:5432"
 
+  umami-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${UMAMI_DB_USER:-umami}
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD}
+      POSTGRES_DB: ${UMAMI_DB_NAME:-umami}
+      TZ: UTC
+    volumes:
+      - umami_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${UMAMI_DB_USER:-umami} -d ${UMAMI_DB_NAME:-umami}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  umami:
+    image: docker.umami.is/umami-software/umami:postgresql-latest
+    restart: unless-stopped
+    init: true
+    depends_on:
+      umami-postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${UMAMI_DB_USER:-umami}:${UMAMI_DB_PASSWORD}@umami-postgres:5432/${UMAMI_DB_NAME:-umami}
+      DATABASE_TYPE: postgresql
+      APP_SECRET: ${UMAMI_APP_SECRET}
+      CLIENT_IP_HEADER: x-forwarded-for
+      DISABLE_TELEMETRY: "1"
+    ports:
+      - "${UMAMI_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/heartbeat').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
   backend:
     build:
       context: ./backend
-    # Root is used only by the entrypoint and the Analytics startup preload.
+    # Root is used only by the entrypoint and the analytics startup preload.
     # server.ts drops to UID/GID 1000 before opening the HTTP listener. This
     # permits read-only bind credentials on rootless Docker/NFS hosts without
     # leaving the application server privileged.
@@ -32,6 +71,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      umami:
+        condition: service_healthy
     environment:
       NODE_ENV: production
       PORT: 5000
@@ -39,13 +80,15 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       FRONTEND_URL: ${FRONTEND_URL}
       UPLOAD_PATH: /app/uploads
-      GA_PROPERTY_ID: ${GA_PROPERTY_ID:-}
-      GOOGLE_APPLICATION_CREDENTIALS: /app/credentials/google-service-account.json
+      UMAMI_URL: ${UMAMI_URL:-http://umami:3000}
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+      UMAMI_API_KEY: ${UMAMI_API_KEY:-}
+      UMAMI_USERNAME: ${UMAMI_USERNAME:-admin}
+      UMAMI_PASSWORD: ${UMAMI_PASSWORD:-}
       # Backend is always reached via the frontend nginx proxy in Docker.
       TRUST_PROXY: "1"
     volumes:
       - backend_uploads:/app/uploads
-      - ./credentials/google-service-account.json:/app/credentials/google-service-account.json:ro
     healthcheck:
       test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
       interval: 10s
@@ -62,10 +105,14 @@ services:
       args:
         VITE_API_URL: /api
         VITE_ASSET_URL: ""
-        VITE_GA_MEASUREMENT_ID: ${VITE_GA_MEASUREMENT_ID:-G-FFP1ESJ9PZ}
+        VITE_UMAMI_URL: ${VITE_UMAMI_URL:-/umami}
+        VITE_UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
     restart: unless-stopped
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+      umami:
+        condition: service_healthy
     ports:
       # Rootless Docker cannot publish privileged host ports. Production
       # overrides this with 80/443 in docker-compose.prod.yml.
@@ -73,4 +120,5 @@ services:
 
 volumes:
   pgdata:
+  umami_pgdata:
   backend_uploads:

@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/Card";
 import { assetUrl, type ApiErrorShape } from "@/api/axios";
 import { pick, formatDate } from "@/utils/localized";
 import { useSeo } from "@/hooks/useSeo";
-import { trackAnalyticsEvent } from "@/analytics/ga";
+import { trackEvent } from "@/analytics/umami";
 
 export const NewsDetailPage = () => {
   const { id } = useParams();
@@ -34,7 +34,7 @@ export const NewsDetailPage = () => {
   useEffect(() => {
     if (!news || trackedNewsId.current === news.id) return;
     trackedNewsId.current = news.id;
-    trackAnalyticsEvent("news_view", {
+    trackEvent("news_view", {
       news_id: news.id,
       news_title: news.titleEn,
       language: i18n.language,
