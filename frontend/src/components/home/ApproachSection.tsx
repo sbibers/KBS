@@ -20,8 +20,16 @@ export const ApproachSection = () => {
   const { t } = useTranslation();
 
   return (
-    <Section fullBleed className="bg-space-950">
-      <FadeIn>
+    <Section fullBleed className="relative overflow-hidden bg-space-950">
+      <MediaImage
+        src={placeholders.approach}
+        alt=""
+        loading="lazy"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-space-950/95 via-space-950/85 to-space-950/70" />
+
+      <FadeIn className="relative">
         <SectionLabel light>{t("home.approach.badge")}</SectionLabel>
         <EmphasisHeading
           light
@@ -32,24 +40,8 @@ export const ApproachSection = () => {
         />
       </FadeIn>
 
-      <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-        <div className="hidden lg:block">
-          <div className="relative sticky top-28 overflow-hidden rounded-[2rem]">
-            <MediaImage
-              src={placeholders.approach}
-              alt=""
-              loading="lazy"
-              className="h-[38rem] w-full object-cover"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-space-950/10 ring-1 ring-inset ring-white/15" />
-          </div>
-        </div>
-
-        <StaggerGroup className="flex flex-col gap-3">
-          <div className="mb-5 overflow-hidden rounded-2xl border border-white/15 lg:hidden">
-            <MediaImage src={placeholders.approach} alt="" loading="lazy" className="h-56 w-full object-cover" />
-          </div>
-
+      <div className="relative mt-14">
+        <StaggerGroup className="ms-auto flex max-w-3xl flex-col gap-3">
           {steps.map((step, index) => (
             <StaggerChild key={step.key}>
               <article className="editorial-card editorial-card-dark group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 rounded-2xl p-6 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:gap-6">

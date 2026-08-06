@@ -33,6 +33,7 @@ export interface Project {
   descriptionEn: string;
   descriptionAr: string;
   imageId: number | null;
+  displayOrder: number;
   image?: ImageRecord | null;
   status: boolean;
   createdAt: string;
@@ -51,6 +52,7 @@ export interface News {
   titleAr: string;
   contentEn: string;
   contentAr: string;
+  displayOrder: number;
   status: NewsStatus;
   publishedAt: string | null;
   createdAt: string;
@@ -67,6 +69,7 @@ export interface Job {
   descriptionAr: string;
   location: string | null;
   employmentType: string | null;
+  displayOrder: number;
   status: JobStatus;
   createdAt: string;
   updatedAt: string;

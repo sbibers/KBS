@@ -26,6 +26,7 @@ const buildSchema = (t: (key: string) => string) =>
     titleAr: z.string().min(1, t("common.requiredField")),
     contentEn: z.string().min(1, t("common.requiredField")),
     contentAr: z.string().min(1, t("common.requiredField")),
+    displayOrder: z.number().int().min(0, t("common.requiredField")),
     status: z.enum(NEWS_STATUSES),
   });
 
@@ -61,7 +62,10 @@ export const AdminNewsPage = () => {
   const openCreate = () => {
     setEditing(null);
     setImageId(undefined);
-    reset({ titleEn: "", titleAr: "", contentEn: "", contentAr: "", status: "DRAFT" });
+    const nextDisplayOrder = data && data.length > 0
+      ? Math.max(...data.map((item) => item.displayOrder), -1) + 1
+      : 0;
+    reset({ titleEn: "", titleAr: "", contentEn: "", contentAr: "", displayOrder: nextDisplayOrder, status: "DRAFT" });
     setModalOpen(true);
   };
 
@@ -73,6 +77,7 @@ export const AdminNewsPage = () => {
       titleAr: item.titleAr,
       contentEn: item.contentEn,
       contentAr: item.contentAr,
+      displayOrder: item.displayOrder,
       status: item.status,
     });
     setModalOpen(true);
@@ -102,6 +107,7 @@ export const AdminNewsPage = () => {
 
   const columns: Column<News>[] = [
     { header: t("admin.table.title"), key: "titleEn", render: (row) => row.titleEn },
+    { header: t("admin.form.displayOrder"), key: "displayOrder", render: (row) => row.displayOrder },
     {
       header: t("common.status"),
       key: "status",
@@ -144,6 +150,15 @@ export const AdminNewsPage = () => {
             dir="rtl"
             rows={6}
             {...register("contentAr")}
+          />
+          <Input
+            type="number"
+            min={0}
+            step={1}
+            label={t("admin.form.displayOrder")}
+            hint={t("admin.form.displayOrderHint")}
+            error={errors.displayOrder?.message}
+            {...register("displayOrder", { valueAsNumber: true })}
           />
           <ImagePicker value={imageId} onChange={setImageId} />
           <Select label={t("common.status")} {...register("status")}>

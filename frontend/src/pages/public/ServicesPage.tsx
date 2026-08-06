@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Lightbulb, LineChart, Rocket, MessageCircle, Check, ArrowRight, Search, Settings } from "lucide-react";
 import { servicesApi } from "@/api/services.api";
-import { Section, EyebrowPill } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { HeroBanner } from "@/components/shared/HeroBanner";
 import { CTASection } from "@/components/shared/CTASection";
@@ -42,7 +42,6 @@ export const ServicesPage = () => {
     <div>
       <HeroBanner
         image={placeholders.servicesHero}
-        eyebrow={t("home.services.badge")}
         title={t("services.title")}
         subtitle={t("services.subtitle")}
       >
@@ -84,7 +83,7 @@ export const ServicesPage = () => {
                         src={image}
                         alt={title}
                         loading="lazy"
-                        className="h-44 w-full object-cover group-hover:scale-[1.035]"
+                        className="h-44 w-full object-cover"
                       />
                     ) : (
                       <div className="flex h-44 w-full items-center justify-center bg-space-900">
@@ -129,39 +128,51 @@ export const ServicesPage = () => {
         )}
       </Section>
 
-      <Section fullBleed className="bg-surface text-center">
-        <FadeIn className="mx-auto max-w-3xl">
-          <span className="inline-block">
-            <EyebrowPill>{t("services.industries.badge")}</EyebrowPill>
-          </span>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
-            {t("services.industries.title")}
-          </h2>
-          <p className="mt-4 leading-relaxed text-on-surface-variant">{t("services.industries.subtitle")}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-            {officialIndustries.map((industry) => (
-              <span
-                key={industry.en}
-                className="rounded-full bg-surface-container-low px-4 py-2 text-sm font-semibold text-on-surface"
-              >
-                {pick(industry.en, industry.ar, i18n.language)}
-              </span>
-            ))}
+      <Section fullBleed className="bg-surface-container-low">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
+          <div>
+            <SectionLabel>{t("services.industries.badge")}</SectionLabel>
+            <h2 className="mt-5 max-w-xl text-balance text-3xl font-extrabold leading-tight text-on-surface sm:text-5xl">
+              {t("services.industries.title")}
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-8 text-on-surface-variant sm:text-lg">
+              {t("services.industries.subtitle")}
+            </p>
+
+            <div className="mt-10 max-w-xl border-s-2 border-green-500 ps-6">
+              <p className="text-base font-semibold leading-8 text-on-surface">
+                {t("services.industries.flexible")}
+              </p>
+            </div>
           </div>
-          <p className="mt-7 font-semibold text-on-surface">{t("services.industries.flexible")}</p>
-        </FadeIn>
+
+          <StaggerGroup className="grid border-t border-space-800/15 sm:grid-cols-2">
+            {officialIndustries.map((industry, index) => (
+              <StaggerChild key={industry.en} className="border-b border-space-800/15 sm:odd:border-e">
+                <div className="grid min-h-24 grid-cols-[3rem_minmax(0,1fr)] items-start gap-3 py-6 sm:px-6 sm:ps-0">
+                  <span className="pt-0.5 text-xs font-bold tracking-[0.18em] text-green-700">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-base font-bold leading-7 text-on-surface sm:text-lg">
+                    {pick(industry.en, industry.ar, i18n.language)}
+                  </h3>
+                </div>
+              </StaggerChild>
+            ))}
+          </StaggerGroup>
+        </div>
       </Section>
 
       <Section fullBleed className="bg-space-950">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
-          <FadeIn className="lg:sticky lg:top-28 lg:self-start">
+          <div>
             <SectionLabel light>{t("services.process.badge")}</SectionLabel>
             <h2 className="mt-5 max-w-xl text-balance text-3xl font-extrabold leading-tight text-white sm:text-5xl">
               {t("services.process.titleBefore")}
               <span className="font-light italic text-green-400">{t("services.process.titleEmphasis")}</span>
               {t("services.process.titleAfter")}
             </h2>
-          </FadeIn>
+          </div>
 
           <StaggerGroup className="border-t border-white/15">
             {processSteps.map((step, index) => (
@@ -191,7 +202,7 @@ export const ServicesPage = () => {
       </Section>
 
       <CTASection
-        image={placeholders.servicesCta}
+        image={placeholders.servicesClosingCta}
         titleBefore={t("services.cta.titleBefore")}
         titleEmphasis={t("services.cta.titleEmphasis")}
         titleAfter={t("services.cta.titleAfter")}
@@ -199,6 +210,7 @@ export const ServicesPage = () => {
         ctaLabel={t("services.cta.button")}
         ctaTo="/contact"
         sectionClassName="bg-surface-container-low"
+        editorial
       />
     </div>
   );

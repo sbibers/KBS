@@ -14,9 +14,11 @@ export const getProjects = async (
 
     return await prisma.project.findMany({
         where: includeInactive ? {} : { status: true },
-        orderBy: {
-            createdAt: "desc"
-        },
+        orderBy: [
+            { displayOrder: "asc" },
+            { createdAt: "desc" },
+            { id: "desc" }
+        ],
         include: {
             image: true
         }
@@ -55,8 +57,14 @@ export const createProject = async (
     adminId: number
 ) => {
 
+    const displayOrder = data.displayOrder ??
+        ((await prisma.project.aggregate({ _max: { displayOrder: true } }))._max.displayOrder ?? -1) + 1;
+
     const project = await prisma.project.create({
-        data
+        data: {
+            ...data,
+            displayOrder
+        }
     });
 
     await createAuditLog(adminId, "CREATE", "PROJECT", project.id);

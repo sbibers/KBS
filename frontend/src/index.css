@@ -137,6 +137,24 @@ body {
   box-shadow: 0 18px 44px -32px rgba(0, 0, 0, 0.8);
 }
 
+/* Shared brand accent for every major card on the public website. */
+.public-shell :is(.editorial-card, .premium-card, .premium-panel) {
+  position: relative;
+}
+
+.public-shell :is(.editorial-card, .premium-card, .premium-panel)::before {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  border-radius: inherit inherit 0 0;
+  background: linear-gradient(90deg, var(--color-green-600), var(--color-green-500) 72%, var(--color-fawn-500));
+  content: "";
+  pointer-events: none;
+}
+
 .ambient-orb {
   animation: ambient-float 18s ease-in-out infinite;
   will-change: transform;

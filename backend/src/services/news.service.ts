@@ -10,9 +10,11 @@ export const getAllNewsItems = async (
 
     return await prisma.news.findMany({
         where: includeInactive ? {} : { status: "PUBLISHED" },
-        orderBy: {
-            createdAt: "desc"
-        },
+        orderBy: [
+            { displayOrder: "asc" },
+            { createdAt: "desc" },
+            { id: "desc" }
+        ],
         include: {
             author: {
                 select: {
@@ -64,9 +66,13 @@ export const createNews = async (
     data: Prisma.NewsUncheckedCreateInput
 ) => {
 
+    const displayOrder = data.displayOrder ??
+        ((await prisma.news.aggregate({ _max: { displayOrder: true } }))._max.displayOrder ?? -1) + 1;
+
     const news = await prisma.news.create({
         data: {
             ...data,
+            displayOrder,
             publishedAt: data.status === "PUBLISHED" ? new Date() : null
         }
     });

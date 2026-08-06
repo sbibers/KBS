@@ -27,6 +27,7 @@ const buildSchema = (t: (key: string) => string) =>
     descriptionAr: z.string().min(1, t("common.requiredField")),
     location: z.string().optional(),
     employmentType: z.string().optional(),
+    displayOrder: z.number().int().min(0, t("common.requiredField")),
     status: z.enum(JOB_STATUSES),
   });
 
@@ -54,7 +55,19 @@ export const AdminJobsPage = () => {
 
   const openCreate = () => {
     setEditing(null);
-    reset({ titleEn: "", titleAr: "", descriptionEn: "", descriptionAr: "", location: "", employmentType: "", status: "OPEN" });
+    const nextDisplayOrder = data && data.length > 0
+      ? Math.max(...data.map((job) => job.displayOrder), -1) + 1
+      : 0;
+    reset({
+      titleEn: "",
+      titleAr: "",
+      descriptionEn: "",
+      descriptionAr: "",
+      location: "",
+      employmentType: "",
+      displayOrder: nextDisplayOrder,
+      status: "OPEN",
+    });
     setModalOpen(true);
   };
 
@@ -67,6 +80,7 @@ export const AdminJobsPage = () => {
       descriptionAr: job.descriptionAr,
       location: job.location ?? "",
       employmentType: job.employmentType ?? "",
+      displayOrder: job.displayOrder,
       status: job.status,
     });
     setModalOpen(true);
@@ -97,6 +111,7 @@ export const AdminJobsPage = () => {
   const columns: Column<Job>[] = [
     { header: t("admin.table.title"), key: "titleEn", render: (row) => row.titleEn },
     { header: t("careers.location"), key: "location", render: (row) => row.location ?? "—" },
+    { header: t("admin.form.displayOrder"), key: "displayOrder", render: (row) => row.displayOrder },
     {
       header: t("common.status"),
       key: "status",
@@ -142,6 +157,15 @@ export const AdminJobsPage = () => {
             <Input label={t("admin.form.location")} {...register("location")} />
             <Input label={t("admin.form.employmentType")} {...register("employmentType")} />
           </div>
+          <Input
+            type="number"
+            min={0}
+            step={1}
+            label={t("admin.form.displayOrder")}
+            hint={t("admin.form.displayOrderHint")}
+            error={errors.displayOrder?.message}
+            {...register("displayOrder", { valueAsNumber: true })}
+          />
           <Select label={t("common.status")} {...register("status")}>
             {JOB_STATUSES.map((status) => (
               <option key={status} value={status}>

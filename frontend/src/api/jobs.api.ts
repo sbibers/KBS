@@ -8,6 +8,7 @@ export interface JobPayload {
   descriptionAr: string;
   location?: string;
   employmentType?: string;
+  displayOrder?: number;
   status?: JobStatus;
 }
 

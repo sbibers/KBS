@@ -66,10 +66,10 @@ export const ServicesPreview = () => {
                           src={image}
                           alt={title}
                           loading="lazy"
-                          className="h-full w-full object-cover group-hover:scale-[1.045]"
+                          className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-space-900 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none">
+                        <div className="flex h-full w-full items-center justify-center bg-space-900">
                           <Icon size={36} className="text-green-400" />
                         </div>
                       )}
@@ -108,7 +108,7 @@ export const ServicesPreview = () => {
                   src={placeholders.servicesCta}
                   alt=""
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.04]"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/40 to-transparent" />
                 <div className="relative p-7">

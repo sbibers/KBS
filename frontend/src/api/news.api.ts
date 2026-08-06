@@ -7,6 +7,7 @@ export interface NewsPayload {
   contentEn: string;
   contentAr: string;
   imageId?: number | null;
+  displayOrder?: number;
   status?: NewsStatus;
 }
 

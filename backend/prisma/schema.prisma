@@ -99,11 +99,14 @@ model Project {
   descriptionEn String
   descriptionAr String
   imageId       Int?
+  displayOrder  Int      @default(0)
   status        Boolean  @default(true)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
   image Image? @relation(fields: [imageId], references: [id])
+
+  @@index([displayOrder])
 }
 
 // ======================
@@ -124,6 +127,7 @@ model News {
   titleAr     String     @db.VarChar(255)
   contentEn   String
   contentAr   String
+  displayOrder Int        @default(0)
   status      NewsStatus @default(DRAFT)
   publishedAt DateTime?
   createdAt   DateTime   @default(now())
@@ -131,6 +135,8 @@ model News {
 
   author Admin  @relation(fields: [authorId], references: [id])
   image  Image? @relation(fields: [imageId], references: [id])
+
+  @@index([displayOrder])
 }
 
 // ======================
@@ -150,11 +156,14 @@ model Job {
   descriptionAr  String
   location       String?   @db.VarChar(100)
   employmentType String?   @db.VarChar(50)
+  displayOrder   Int       @default(0)
   status         JobStatus @default(OPEN)
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
   applications Application[]
+
+  @@index([displayOrder])
 }
 
 // ======================

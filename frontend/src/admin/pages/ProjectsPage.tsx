@@ -26,6 +26,7 @@ const projectSchema = (t: (key: string) => string) =>
     descriptionAr: z.string().min(1, t("common.requiredField")),
     categoryEn: z.string().min(1, t("common.requiredField")),
     categoryAr: z.string().min(1, t("common.requiredField")),
+    displayOrder: z.number().int().min(0, t("common.requiredField")),
     status: z.boolean(),
   });
 
@@ -58,7 +59,19 @@ export const AdminProjectsPage = () => {
   const openCreate = () => {
     setEditingProject(null);
     setImageId(undefined);
-    reset({ titleEn: "", titleAr: "", descriptionEn: "", descriptionAr: "", categoryEn: "", categoryAr: "", status: true });
+    const nextDisplayOrder = projects && projects.length > 0
+      ? Math.max(...projects.map((project) => project.displayOrder), -1) + 1
+      : 0;
+    reset({
+      titleEn: "",
+      titleAr: "",
+      descriptionEn: "",
+      descriptionAr: "",
+      categoryEn: "",
+      categoryAr: "",
+      displayOrder: nextDisplayOrder,
+      status: true,
+    });
     setProjectModalOpen(true);
   };
 
@@ -72,6 +85,7 @@ export const AdminProjectsPage = () => {
       descriptionAr: project.descriptionAr,
       categoryEn: project.categoryEn,
       categoryAr: project.categoryAr,
+      displayOrder: project.displayOrder,
       status: project.status,
     });
     setProjectModalOpen(true);
@@ -101,6 +115,7 @@ export const AdminProjectsPage = () => {
   const columns: Column<Project>[] = [
     { header: t("admin.table.title"), key: "titleEn", render: (row) => row.titleEn },
     { header: t("projects.category"), key: "category", render: (row) => row.categoryEn },
+    { header: t("admin.form.displayOrder"), key: "displayOrder", render: (row) => row.displayOrder },
     {
       header: t("common.status"),
       key: "status",
@@ -163,6 +178,15 @@ export const AdminProjectsPage = () => {
               {...register("categoryAr")}
             />
           </div>
+          <Input
+            type="number"
+            min={0}
+            step={1}
+            label={t("admin.form.displayOrder")}
+            hint={t("admin.form.displayOrderHint")}
+            error={errors.displayOrder?.message}
+            {...register("displayOrder", { valueAsNumber: true })}
+          />
           <ImagePicker value={imageId} onChange={setImageId} />
           <Checkbox label={t("admin.form.status")} {...register("status")} />
 

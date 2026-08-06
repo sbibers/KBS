@@ -51,7 +51,7 @@ export const CaseStudiesSection = () => {
                     src={image}
                     alt=""
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.035]"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/35 to-space-950/10" />
 

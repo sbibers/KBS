@@ -2,14 +2,13 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { pickServiceIcon } from "@/utils/serviceIcon";
 import { servicesApi } from "@/api/services.api";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { LoadingState, ErrorState } from "@/components/ui/States";
-import { MediaImage } from "@/components/ui/MediaImage";
+import { EditorialDetailHero } from "@/components/shared/EditorialDetailHero";
 import { pick } from "@/utils/localized";
-import { pickServiceIcon } from "@/utils/serviceIcon";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { useSeo } from "@/hooks/useSeo";
 import { officialServices } from "@/content/officialContent";
@@ -19,8 +18,6 @@ import { getServiceDetails } from "@/utils/serviceDetails";
 export const ServiceDetailPage = () => {
   const { id } = useParams();
   const { t, i18n } = useTranslation();
-  const isRtl = i18n.language.startsWith("ar");
-  const BackIcon = isRtl ? ArrowRight : ArrowLeft;
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["services"],
@@ -63,48 +60,49 @@ export const ServiceDetailPage = () => {
   const serviceDetails = getServiceDetails(service, i18n.language);
 
   return (
-    <Section fullBleed className="bg-surface pt-32 sm:pt-40" contentClassName="max-w-4xl">
-      <FadeIn>
-        <Link
-          to="/services"
-          className="inline-flex items-center gap-2 text-sm font-medium text-on-surface-variant transition-colors hover:text-green-600"
-        >
-          <BackIcon size={16} />
-          {t("common.back")}
-        </Link>
+    <div>
+      <EditorialDetailHero
+        image={image}
+        imageAlt={title}
+        title={title}
+        eyebrow={t("nav.services")}
+        backTo="/services"
+        backLabel={t("common.back")}
+        fallback={<Icon size={72} className="text-green-400" />}
+        meta={
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-fawn-400 backdrop-blur-sm">
+            <Icon size={17} />
+          </span>
+        }
+      />
 
-        {image ? (
-          <MediaImage
-            src={image}
-            alt={title}
-            loading="eager"
-            className="editorial-card mt-6 h-72 w-full rounded-2xl object-cover"
-          />
-        ) : (
-          <div className="mt-6 flex h-72 w-full items-center justify-center rounded-2xl bg-space-900">
-            <Icon size={56} className="text-green-400" />
+      <Section fullBleed className="bg-surface" contentClassName="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
+        <FadeIn>
+          <div className="flex items-center gap-3">
+            <span className="h-px w-10 bg-green-600" />
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-green-700">{t("services.benefitsLabel")}</span>
           </div>
-        )}
+          <p className="mt-6 whitespace-pre-line text-xl leading-9 text-on-surface sm:text-2xl sm:leading-10">{description}</p>
+        </FadeIn>
 
-        <div className="mt-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-fawn-100 text-fawn-600">
-          <Icon size={22} />
-        </div>
-        <h1 className="mt-4 text-3xl font-extrabold text-on-surface sm:text-4xl">{title}</h1>
-        <p className="mt-5 whitespace-pre-line text-lg leading-relaxed text-on-surface-variant">{description}</p>
         {serviceDetails.length > 0 && (
-          <div className="mt-8">
-            <h2 className="text-xl font-bold text-on-surface">{t("services.benefitsLabel")}</h2>
-            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {serviceDetails.map((detail) => (
-                <li key={detail} className="flex items-start gap-2 text-on-surface-variant">
-                  <Check size={17} className="mt-1 shrink-0 text-green-600" />
-                  {detail}
+          <FadeIn delay={0.08}>
+            <ol className="editorial-card overflow-hidden rounded-2xl">
+              {serviceDetails.map((detail, index) => (
+                <li
+                  key={detail}
+                  className="grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-4 border-b border-space-800/10 px-6 py-5 last:border-b-0 sm:grid-cols-[4rem_minmax(0,1fr)] sm:px-8 sm:py-6"
+                >
+                  <span className="pt-0.5 text-sm font-bold tracking-[0.16em] text-green-600">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-semibold leading-7 text-on-surface">{detail}</span>
                 </li>
               ))}
-            </ul>
-          </div>
+            </ol>
+          </FadeIn>
         )}
-      </FadeIn>
-    </Section>
+      </Section>
+    </div>
   );
 };

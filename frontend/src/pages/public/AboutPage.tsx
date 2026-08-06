@@ -65,7 +65,6 @@ export const AboutPage = () => {
         image={placeholders.aboutHero}
         title={t("about.title")}
         subtitle={t("about.subtitle")}
-        align="center"
       />
 
       {isLoading && (
@@ -98,13 +97,13 @@ export const AboutPage = () => {
 
           <Section fullBleed className="bg-space-950">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-              <FadeIn className="lg:sticky lg:top-28 lg:self-start">
+              <div>
                 <SectionLabel light>{t("about.whyEyebrow")}</SectionLabel>
                 <h2 className="mt-5 max-w-xl text-balance text-3xl font-extrabold leading-tight text-white sm:text-5xl">
                   {t("about.whyHeading")}
                 </h2>
                 <p className="mt-5 max-w-xl leading-7 text-white/65">{t("about.whyIntro")}</p>
-              </FadeIn>
+              </div>
 
               <StaggerGroup className="border-t border-white/15">
                 {data.whyKbs.map((point, index) => {

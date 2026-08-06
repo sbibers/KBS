@@ -8,6 +8,7 @@ export const createProjectSchema = z.object({
     categoryEn: z.string().min(1),
     categoryAr: z.string().min(1),
     imageId: z.number().int().positive().nullable().optional(),
+    displayOrder: z.number().int().min(0).optional(),
     status: z.boolean().optional()
 });
 

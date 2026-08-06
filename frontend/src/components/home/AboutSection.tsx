@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { ShieldCheck, Lightbulb, Target, TrendingUp } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { FadeIn, StaggerGroup, StaggerChild } from "@/components/animation/FadeIn";
+import { StaggerGroup, StaggerChild } from "@/components/animation/FadeIn";
 
 const values = [
   { key: "trustworthiness", icon: ShieldCheck },
@@ -17,13 +17,13 @@ export const AboutSection = () => {
   return (
     <Section fullBleed className="bg-surface">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)] lg:gap-20">
-        <FadeIn className="lg:sticky lg:top-28 lg:self-start">
+        <div>
           <SectionLabel>{t("brand.name")}</SectionLabel>
           <h2 className="mt-5 max-w-lg text-balance text-3xl font-extrabold leading-tight text-on-surface sm:text-4xl">
             {t("home.trust.title")}
           </h2>
           <p className="mt-5 max-w-xl leading-7 text-on-surface-variant">{t("home.trust.subtitle")}</p>
-        </FadeIn>
+        </div>
 
         <StaggerGroup className="grid gap-4 sm:grid-cols-2">
           {values.map((value, index) => (

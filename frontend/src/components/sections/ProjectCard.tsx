@@ -27,7 +27,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
               src={image}
               alt={title}
               loading="lazy"
-              className="h-full w-full object-cover group-hover:scale-[1.04]"
+              className="h-full w-full object-cover"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center">

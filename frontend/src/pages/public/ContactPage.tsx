@@ -95,7 +95,6 @@ export const ContactPage = () => {
         image={placeholders.contactHero}
         title={t("contact.title")}
         subtitle={t("contact.subtitle")}
-        align="center"
       />
 
       <Section

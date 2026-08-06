@@ -26,7 +26,7 @@ export const NewsPage = () => {
 
   return (
     <div>
-      <HeroBanner image={placeholders.newsHero} eyebrow={t("home.news.eyebrow")} title={t("news.title")} subtitle={t("news.subtitle")} />
+      <HeroBanner image={placeholders.newsHero} title={t("news.title")} subtitle={t("news.subtitle")} />
 
       <Section fullBleed className="bg-surface">
         {isLoading && <LoadingState />}
@@ -40,21 +40,12 @@ export const NewsPage = () => {
               className="editorial-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-2"
             >
               <div className="relative h-64 w-full overflow-hidden bg-space-900 lg:h-full">
-                {assetUrl(featured.image?.url) ? (
-                  <MediaImage
-                    src={assetUrl(featured.image?.url)!}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover group-hover:scale-[1.035]"
-                  />
-                ) : (
-                  <MediaImage
-                    src={placeholders.newsFeatured}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover group-hover:scale-[1.035]"
-                  />
-                )}
+                <MediaImage
+                  src={assetUrl(featured.image?.url) ?? placeholders.newsFeatured}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
               </div>
               <div className="flex flex-col justify-center p-8 sm:p-12">
                 <Badge tone="gold">{t("news.featured")}</Badge>

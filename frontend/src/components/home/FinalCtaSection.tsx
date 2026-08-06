@@ -7,7 +7,7 @@ export const FinalCtaSection = () => {
 
   return (
     <CTASection
-      image={placeholders.cta}
+      image={placeholders.homeCta}
       titleBefore={t("home.finalCta.titleBefore")}
       titleEmphasis={t("home.finalCta.titleEmphasis")}
       titleAfter={t("home.finalCta.titleAfter")}
@@ -15,6 +15,7 @@ export const FinalCtaSection = () => {
       ctaLabel={t("home.finalCta.cta")}
       ctaTo="/contact"
       sectionClassName="bg-surface-container-low"
+      editorial
     />
   );
 };

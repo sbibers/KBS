@@ -53,7 +53,6 @@ export const ProjectsPage = () => {
     <div>
       <HeroBanner
         image={placeholders.projectsHero}
-        eyebrow={t("home.projects.eyebrow")}
         title={t("projects.title")}
         subtitle={t("projects.subtitle")}
       >
@@ -130,7 +129,7 @@ export const ProjectsPage = () => {
       <StatisticsSection tone="dark" />
 
       <CTASection
-        image={placeholders.cta}
+        image={placeholders.projectsCta}
         titleBefore={t("projects.cta.titleBefore")}
         titleEmphasis={t("projects.cta.titleEmphasis")}
         titleAfter={t("projects.cta.titleAfter")}
@@ -138,6 +137,7 @@ export const ProjectsPage = () => {
         ctaLabel={t("projects.cta.button")}
         ctaTo="/contact"
         sectionClassName="bg-surface-container-low"
+        editorial
       />
     </div>
   );

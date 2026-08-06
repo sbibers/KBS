@@ -2,12 +2,12 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, FolderKanban } from "lucide-react";
+import { FolderKanban } from "lucide-react";
 import { projectsApi } from "@/api/projects.api";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { LoadingState, ErrorState } from "@/components/ui/States";
-import { MediaImage } from "@/components/ui/MediaImage";
+import { EditorialDetailHero } from "@/components/shared/EditorialDetailHero";
 import { Badge } from "@/components/ui/Card";
 import { assetUrl, type ApiErrorShape } from "@/api/axios";
 import { pick } from "@/utils/localized";
@@ -17,8 +17,6 @@ import { trackEvent } from "@/analytics/umami";
 export const ProjectDetailPage = () => {
   const { id } = useParams();
   const { t, i18n } = useTranslation();
-  const isRtl = i18n.language.startsWith("ar");
-  const BackIcon = isRtl ? ArrowRight : ArrowLeft;
   const projectId = Number(id);
 
   const { data: project, isLoading, isError, error, refetch } = useQuery({
@@ -63,36 +61,44 @@ export const ProjectDetailPage = () => {
   const image = assetUrl(project.image?.url);
 
   return (
-    <Section fullBleed className="bg-surface pt-32 sm:pt-40" contentClassName="max-w-4xl">
-      <FadeIn>
-        <Link
-          to="/projects"
-          className="inline-flex items-center gap-2 text-sm font-medium text-on-surface-variant transition-colors hover:text-green-600"
-        >
-          <BackIcon size={16} />
-          {t("common.back")}
-        </Link>
+    <div>
+      <EditorialDetailHero
+        image={image}
+        imageAlt={title}
+        title={title}
+        eyebrow={t("nav.projects")}
+        backTo="/projects"
+        backLabel={t("common.back")}
+        fallback={<FolderKanban size={72} className="text-fawn-400" />}
+        meta={category ? <Badge tone="gold">{category}</Badge> : undefined}
+      />
 
-        {image ? (
-          <MediaImage
-            src={image}
-            alt={title}
-            loading="eager"
-            className="editorial-card mt-6 h-80 w-full rounded-2xl object-cover"
-          />
-        ) : (
-          <div className="mt-6 flex h-80 w-full items-center justify-center rounded-2xl bg-space-900">
-            <FolderKanban size={56} className="text-fawn-400" />
+      <Section fullBleed className="bg-surface" contentClassName="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
+        <FadeIn>
+          <div className="flex items-center gap-3">
+            <span className="h-px w-10 bg-green-600" />
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-green-700">{t("nav.projects")}</span>
           </div>
-        )}
+          <p className="mt-6 whitespace-pre-line text-xl leading-9 text-on-surface sm:text-2xl sm:leading-10">{description}</p>
+        </FadeIn>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          {category && <Badge tone="gold">{category}</Badge>}
-          {!project.status && <Badge tone="neutral">{t("common.inactive")}</Badge>}
-        </div>
-        <h1 className="mt-3 text-3xl font-extrabold text-on-surface sm:text-4xl">{title}</h1>
-        <p className="mt-5 whitespace-pre-line text-lg leading-relaxed text-on-surface-variant">{description}</p>
-      </FadeIn>
-    </Section>
+        <FadeIn delay={0.08}>
+          <dl className="editorial-card overflow-hidden rounded-2xl">
+            <div className="border-b border-space-800/10 px-6 py-5">
+              <dt className="text-xs font-bold uppercase tracking-[0.16em] text-on-surface-variant">{t("projects.category")}</dt>
+              <dd className="mt-2 font-bold text-on-surface">{category || "—"}</dd>
+            </div>
+            <div className="px-6 py-5">
+              <dt className="text-xs font-bold uppercase tracking-[0.16em] text-on-surface-variant">{t("common.status")}</dt>
+              <dd className="mt-2">
+                <Badge tone={project.status ? "success" : "neutral"}>
+                  {project.status ? t("common.active") : t("common.inactive")}
+                </Badge>
+              </dd>
+            </div>
+          </dl>
+        </FadeIn>
+      </Section>
+    </div>
   );
 };

@@ -6,7 +6,6 @@ import { jobsApi } from "@/api/jobs.api";
 import { Section, EyebrowPill } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { HeroBanner } from "@/components/shared/HeroBanner";
-import { CTASection } from "@/components/shared/CTASection";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { StaggerGroup, StaggerChild, FadeIn } from "@/components/animation/FadeIn";
 import { LoadingState, ErrorState, EmptyState } from "@/components/ui/States";
@@ -35,8 +34,8 @@ export const CareersPage = () => {
 
   return (
     <div>
-      <HeroBanner image={placeholders.careersHero} title={t("careers.title")} subtitle={t("careers.subtitle")} align="center" size="lg">
-        <div className="mx-auto flex w-fit">
+      <HeroBanner image={placeholders.careersHero} title={t("careers.title")} subtitle={t("careers.subtitle")}>
+        <div className="flex w-fit">
           <a href="#openings">
             <Button size="lg">
               {t("careers.viewJobs")}
@@ -66,7 +65,7 @@ export const CareersPage = () => {
 
       <Section fullBleed className="bg-space-950">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <FadeIn className="lg:sticky lg:top-28 lg:self-start">
+          <div>
             <SectionLabel light>{t("careers.why.badge")}</SectionLabel>
             <EmphasisHeading
               light
@@ -75,7 +74,7 @@ export const CareersPage = () => {
               emphasis={t("careers.why.titleEmphasis")}
               after={t("careers.why.titleAfter")}
             />
-          </FadeIn>
+          </div>
 
           <StaggerGroup className="border-t border-white/15">
             {whyValues.map((value, index) => (
@@ -165,43 +164,49 @@ export const CareersPage = () => {
         )}
       </Section>
 
-      <Section fullBleed className="bg-surface">
+      <Section fullBleed className="bg-surface py-0 sm:py-0" contentClassName="max-w-none px-0 sm:px-0">
         <FadeIn>
-          <div className="editorial-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-2">
-            <div className="min-h-72">
-              <MediaImage
-                src={placeholders.careersCulture}
-                alt=""
-                loading="lazy"
-                className="h-full w-full object-cover group-hover:scale-[1.025]"
-              />
-            </div>
-            <div className="flex flex-col justify-center p-8 sm:p-12">
-              <span className="inline-block">
-                <EyebrowPill>{t("careers.culture.badge")}</EyebrowPill>
-              </span>
-              <EmphasisHeading
-                className="mt-4 text-3xl sm:text-4xl"
-                before={t("careers.culture.titleBefore")}
-                emphasis={t("careers.culture.titleEmphasis")}
-                after={t("careers.culture.titleAfter")}
-              />
-              <p className="mt-5 leading-relaxed text-on-surface-variant">{t("careers.culture.body")}</p>
+          <div className="relative flex min-h-[42rem] items-center overflow-hidden">
+            <MediaImage
+              src={placeholders.careersCulture}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
+            />
+            <div className="absolute inset-0 bg-space-950/70 lg:bg-transparent lg:bg-linear-to-r lg:from-space-950/95 lg:via-space-950/75 lg:to-space-950/10" />
+            <div className="relative mx-auto flex w-full max-w-7xl px-5 sm:px-8">
+              <div className="max-w-2xl py-20 sm:py-24">
+                <EyebrowPill light>{t("careers.culture.badge")}</EyebrowPill>
+                <EmphasisHeading
+                  light
+                  className="mt-5 text-3xl sm:text-5xl"
+                  before={t("careers.culture.titleBefore")}
+                  emphasis={t("careers.culture.titleEmphasis")}
+                  after={t("careers.culture.titleAfter")}
+                />
+                <p className="mt-6 max-w-xl text-base leading-8 text-white/75">{t("careers.culture.body")}</p>
+
+                <div className="mt-10 max-w-xl border-t border-white/20 pt-8">
+                  <EmphasisHeading
+                    light
+                    className="text-2xl sm:text-3xl"
+                    before={t("careers.cta.titleBefore")}
+                    emphasis={t("careers.cta.titleEmphasis")}
+                    after={t("careers.cta.titleAfter")}
+                  />
+                  <p className="mt-4 leading-7 text-white/70">{t("careers.cta.subtitle")}</p>
+                  <Link to="/contact" className="mt-6 inline-block">
+                    <Button>
+                      {t("careers.cta.button")}
+                      <ArrowIcon size={17} />
+                    </Button>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </FadeIn>
       </Section>
-
-      <CTASection
-        image={placeholders.careersHero}
-        titleBefore={t("careers.cta.titleBefore")}
-        titleEmphasis={t("careers.cta.titleEmphasis")}
-        titleAfter={t("careers.cta.titleAfter")}
-        subtitle={t("careers.cta.subtitle")}
-        ctaLabel={t("careers.cta.button")}
-        ctaTo="/contact"
-        sectionClassName="bg-surface-container-low"
-      />
     </div>
   );
 };

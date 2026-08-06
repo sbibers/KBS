@@ -9,6 +9,7 @@ export interface ProjectPayload {
   categoryEn: string;
   categoryAr: string;
   imageId?: number | null;
+  displayOrder?: number;
   status?: boolean;
 }
 

@@ -10,9 +10,11 @@ export const getJobs = async (
 
     return await prisma.job.findMany({
         where: includeInactive ? {} : { status: "OPEN" },
-        orderBy: {
-            createdAt: "desc"
-        }
+        orderBy: [
+            { displayOrder: "asc" },
+            { createdAt: "desc" },
+            { id: "desc" }
+        ]
     });
 
 };
@@ -45,8 +47,14 @@ export const createJob = async (
     adminId: number
 ) => {
 
+    const displayOrder = data.displayOrder ??
+        ((await prisma.job.aggregate({ _max: { displayOrder: true } }))._max.displayOrder ?? -1) + 1;
+
     const job = await prisma.job.create({
-        data
+        data: {
+            ...data,
+            displayOrder
+        }
     });
 
     await createAuditLog(adminId, "CREATE", "JOB", job.id);

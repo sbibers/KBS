@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { CheckCircle2, Send } from "lucide-react";
 import { messagesApi, SERVICE_REQUEST_SUBJECT_PREFIX } from "@/api/messages.api";
+import { servicesApi } from "@/api/services.api";
 import { trackEvent } from "@/analytics/umami";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { Button } from "@/components/ui/Button";
@@ -35,6 +36,8 @@ export const ServiceRequestSection = ({ sectionClassName = "bg-surface" }: Servi
   const { t, i18n } = useTranslation();
   const { show } = useToast();
   const [submitted, setSubmitted] = useState(false);
+  const { data: servicesData } = useQuery({ queryKey: ["services"], queryFn: servicesApi.list });
+  const services = servicesData && servicesData.length > 0 ? servicesData : officialServices;
   const schema = buildSchema(t);
   const {
     register,
@@ -48,7 +51,7 @@ export const ServiceRequestSection = ({ sectionClassName = "bg-surface" }: Servi
 
   const mutation = useMutation({
     mutationFn: (values: FormValues) => {
-      const service = officialServices.find((item) => item.id === Number(values.serviceId));
+      const service = services.find((item) => item.id === Number(values.serviceId));
       if (!service) throw new Error(t("home.request.invalidService"));
 
       return messagesApi.submit({
@@ -112,7 +115,7 @@ export const ServiceRequestSection = ({ sectionClassName = "bg-surface" }: Servi
                 <Input label={t("home.request.phone")} dir="ltr" {...register("phone")} />
                 <Select label={t("home.request.service")} error={errors.serviceId?.message} {...register("serviceId")}>
                   <option value="">{t("home.request.chooseService")}</option>
-                  {officialServices.map((service) => (
+                  {services.map((service) => (
                     <option key={service.id} value={service.id}>
                       {pick(service.titleEn, service.titleAr, i18n.language)}
                     </option>

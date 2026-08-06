@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { messagesApi, SERVICE_REQUEST_SUBJECT_PREFIX } from "@/api/messages.api";
-import type { ContactMessage, MessageStatus } from "@/types/models";
+import { servicesApi } from "@/api/services.api";
+import type { ContactMessage, MessageStatus, Service } from "@/types/models";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { DataTable, type Column } from "@/components/admin/DataTable";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
@@ -15,11 +16,11 @@ import { officialServices } from "@/content/officialContent";
 
 const STATUSES: MessageStatus[] = ["NEW", "READ", "REPLIED"];
 
-const displaySubject = (subject: string | null, language: string) => {
+const displaySubject = (subject: string | null, language: string, services: Service[]) => {
   if (!subject?.startsWith(SERVICE_REQUEST_SUBJECT_PREFIX)) return subject;
 
   const storedValue = subject.slice(SERVICE_REQUEST_SUBJECT_PREFIX.length);
-  const service = officialServices.find((item) => item.id === Number(storedValue));
+  const service = services.find((item) => item.id === Number(storedValue));
   return service ? pick(service.titleEn, service.titleAr, language) : storedValue;
 };
 
@@ -37,6 +38,8 @@ export const AdminMessagesPage = ({ requestOnly = false }: AdminMessagesPageProp
   const [viewTarget, setViewTarget] = useState<ContactMessage | null>(null);
 
   const { data, isLoading, isError, refetch } = useQuery({ queryKey: ["messages"], queryFn: messagesApi.list });
+  const { data: servicesData } = useQuery({ queryKey: ["services"], queryFn: servicesApi.list });
+  const services = servicesData && servicesData.length > 0 ? servicesData : officialServices;
   const messages = requestOnly
     ? data?.filter((message) => message.subject?.startsWith(SERVICE_REQUEST_SUBJECT_PREFIX))
     : data;
@@ -72,7 +75,11 @@ export const AdminMessagesPage = ({ requestOnly = false }: AdminMessagesPageProp
   const columns: Column<ContactMessage>[] = [
     { header: t("admin.table.name"), key: "name", render: (row) => row.name },
     { header: t("admin.table.email"), key: "email", render: (row) => row.email },
-    { header: t("admin.table.subject"), key: "subject", render: (row) => displaySubject(row.subject, i18n.language) ?? "—" },
+    {
+      header: t("admin.table.subject"),
+      key: "subject",
+      render: (row) => displaySubject(row.subject, i18n.language, services) ?? "—",
+    },
     {
       header: t("admin.table.createdAt"),
       key: "createdAt",
@@ -119,7 +126,11 @@ export const AdminMessagesPage = ({ requestOnly = false }: AdminMessagesPageProp
         />
       )}
 
-      <Modal open={!!viewTarget} onClose={() => setViewTarget(null)} title={displaySubject(viewTarget?.subject ?? null, i18n.language) ?? pageTitle}>
+      <Modal
+        open={!!viewTarget}
+        onClose={() => setViewTarget(null)}
+        title={displaySubject(viewTarget?.subject ?? null, i18n.language, services) ?? pageTitle}
+      >
         {viewTarget && (
           <div className="flex flex-col gap-3 text-sm">
             <p>

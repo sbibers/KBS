@@ -12,7 +12,6 @@ interface HeroBannerProps {
   subtitle?: string;
   children?: ReactNode;
   align?: "start" | "center";
-  size?: "lg" | "md";
 }
 
 /**
@@ -27,18 +26,12 @@ export const HeroBanner = ({
   subtitle,
   children,
   align = "start",
-  size = "md",
 }: HeroBannerProps) => {
   const isCenter = align === "center";
   const reduceMotion = useReducedMotion();
 
   return (
-    <div
-      className={cn(
-        "relative flex items-end overflow-hidden bg-space-950",
-        size === "lg" ? "min-h-[80vh]" : "min-h-[58vh]"
-      )}
-    >
+    <div className="relative flex min-h-[82vh] items-end overflow-hidden bg-space-950 lg:min-h-[86vh]">
       <MediaImage
         src={image}
         alt=""
