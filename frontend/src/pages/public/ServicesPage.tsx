@@ -15,7 +15,8 @@ import { pickServiceIcon } from "@/utils/serviceIcon";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { placeholders } from "@/utils/placeholders";
 import { useSeo } from "@/hooks/useSeo";
-import { officialIndustries, officialServiceDetails, officialServices } from "@/content/officialContent";
+import { officialIndustries, officialServices } from "@/content/officialContent";
+import { getServiceDetails } from "@/utils/serviceDetails";
 
 const processSteps = [
   { key: "consultation", icon: MessageCircle },
@@ -71,8 +72,7 @@ export const ServicesPage = () => {
               const title = pick(service.titleEn, service.titleAr, i18n.language);
               const description = pick(service.descriptionEn, service.descriptionAr, i18n.language);
               const Icon = pickServiceIcon(service.titleEn);
-              const details = officialServiceDetails[service.id];
-              const benefits = details ? (i18n.language.startsWith("ar") ? details.ar : details.en) : [];
+              const benefits = getServiceDetails(service, i18n.language);
               const image = resolveServiceImage(service);
 
               return (

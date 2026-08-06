@@ -14,6 +14,8 @@ export interface Service {
   titleAr: string;
   descriptionEn: string;
   descriptionAr: string;
+  detailsEn?: string | null;
+  detailsAr?: string | null;
   imageId: number | null;
   image?: ImageRecord | null;
   status: boolean;

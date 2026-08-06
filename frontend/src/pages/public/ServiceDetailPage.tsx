@@ -12,8 +12,9 @@ import { pick } from "@/utils/localized";
 import { pickServiceIcon } from "@/utils/serviceIcon";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { useSeo } from "@/hooks/useSeo";
-import { officialServiceDetails, officialServices } from "@/content/officialContent";
+import { officialServices } from "@/content/officialContent";
 import { trackEvent } from "@/analytics/umami";
+import { getServiceDetails } from "@/utils/serviceDetails";
 
 export const ServiceDetailPage = () => {
   const { id } = useParams();
@@ -59,8 +60,7 @@ export const ServiceDetailPage = () => {
   const description = pick(service.descriptionEn, service.descriptionAr, i18n.language);
   const image = resolveServiceImage(service);
   const Icon = pickServiceIcon(service.titleEn);
-  const details = officialServiceDetails[service.id];
-  const serviceDetails = details ? (i18n.language.startsWith("ar") ? details.ar : details.en) : [];
+  const serviceDetails = getServiceDetails(service, i18n.language);
 
   return (
     <Section className="bg-surface max-w-4xl pt-32 sm:pt-40">

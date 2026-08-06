@@ -73,6 +73,8 @@ model Service {
   titleAr       String   @db.VarChar(255)
   descriptionEn String
   descriptionAr String
+  detailsEn     String?
+  detailsAr     String?
   imageId       Int?
   status        Boolean  @default(true)
   createdAt     DateTime @default(now())

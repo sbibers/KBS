@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { Plus, Trash2 } from "lucide-react";
 import { servicesApi, type ServicePayload } from "@/api/services.api";
 import type { Service } from "@/types/models";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
@@ -17,6 +18,7 @@ import { Badge } from "@/components/ui/Card";
 import { LoadingState, ErrorState } from "@/components/ui/States";
 import { useToast } from "@/context/ToastContext";
 import { useSeo } from "@/hooks/useSeo";
+import { getServiceDetails, splitServiceDetails } from "@/utils/serviceDetails";
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
@@ -24,6 +26,14 @@ const buildSchema = (t: (key: string) => string) =>
     titleAr: z.string().min(1, t("common.requiredField")),
     descriptionEn: z.string().min(1, t("common.requiredField")),
     descriptionAr: z.string().min(1, t("common.requiredField")),
+    details: z
+      .array(
+        z.object({
+          en: z.string().trim().min(1, t("common.requiredField")),
+          ar: z.string().trim().min(1, t("common.requiredField")),
+        })
+      )
+      .min(1),
     status: z.boolean(),
   });
 
@@ -44,16 +54,41 @@ export const AdminServicesPage = () => {
 
   const schema = buildSchema(t);
   const {
+    control,
     register,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: { status: true } });
+  const { fields: detailFields, append: appendDetail, remove: removeDetail } = useFieldArray({
+    control,
+    name: "details",
+  });
+
+  const detailsForForm = (service: Service) => {
+    const detailsEn = splitServiceDetails(service.detailsEn);
+    const detailsAr = splitServiceDetails(service.detailsAr);
+    const fallbackEn = detailsEn.length > 0 ? detailsEn : getServiceDetails(service, "en");
+    const fallbackAr = detailsAr.length > 0 ? detailsAr : getServiceDetails(service, "ar");
+    const count = Math.max(fallbackEn.length, fallbackAr.length, 1);
+
+    return Array.from({ length: count }, (_, index) => ({
+      en: fallbackEn[index] ?? "",
+      ar: fallbackAr[index] ?? "",
+    }));
+  };
 
   const openCreate = () => {
     setEditing(null);
     setImageId(undefined);
-    reset({ titleEn: "", titleAr: "", descriptionEn: "", descriptionAr: "", status: true });
+    reset({
+      titleEn: "",
+      titleAr: "",
+      descriptionEn: "",
+      descriptionAr: "",
+      details: [{ en: "", ar: "" }],
+      status: true,
+    });
     setModalOpen(true);
   };
 
@@ -65,6 +100,7 @@ export const AdminServicesPage = () => {
       titleAr: service.titleAr,
       descriptionEn: service.descriptionEn,
       descriptionAr: service.descriptionAr,
+      details: detailsForForm(service),
       status: service.status,
     });
     setModalOpen(true);
@@ -122,25 +158,74 @@ export const AdminServicesPage = () => {
       >
         <form
           onSubmit={handleSubmit((values) =>
-            saveMutation.mutate({ ...values, imageId } as ServicePayload)
+            saveMutation.mutate({
+              titleEn: values.titleEn,
+              titleAr: values.titleAr,
+              descriptionEn: values.descriptionEn,
+              descriptionAr: values.descriptionAr,
+              detailsEn: values.details.map((detail) => detail.en.trim()).join("\n"),
+              detailsAr: values.details.map((detail) => detail.ar.trim()).join("\n"),
+              status: values.status,
+              imageId,
+            } as ServicePayload)
           )}
           className="flex flex-col gap-4"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input label={t("admin.form.titleEn")} error={errors.titleEn?.message} {...register("titleEn")} />
-            <Input label={t("admin.form.titleAr")} error={errors.titleAr?.message} dir="rtl" {...register("titleAr")} />
+            <Input label={t("admin.form.serviceNameEn")} error={errors.titleEn?.message} {...register("titleEn")} />
+            <Input label={t("admin.form.serviceNameAr")} error={errors.titleAr?.message} dir="rtl" {...register("titleAr")} />
           </div>
           <Textarea
-            label={t("admin.form.descriptionEn")}
+            label={t("admin.form.serviceDescriptionEn")}
             error={errors.descriptionEn?.message}
             {...register("descriptionEn")}
           />
           <Textarea
-            label={t("admin.form.descriptionAr")}
+            label={t("admin.form.serviceDescriptionAr")}
             error={errors.descriptionAr?.message}
             dir="rtl"
             {...register("descriptionAr")}
           />
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-semibold text-space-800">{t("admin.form.detailsPoints")}</h3>
+                <p className="mt-1 text-xs text-space-800/55">{t("admin.form.detailsHint")}</p>
+              </div>
+              <Button type="button" size="sm" variant="outline" onClick={() => appendDetail({ en: "", ar: "" })}>
+                <Plus size={15} />
+                {t("admin.form.addDetailPoint")}
+              </Button>
+            </div>
+
+            {detailFields.map((field, index) => (
+              <div key={field.id} className="flex items-start gap-2">
+                <span className="mt-3 w-6 shrink-0 text-sm font-bold text-green-700">{index + 1}.</span>
+                <div className="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-2">
+                  <Input
+                    label={`${t("admin.form.detailPointEn")} ${index + 1}`}
+                    error={errors.details?.[index]?.en?.message}
+                    {...register(`details.${index}.en`)}
+                  />
+                  <Input
+                    label={`${t("admin.form.detailPointAr")} ${index + 1}`}
+                    dir="rtl"
+                    error={errors.details?.[index]?.ar?.message}
+                    {...register(`details.${index}.ar`)}
+                  />
+                </div>
+                <button
+                  type="button"
+                  disabled={detailFields.length === 1}
+                  onClick={() => removeDetail(index)}
+                  className="mt-1.5 rounded-lg p-2 text-space-800/45 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30"
+                  aria-label={`${t("admin.form.removeDetailPoint")} ${index + 1}`}
+                >
+                  <Trash2 size={17} />
+                </button>
+              </div>
+            ))}
+          </div>
           <ImagePicker value={imageId} onChange={setImageId} />
           <Checkbox label={t("admin.form.status")} {...register("status")} />
 
