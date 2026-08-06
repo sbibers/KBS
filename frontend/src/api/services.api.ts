@@ -9,6 +9,7 @@ export interface ServicePayload {
   detailsEn?: string | null;
   detailsAr?: string | null;
   imageId?: number | null;
+  displayOrder?: number;
   status?: boolean;
 }
 

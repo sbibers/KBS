@@ -23,7 +23,7 @@ export const CaseStudiesSection = () => {
   const projects = data?.slice(0, 3) ?? [];
 
   return (
-    <Section className="bg-surface">
+    <Section fullBleed className="bg-surface-container-low">
       <FadeIn>
         <EyebrowPill>{t("home.caseStudies.badge")}</EyebrowPill>
         <EmphasisHeading
@@ -46,7 +46,7 @@ export const CaseStudiesSection = () => {
 
             return (
               <FadeIn key={project.id} delay={index * 0.08}>
-                <div className="premium-panel group relative flex min-h-[26rem] flex-col justify-between overflow-hidden rounded-3xl sm:min-h-[30rem]">
+                <div className="premium-panel group relative flex min-h-[26rem] flex-col justify-between overflow-hidden rounded-2xl sm:min-h-[30rem]">
                   <MediaImage
                     src={image}
                     alt=""

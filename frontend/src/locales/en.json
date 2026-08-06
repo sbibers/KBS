@@ -348,6 +348,14 @@
   "careers": {
     "title": "Careers",
     "subtitle": "Join KBS and build your career with a professional team working across accounting, tax, financial advisory, and modern financial technology.",
+    "intro": {
+      "badge": "Careers at KBS",
+      "titleBefore": "Build expertise through ",
+      "titleEmphasis": "work that matters",
+      "titleAfter": "",
+      "body": "A career at KBS combines hands-on client work, continuous learning, and close collaboration with experienced professionals. You will contribute to real business outcomes while developing the judgement, technical depth, and confidence needed for long-term professional growth.",
+      "note": "We value sound judgement, ownership, curiosity, and a commitment to high professional standards."
+    },
     "noOpenings": "There are no available jobs right now. Please check again soon.",
     "viewJobs": "View available jobs",
     "applyNow": "Apply now",
@@ -539,6 +547,8 @@
       "addDetailPoint": "Add point",
       "removeDetailPoint": "Remove point",
       "detailsHint": "Add each service detail as a separate point.",
+      "displayOrder": "Display order",
+      "displayOrderHint": "Lower numbers appear first.",
       "contentEn": "Content (English)",
       "contentAr": "Content (Arabic)",
       "category": "Category (English)",

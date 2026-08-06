@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Lightbulb, LineChart, Rocket, MessageCircle, Check, ArrowRight, Search, Settings } from "lucide-react";
 import { servicesApi } from "@/api/services.api";
 import { Section, EyebrowPill } from "@/components/ui/Section";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { HeroBanner } from "@/components/shared/HeroBanner";
 import { CTASection } from "@/components/shared/CTASection";
 import { Button } from "@/components/ui/Button";
@@ -53,7 +54,7 @@ export const ServicesPage = () => {
         </Link>
       </HeroBanner>
 
-      <Section className="bg-surface text-center">
+      <Section fullBleed className="bg-surface text-center">
         <FadeIn className="mx-auto max-w-2xl">
           <h2 className="text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
             {t("services.intro.title")}
@@ -62,7 +63,7 @@ export const ServicesPage = () => {
         </FadeIn>
       </Section>
 
-      <Section className="bg-surface-container-low">
+      <Section fullBleed className="bg-surface-container-low">
         {isLoading && <SkeletonGrid count={3} />}
         {isError && <ErrorState onRetry={() => refetch()} />}
         {!isLoading && !isError && services.length === 0 && <EmptyState />}
@@ -77,7 +78,7 @@ export const ServicesPage = () => {
 
               return (
                 <StaggerChild key={service.id}>
-                  <div className="premium-card group flex h-full flex-col overflow-hidden rounded-3xl bg-surface-container-lowest">
+                  <div className="editorial-card group flex h-full flex-col overflow-hidden rounded-2xl">
                     {image ? (
                       <MediaImage
                         src={image}
@@ -128,7 +129,7 @@ export const ServicesPage = () => {
         )}
       </Section>
 
-      <Section className="bg-surface text-center">
+      <Section fullBleed className="bg-surface text-center">
         <FadeIn className="mx-auto max-w-3xl">
           <span className="inline-block">
             <EyebrowPill>{t("services.industries.badge")}</EyebrowPill>
@@ -151,40 +152,42 @@ export const ServicesPage = () => {
         </FadeIn>
       </Section>
 
-      <Section className="bg-surface">
-        <FadeIn className="text-center">
-          <span className="inline-block">
-            <EyebrowPill>{t("services.process.badge")}</EyebrowPill>
-          </span>
-          <h2 className="mx-auto mt-4 max-w-2xl text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
-            {t("services.process.titleBefore")}
-            <span className="font-light italic text-green-600">{t("services.process.titleEmphasis")}</span>
-            {t("services.process.titleAfter")}
-          </h2>
-        </FadeIn>
+      <Section fullBleed className="bg-space-950">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
+          <FadeIn className="lg:sticky lg:top-28 lg:self-start">
+            <SectionLabel light>{t("services.process.badge")}</SectionLabel>
+            <h2 className="mt-5 max-w-xl text-balance text-3xl font-extrabold leading-tight text-white sm:text-5xl">
+              {t("services.process.titleBefore")}
+              <span className="font-light italic text-green-400">{t("services.process.titleEmphasis")}</span>
+              {t("services.process.titleAfter")}
+            </h2>
+          </FadeIn>
 
-        <StaggerGroup className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {processSteps.map((step, index) => (
-            <StaggerChild key={step.key}>
-              <div className="premium-card h-full rounded-3xl bg-surface-container-low p-7">
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-50 text-green-600">
-                    <step.icon size={22} />
-                  </div>
-                  <span className="text-2xl font-extrabold text-outline-variant">
+          <StaggerGroup className="border-t border-white/15">
+            {processSteps.map((step, index) => (
+              <StaggerChild key={step.key}>
+                <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:gap-6">
+                  <span className="pt-0.5 text-sm font-bold tracking-[0.16em] text-green-400">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                </div>
-                <h3 className="mt-5 text-lg font-bold text-on-surface">
-                  {t(`services.process.steps.${step.key}.title`)}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
-                  {t(`services.process.steps.${step.key}.description`)}
-                </p>
-              </div>
-            </StaggerChild>
-          ))}
-        </StaggerGroup>
+                  <div>
+                    <h3 className="text-lg font-bold text-white sm:text-xl">
+                      {t(`services.process.steps.${step.key}.title`)}
+                    </h3>
+                    <p className="mt-2 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
+                      {t(`services.process.steps.${step.key}.description`)}
+                    </p>
+                  </div>
+                  <step.icon
+                    size={23}
+                    strokeWidth={1.5}
+                    className="hidden text-white/35 transition-colors duration-300 group-hover:text-green-400 sm:block"
+                  />
+                </article>
+              </StaggerChild>
+            ))}
+          </StaggerGroup>
+        </div>
       </Section>
 
       <CTASection

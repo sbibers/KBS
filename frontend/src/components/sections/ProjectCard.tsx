@@ -19,7 +19,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
     <StaggerChild>
       <Link
         to={`/projects/${project.id}`}
-        className="premium-card group block h-full overflow-hidden rounded-3xl bg-surface-container-lowest"
+        className="editorial-card group block h-full overflow-hidden rounded-2xl"
       >
         <div className="relative h-48 w-full overflow-hidden bg-space-900">
           {image ? (

@@ -23,7 +23,7 @@ export const ServicesPreview = () => {
   const services = (data && data.length > 0 ? data : data ? officialServices : []).slice(0, 4);
 
   return (
-    <Section className="bg-surface-container-low">
+    <Section fullBleed className="bg-surface">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <FadeIn>
           <EyebrowPill>{t("home.services.badge")}</EyebrowPill>
@@ -58,7 +58,7 @@ export const ServicesPreview = () => {
                 <StaggerChild key={service.id}>
                   <Link
                     to={`/services/${service.id}`}
-                    className="premium-card group flex h-full flex-col overflow-hidden rounded-3xl bg-surface-container-lowest"
+                    className="editorial-card group flex h-full flex-col overflow-hidden rounded-2xl"
                   >
                     <div className="relative aspect-video w-full overflow-hidden">
                       {image ? (
@@ -77,7 +77,7 @@ export const ServicesPreview = () => {
                     </div>
 
                     <div className="flex flex-1 flex-col p-7">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fawn-100 text-fawn-600 transition-colors duration-300 group-hover:bg-green-500 group-hover:text-white">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full border border-fawn-600/25 bg-fawn-50 text-fawn-700 transition-colors duration-300 group-hover:border-green-600/30 group-hover:bg-green-50 group-hover:text-green-700">
                         <Icon size={20} />
                       </div>
                       <h3 className="mt-5 text-xl font-bold text-on-surface transition-colors group-hover:text-green-700">
@@ -102,7 +102,7 @@ export const ServicesPreview = () => {
             <StaggerChild className="lg:col-start-3 lg:row-span-2">
               <Link
                 to="/contact"
-                className="premium-card group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl"
+                className="editorial-card group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-2xl"
               >
                 <MediaImage
                   src={placeholders.servicesCta}

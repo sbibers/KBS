@@ -14,6 +14,7 @@ export const FinalCtaSection = () => {
       subtitle={t("home.finalCta.subtitle")}
       ctaLabel={t("home.finalCta.cta")}
       ctaTo="/contact"
+      sectionClassName="bg-surface-container-low"
     />
   );
 };

@@ -28,9 +28,9 @@ export const CTASection = ({
   ctaTo,
   sectionClassName = "bg-surface",
 }: CTASectionProps) => (
-  <Section className={sectionClassName}>
+  <Section fullBleed className={sectionClassName}>
     <FadeIn>
-      <div className="premium-panel group relative flex min-h-[24rem] items-center overflow-hidden rounded-3xl">
+      <div className="premium-panel group relative flex min-h-[24rem] items-center overflow-hidden rounded-2xl">
         <MediaImage
           src={image}
           alt=""

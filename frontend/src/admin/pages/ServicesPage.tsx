@@ -34,6 +34,7 @@ const buildSchema = (t: (key: string) => string) =>
         })
       )
       .min(1),
+    displayOrder: z.number().int().min(0, t("common.requiredField")),
     status: z.boolean(),
   });
 
@@ -81,12 +82,16 @@ export const AdminServicesPage = () => {
   const openCreate = () => {
     setEditing(null);
     setImageId(undefined);
+    const nextDisplayOrder = data && data.length > 0
+      ? Math.max(...data.map((service) => service.displayOrder), -1) + 1
+      : 0;
     reset({
       titleEn: "",
       titleAr: "",
       descriptionEn: "",
       descriptionAr: "",
       details: [{ en: "", ar: "" }],
+      displayOrder: nextDisplayOrder,
       status: true,
     });
     setModalOpen(true);
@@ -101,6 +106,7 @@ export const AdminServicesPage = () => {
       descriptionEn: service.descriptionEn,
       descriptionAr: service.descriptionAr,
       details: detailsForForm(service),
+      displayOrder: service.displayOrder,
       status: service.status,
     });
     setModalOpen(true);
@@ -132,6 +138,7 @@ export const AdminServicesPage = () => {
   const columns: Column<Service>[] = [
     { header: t("admin.table.title"), key: "titleEn", render: (row) => row.titleEn },
     { header: t("admin.table.titleAr"), key: "titleAr", render: (row) => row.titleAr },
+    { header: t("admin.form.displayOrder"), key: "displayOrder", render: (row) => row.displayOrder },
     {
       header: t("common.status"),
       key: "status",
@@ -165,6 +172,7 @@ export const AdminServicesPage = () => {
               descriptionAr: values.descriptionAr,
               detailsEn: values.details.map((detail) => detail.en.trim()).join("\n"),
               detailsAr: values.details.map((detail) => detail.ar.trim()).join("\n"),
+              displayOrder: values.displayOrder,
               status: values.status,
               imageId,
             } as ServicePayload)
@@ -226,6 +234,15 @@ export const AdminServicesPage = () => {
               </div>
             ))}
           </div>
+          <Input
+            type="number"
+            min={0}
+            step={1}
+            label={t("admin.form.displayOrder")}
+            hint={t("admin.form.displayOrderHint")}
+            error={errors.displayOrder?.message}
+            {...register("displayOrder", { valueAsNumber: true })}
+          />
           <ImagePicker value={imageId} onChange={setImageId} />
           <Checkbox label={t("admin.form.status")} {...register("status")} />
 

@@ -49,7 +49,7 @@ export const ProjectDetailPage = () => {
   }
   if (!project) {
     return (
-      <Section className="bg-surface pt-32 text-center sm:pt-40">
+      <Section fullBleed className="bg-surface pt-32 text-center sm:pt-40" contentClassName="max-w-4xl">
         <p className="text-on-surface-variant">{t("projects.detailNotFound")}</p>
         <Link to="/projects" className="mt-4 inline-block text-green-600 transition-colors hover:text-green-700 hover:underline">
           {t("common.back")}
@@ -63,7 +63,7 @@ export const ProjectDetailPage = () => {
   const image = assetUrl(project.image?.url);
 
   return (
-    <Section className="bg-surface max-w-4xl pt-32 sm:pt-40">
+    <Section fullBleed className="bg-surface pt-32 sm:pt-40" contentClassName="max-w-4xl">
       <FadeIn>
         <Link
           to="/projects"
@@ -78,10 +78,10 @@ export const ProjectDetailPage = () => {
             src={image}
             alt={title}
             loading="eager"
-            className="premium-panel mt-6 h-80 w-full rounded-3xl object-cover"
+            className="editorial-card mt-6 h-80 w-full rounded-2xl object-cover"
           />
         ) : (
-          <div className="mt-6 flex h-80 w-full items-center justify-center rounded-3xl bg-space-900">
+          <div className="mt-6 flex h-80 w-full items-center justify-center rounded-2xl bg-space-900">
             <FolderKanban size={56} className="text-fawn-400" />
           </div>
         )}

@@ -8,56 +8,64 @@ const OFFICIAL_SERVICES = Object.freeze([
         titleEn: "Accounting Services",
         titleAr: "الخدمات المحاسبية",
         descriptionEn: "Online accounting, bookkeeping, monthly closing, bank reconciliation, and financial statements.",
-        descriptionAr: "المحاسبة الإلكترونية، ومسك الدفاتر، والإغلاق المالي الشهري، والتسوية البنكية، والقوائم المالية."
+        descriptionAr: "المحاسبة الإلكترونية، ومسك الدفاتر، والإغلاق المالي الشهري، والتسوية البنكية، والقوائم المالية.",
+        displayOrder: 0
     },
     {
         id: 1002,
         titleEn: "Tax Compliance & Advisory",
         titleAr: "الامتثال والاستشارات الضريبية",
         descriptionEn: "Income tax, sales tax (VAT), tax planning, clearance certificates, and advisory support.",
-        descriptionAr: "ضريبة الدخل، وضريبة المبيعات (القيمة المضافة)، والتخطيط الضريبي، وشهادات المخالصة، والدعم الاستشاري."
+        descriptionAr: "ضريبة الدخل، وضريبة المبيعات (القيمة المضافة)، والتخطيط الضريبي، وشهادات المخالصة، والدعم الاستشاري.",
+        displayOrder: 1
     },
     {
         id: 1003,
         titleEn: "Virtual CFO Services",
         titleAr: "خدمات المدير المالي الافتراضي",
         descriptionEn: "Budgeting, financial planning, cash flow management, executive reporting, and KPI dashboards.",
-        descriptionAr: "إعداد الموازنات، والتخطيط المالي، وإدارة التدفقات النقدية، والتقارير التنفيذية، ولوحات مؤشرات الأداء الرئيسية."
+        descriptionAr: "إعداد الموازنات، والتخطيط المالي، وإدارة التدفقات النقدية، والتقارير التنفيذية، ولوحات مؤشرات الأداء الرئيسية.",
+        displayOrder: 2
     },
     {
         id: 1004,
         titleEn: "Payroll Management",
         titleAr: "إدارة الرواتب",
         descriptionEn: "Payroll processing, social security calculations, reporting, and labour law compliance.",
-        descriptionAr: "معالجة الرواتب، وحسابات الضمان الاجتماعي، وإعداد التقارير، والامتثال لقانون العمل."
+        descriptionAr: "معالجة الرواتب، وحسابات الضمان الاجتماعي، وإعداد التقارير، والامتثال لقانون العمل.",
+        displayOrder: 3
     },
     {
         id: 1005,
         titleEn: "Financial Systems Design",
         titleAr: "تصميم الأنظمة المالية",
         descriptionEn: "System design, chart of accounts, process automation, policies, and system implementation.",
-        descriptionAr: "تصميم الأنظمة، ودليل الحسابات، وأتمتة العمليات، والسياسات، وتنفيذ الأنظمة."
+        descriptionAr: "تصميم الأنظمة، ودليل الحسابات، وأتمتة العمليات، والسياسات، وتنفيذ الأنظمة.",
+        displayOrder: 4
     },
     {
         id: 1006,
         titleEn: "Business Advisory",
         titleAr: "استشارات الأعمال",
         descriptionEn: "Restructuring, cost analysis, pricing strategy, internal controls, SOPs, and efficiency gains.",
-        descriptionAr: "إعادة الهيكلة، وتحليل التكاليف، واستراتيجية التسعير، والضوابط الداخلية، وإجراءات التشغيل القياسية، وتحسين الكفاءة."
+        descriptionAr: "إعادة الهيكلة، وتحليل التكاليف، واستراتيجية التسعير، والضوابط الداخلية، وإجراءات التشغيل القياسية، وتحسين الكفاءة.",
+        displayOrder: 5
     },
     {
         id: 1007,
         titleEn: "Dashboards & Reporting",
         titleAr: "لوحات المعلومات والتقارير",
         descriptionEn: "Financial dashboards, KPIs, management reporting, performance analysis, and decision support.",
-        descriptionAr: "لوحات المعلومات المالية، ومؤشرات الأداء الرئيسية، والتقارير الإدارية، وتحليل الأداء، ودعم القرار."
+        descriptionAr: "لوحات المعلومات المالية، ومؤشرات الأداء الرئيسية، والتقارير الإدارية، وتحليل الأداء، ودعم القرار.",
+        displayOrder: 6
     },
     {
         id: 1008,
         titleEn: "AI-Powered Finance",
         titleAr: "الحلول المالية المدعومة بالذكاء الاصطناعي",
         descriptionEn: "Process automation, AI-driven reporting, digital transformation, and cloud-based solutions.",
-        descriptionAr: "أتمتة العمليات، والتقارير المدعومة بالذكاء الاصطناعي، والتحول الرقمي، والحلول السحابية."
+        descriptionAr: "أتمتة العمليات، والتقارير المدعومة بالذكاء الاصطناعي، والتحول الرقمي، والحلول السحابية.",
+        displayOrder: 7
     }
 ]);
 
@@ -128,7 +136,7 @@ const toServiceData = (service, includeId = false) => {
         descriptionAr: service.descriptionAr,
         status: true
     };
-    return includeId ? { id: service.id, ...data } : data;
+    return includeId ? { id: service.id, displayOrder: service.displayOrder, ...data } : data;
 };
 
 async function seedOfficialServices() {

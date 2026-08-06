@@ -28,7 +28,7 @@ export const NewsPage = () => {
     <div>
       <HeroBanner image={placeholders.newsHero} eyebrow={t("home.news.eyebrow")} title={t("news.title")} subtitle={t("news.subtitle")} />
 
-      <Section className="bg-surface">
+      <Section fullBleed className="bg-surface">
         {isLoading && <LoadingState />}
         {isError && <ErrorState onRetry={() => refetch()} />}
         {!isLoading && !isError && (!data || data.length === 0) && <EmptyState />}
@@ -37,7 +37,7 @@ export const NewsPage = () => {
           <FadeIn>
             <Link
               to={`/news/${featured.id}`}
-              className="premium-card group grid grid-cols-1 overflow-hidden rounded-3xl bg-surface-container-lowest lg:grid-cols-2"
+              className="editorial-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-2"
             >
               <div className="relative h-64 w-full overflow-hidden bg-space-900 lg:h-full">
                 {assetUrl(featured.image?.url) ? (
@@ -80,7 +80,7 @@ export const NewsPage = () => {
       </Section>
 
       {!isLoading && !isError && rest.length > 0 && (
-        <Section className="bg-surface-container-low">
+        <Section fullBleed className="bg-surface-container-low">
           <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((item) => (
               <NewsCard key={item.id} news={item} />
@@ -90,7 +90,7 @@ export const NewsPage = () => {
       )}
 
       {isLoading && (
-        <Section className="bg-surface-container-low">
+        <Section fullBleed className="bg-surface-container-low">
           <SkeletonGrid count={3} />
         </Section>
       )}

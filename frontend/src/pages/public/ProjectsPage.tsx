@@ -65,7 +65,7 @@ export const ProjectsPage = () => {
         </Link>
       </HeroBanner>
 
-      <Section className="bg-surface text-center">
+      <Section fullBleed className="bg-surface text-center">
         <FadeIn className="mx-auto max-w-2xl">
           <h2 className="text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
             {t("projects.intro.title")}
@@ -74,7 +74,7 @@ export const ProjectsPage = () => {
         </FadeIn>
       </Section>
 
-      <Section className="bg-surface-container-low">
+      <Section fullBleed className="bg-surface-container-low">
         {categories && categories.length > 0 && (
           <div className="mb-10 flex flex-wrap justify-center gap-2">
             <button
@@ -127,7 +127,7 @@ export const ProjectsPage = () => {
         )}
       </Section>
 
-      <StatisticsSection />
+      <StatisticsSection tone="dark" />
 
       <CTASection
         image={placeholders.cta}

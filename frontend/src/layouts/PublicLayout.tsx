@@ -15,7 +15,7 @@ export const PublicLayout = () => {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-space-50">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <main className="flex-1">
         <Suspense

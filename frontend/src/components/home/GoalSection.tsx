@@ -11,9 +11,9 @@ export const GoalSection = () => {
   const { t } = useTranslation();
 
   return (
-    <Section className="bg-surface">
+    <Section fullBleed className="bg-surface-container-low">
       <FadeIn>
-        <div className="premium-panel group grid grid-cols-1 overflow-hidden rounded-3xl bg-surface-container-lowest lg:grid-cols-2">
+        <div className="editorial-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-2">
           <div className="flex flex-col justify-center p-8 sm:p-12">
             <EyebrowPill>{t("home.goal.badge")}</EyebrowPill>
             <EmphasisHeading

@@ -8,6 +8,7 @@ export const createServiceSchema = z.object({
     detailsEn: z.string().max(10000).nullable().optional(),
     detailsAr: z.string().max(10000).nullable().optional(),
     imageId: z.number().int().positive().nullable().optional(),
+    displayOrder: z.number().int().min(0).optional(),
     status: z.boolean().optional()
 });
 

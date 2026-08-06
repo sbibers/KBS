@@ -76,11 +76,14 @@ model Service {
   detailsEn     String?
   detailsAr     String?
   imageId       Int?
+  displayOrder  Int      @default(0)
   status        Boolean  @default(true)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
   image Image? @relation(fields: [imageId], references: [id])
+
+  @@index([displayOrder])
 }
 
 // ======================

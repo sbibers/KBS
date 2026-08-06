@@ -10,9 +10,11 @@ export const getServices = async (
 
     return await prisma.service.findMany({
         where: includeInactive ? {} : { status: true },
-        orderBy: {
-            createdAt: "desc"
-        },
+        orderBy: [
+            { displayOrder: "asc" },
+            { createdAt: "desc" },
+            { id: "desc" }
+        ],
         include: {
             image: true
         }
@@ -51,8 +53,14 @@ export const createService = async (
     adminId: number
 ) => {
 
+    const displayOrder = data.displayOrder ??
+        ((await prisma.service.aggregate({ _max: { displayOrder: true } }))._max.displayOrder ?? -1) + 1;
+
     const service = await prisma.service.create({
-        data
+        data: {
+            ...data,
+            displayOrder
+        }
     });
 
     await createAuditLog(adminId, "CREATE", "SERVICE", service.id);

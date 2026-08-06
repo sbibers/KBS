@@ -17,6 +17,7 @@ export interface Service {
   detailsEn?: string | null;
   detailsAr?: string | null;
   imageId: number | null;
+  displayOrder: number;
   image?: ImageRecord | null;
   status: boolean;
   createdAt: string;

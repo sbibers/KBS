@@ -82,7 +82,7 @@ export const ApplicationFormPage = () => {
 
   if (!job) {
     return (
-      <Section className="bg-surface pt-32 text-center sm:pt-40">
+      <Section fullBleed className="bg-surface pt-32 text-center sm:pt-40" contentClassName="max-w-2xl">
         <p className="text-on-surface-variant">{t("careers.title")}</p>
         <Link to="/careers" className="mt-4 inline-block text-green-600 transition-colors hover:text-green-700 hover:underline">
           {t("common.back")}
@@ -92,7 +92,7 @@ export const ApplicationFormPage = () => {
   }
 
   return (
-    <Section className="bg-surface max-w-2xl pt-32 sm:pt-40">
+    <Section fullBleed className="bg-surface pt-32 sm:pt-40" contentClassName="max-w-2xl">
       <FadeIn>
         <Link
           to="/careers"
@@ -105,7 +105,7 @@ export const ApplicationFormPage = () => {
         <h1 className="mt-6 text-3xl font-extrabold text-on-surface">{t("application.title", { job: title })}</h1>
 
         {submitted ? (
-          <div className="premium-panel mt-10 flex flex-col items-center gap-4 rounded-3xl border border-green-100 bg-green-50 py-16 text-center">
+          <div className="editorial-card mt-10 flex flex-col items-center gap-4 rounded-2xl border-green-100 bg-green-50 py-16 text-center">
             <CheckCircle2 size={44} className="text-green-600" />
             <p className="max-w-sm text-on-surface-variant">{t("application.success")}</p>
             <Button variant="outline" size="sm" onClick={() => navigate("/careers")}>
@@ -115,7 +115,7 @@ export const ApplicationFormPage = () => {
         ) : (
           <form
             onSubmit={handleSubmit((values) => mutation.mutate(values))}
-            className="premium-panel mt-8 flex flex-col gap-5 rounded-3xl bg-surface-container-lowest p-6 sm:p-8"
+            className="editorial-card mt-8 flex flex-col gap-5 rounded-2xl p-6 sm:p-8"
           >
             <Input label={t("application.fullName")} error={errors.fullName?.message} {...register("fullName")} />
             <Input

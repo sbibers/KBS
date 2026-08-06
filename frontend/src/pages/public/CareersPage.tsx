@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { MapPin, Clock, ArrowRight, ArrowLeft, Briefcase, ShieldCheck, BadgeCheck, Lightbulb, Handshake, Target } from "lucide-react";
 import { jobsApi } from "@/api/jobs.api";
 import { Section, EyebrowPill } from "@/components/ui/Section";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { HeroBanner } from "@/components/shared/HeroBanner";
 import { CTASection } from "@/components/shared/CTASection";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
@@ -45,34 +46,65 @@ export const CareersPage = () => {
         </div>
       </HeroBanner>
 
-      <Section className="bg-surface">
-        <FadeIn className="mx-auto max-w-2xl text-center">
-          <span className="inline-block">
-            <EyebrowPill>{t("careers.why.badge")}</EyebrowPill>
-          </span>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
-            {t("careers.why.titleBefore")}
-            <span className="font-light italic text-green-600">{t("careers.why.titleEmphasis")}</span>
-            {t("careers.why.titleAfter")}
-          </h2>
-        </FadeIn>
-
-        <StaggerGroup className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {whyValues.map((value) => (
-            <StaggerChild key={value.key} className="group text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-fawn-100 text-fawn-600 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none">
-                <value.icon size={22} />
-              </div>
-              <p className="mt-4 text-lg font-bold text-on-surface">{t(`careers.why.values.${value.key}.title`)}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-on-surface-variant">
-                {t(`careers.why.values.${value.key}.description`)}
-              </p>
-            </StaggerChild>
-          ))}
-        </StaggerGroup>
+      <Section fullBleed className="bg-surface">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end lg:gap-20">
+          <FadeIn>
+            <SectionLabel>{t("careers.intro.badge")}</SectionLabel>
+            <EmphasisHeading
+              className="mt-5 max-w-xl text-3xl leading-tight sm:text-5xl"
+              before={t("careers.intro.titleBefore")}
+              emphasis={t("careers.intro.titleEmphasis")}
+              after={t("careers.intro.titleAfter")}
+            />
+          </FadeIn>
+          <FadeIn delay={0.08} className="border-s-2 border-green-500 ps-6 sm:ps-8">
+            <p className="text-lg leading-8 text-on-surface-variant">{t("careers.intro.body")}</p>
+            <p className="mt-5 font-semibold leading-7 text-on-surface">{t("careers.intro.note")}</p>
+          </FadeIn>
+        </div>
       </Section>
 
-      <Section id="openings" className="bg-surface-container-low max-w-4xl">
+      <Section fullBleed className="bg-space-950">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+          <FadeIn className="lg:sticky lg:top-28 lg:self-start">
+            <SectionLabel light>{t("careers.why.badge")}</SectionLabel>
+            <EmphasisHeading
+              light
+              className="mt-5 max-w-xl text-3xl leading-tight sm:text-5xl"
+              before={t("careers.why.titleBefore")}
+              emphasis={t("careers.why.titleEmphasis")}
+              after={t("careers.why.titleAfter")}
+            />
+          </FadeIn>
+
+          <StaggerGroup className="border-t border-white/15">
+            {whyValues.map((value, index) => (
+              <StaggerChild key={value.key}>
+                <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:gap-6">
+                  <span className="pt-0.5 text-sm font-bold tracking-[0.16em] text-green-400">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-bold text-white sm:text-xl">
+                      {t(`careers.why.values.${value.key}.title`)}
+                    </h3>
+                    <p className="mt-2 max-w-xl leading-7 text-white/60">
+                      {t(`careers.why.values.${value.key}.description`)}
+                    </p>
+                  </div>
+                  <value.icon
+                    size={23}
+                    strokeWidth={1.5}
+                    className="hidden text-white/35 transition-colors duration-300 group-hover:text-green-400 sm:block"
+                  />
+                </article>
+              </StaggerChild>
+            ))}
+          </StaggerGroup>
+        </div>
+      </Section>
+
+      <Section fullBleed id="openings" className="bg-surface-container-low" contentClassName="max-w-4xl">
         <FadeIn className="mx-auto mb-12 max-w-2xl text-center">
           <span className="inline-block">
             <EyebrowPill>{t("careers.openings.badge")}</EyebrowPill>
@@ -95,7 +127,7 @@ export const CareersPage = () => {
               const description = pick(job.descriptionEn, job.descriptionAr, i18n.language);
               return (
                 <StaggerChild key={job.id}>
-                  <div className="premium-card rounded-3xl bg-surface-container-lowest p-6 sm:p-8">
+                  <div className="editorial-card rounded-2xl p-6 sm:p-8">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
@@ -133,9 +165,9 @@ export const CareersPage = () => {
         )}
       </Section>
 
-      <Section className="bg-surface">
+      <Section fullBleed className="bg-surface">
         <FadeIn>
-          <div className="premium-panel group grid grid-cols-1 overflow-hidden rounded-3xl bg-surface-container-lowest lg:grid-cols-2">
+          <div className="editorial-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-2">
             <div className="min-h-72">
               <MediaImage
                 src={placeholders.careersCulture}

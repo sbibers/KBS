@@ -48,7 +48,7 @@ export const ServiceDetailPage = () => {
   if (isError) return <div className="pt-32 sm:pt-40"><ErrorState onRetry={() => refetch()} /></div>;
   if (!service) {
     return (
-      <Section className="bg-surface pt-32 text-center sm:pt-40">
+      <Section fullBleed className="bg-surface pt-32 text-center sm:pt-40" contentClassName="max-w-4xl">
         <p className="text-on-surface-variant">{t("services.detailNotFound")}</p>
         <Link to="/services" className="mt-4 inline-block text-green-600 transition-colors hover:text-green-700 hover:underline">
           {t("common.back")}
@@ -63,7 +63,7 @@ export const ServiceDetailPage = () => {
   const serviceDetails = getServiceDetails(service, i18n.language);
 
   return (
-    <Section className="bg-surface max-w-4xl pt-32 sm:pt-40">
+    <Section fullBleed className="bg-surface pt-32 sm:pt-40" contentClassName="max-w-4xl">
       <FadeIn>
         <Link
           to="/services"
@@ -78,10 +78,10 @@ export const ServiceDetailPage = () => {
             src={image}
             alt={title}
             loading="eager"
-            className="premium-panel mt-6 h-72 w-full rounded-3xl object-cover"
+            className="editorial-card mt-6 h-72 w-full rounded-2xl object-cover"
           />
         ) : (
-          <div className="mt-6 flex h-72 w-full items-center justify-center rounded-3xl bg-space-900">
+          <div className="mt-6 flex h-72 w-full items-center justify-center rounded-2xl bg-space-900">
             <Icon size={56} className="text-green-400" />
           </div>
         )}

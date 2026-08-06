@@ -23,21 +23,27 @@
   --color-fawn-100: #f6ecd8;
   --color-fawn-50: #faf5ea;
 
+  /* Editorial neutrals used to create depth without relying on white. */
+  --color-stone-100: #e8e1d7;
+  --color-stone-50: #f2ede6;
+  --color-sage-100: #dfe7d8;
+  --color-sage-50: #ebf0e6;
+
   --shadow-premium: 0 20px 60px -20px rgba(42, 36, 75, 0.35);
   --shadow-premium-sm: 0 8px 30px -12px rgba(42, 36, 75, 0.25);
   --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
 
   /* Surface tokens (Stitch "Elite Sovereign Financial" system) -- used by
      the redesigned Home page sections for the off-white/tonal-layer look. */
-  --color-surface: #fdf8fc;
+  --color-surface: #f6f2ed;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f7f2f6;
-  --color-surface-container: #f1ecf1;
-  --color-surface-container-high: #ebe7eb;
+  --color-surface-container-low: #eee9e3;
+  --color-surface-container: #e7e1da;
+  --color-surface-container-high: #ded7cf;
   --color-on-surface: #1c1b1e;
   --color-on-surface-variant: #48464e;
   --color-outline: #79767f;
-  --color-outline-variant: #c9c5cf;
+  --color-outline-variant: #c7c0b7;
 }
 
 * {
@@ -110,6 +116,27 @@ body {
   outline-offset: 3px;
 }
 
+.editorial-card {
+  border: 1px solid rgba(42, 36, 75, 0.1);
+  background: var(--color-surface-container-lowest);
+  box-shadow: 0 14px 40px -32px rgba(22, 19, 43, 0.55);
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.editorial-card:focus-visible,
+.editorial-card:focus-within {
+  outline: 2px solid rgba(128, 185, 65, 0.7);
+  outline-offset: 3px;
+}
+
+.editorial-card-dark {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: 0 18px 44px -32px rgba(0, 0, 0, 0.8);
+}
+
 .ambient-orb {
   animation: ambient-float 18s ease-in-out infinite;
   will-change: transform;
@@ -134,6 +161,16 @@ body {
   .premium-card:hover {
     transform: translate3d(0, -4px, 0) scale(1.004);
     box-shadow: inset 0 0 0 1px rgba(42, 36, 75, 0.08), var(--shadow-premium-sm);
+  }
+
+  .editorial-card:hover {
+    border-color: rgba(95, 143, 44, 0.32);
+    box-shadow: 0 18px 44px -30px rgba(22, 19, 43, 0.45);
+  }
+
+  .editorial-card-dark:hover {
+    border-color: rgba(155, 203, 99, 0.38);
+    box-shadow: 0 20px 46px -30px rgba(0, 0, 0, 0.85);
   }
 }
 
