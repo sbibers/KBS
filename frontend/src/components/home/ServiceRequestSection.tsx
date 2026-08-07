@@ -12,7 +12,7 @@ import { FadeIn } from "@/components/animation/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/Field";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
-import { EyebrowPill, Section } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { officialServices } from "@/content/officialContent";
 import { useToast } from "@/context/ToastContext";
 import { pick } from "@/utils/localized";
@@ -78,7 +78,6 @@ export const ServiceRequestSection = ({ sectionClassName = "bg-surface" }: Servi
     <Section fullBleed className={sectionClassName}>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:items-start">
         <FadeIn className="lg:col-span-2">
-          <EyebrowPill>{t("home.request.badge")}</EyebrowPill>
           <EmphasisHeading
             className="mt-4 text-3xl sm:text-5xl"
             before={t("home.request.titleBefore")}

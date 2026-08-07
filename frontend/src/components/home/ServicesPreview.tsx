@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { servicesApi } from "@/api/services.api";
-import { Section, EyebrowPill } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { FadeIn, StaggerGroup, StaggerChild } from "@/components/animation/FadeIn";
 import { SkeletonGrid, ErrorState, EmptyState } from "@/components/ui/States";
 import { MediaImage } from "@/components/ui/MediaImage";
@@ -27,7 +27,6 @@ export const ServicesPreview = () => {
     <Section fullBleed className="bg-surface">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <FadeIn>
-          <EyebrowPill>{t("home.services.badge")}</EyebrowPill>
           <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
             {t("home.services.title", { count: serviceCount })}
           </h2>

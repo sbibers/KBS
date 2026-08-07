@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projectsApi } from "@/api/projects.api";
 import { assetUrl } from "@/api/axios";
-import { Section, EyebrowPill } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { LoadingState } from "@/components/ui/States";
@@ -25,7 +25,6 @@ export const CaseStudiesSection = () => {
   return (
     <Section fullBleed className="bg-surface-container-low">
       <FadeIn>
-        <EyebrowPill>{t("home.caseStudies.badge")}</EyebrowPill>
         <EmphasisHeading
           className="mt-4 text-3xl sm:text-5xl"
           before={t("home.caseStudies.titleBefore")}

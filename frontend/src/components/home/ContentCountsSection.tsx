@@ -4,7 +4,7 @@ import { jobsApi } from "@/api/jobs.api";
 import { newsApi } from "@/api/news.api";
 import { projectsApi } from "@/api/projects.api";
 import { servicesApi } from "@/api/services.api";
-import { Section, EyebrowPill } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { FadeIn, StaggerChild, StaggerGroup } from "@/components/animation/FadeIn";
 import { Counter } from "@/components/animation/Counter";
@@ -30,7 +30,6 @@ export const ContentCountsSection = () => {
   return (
     <Section fullBleed className="bg-surface-container-low">
       <FadeIn>
-        <EyebrowPill>{t("home.contentCounts.badge")}</EyebrowPill>
         <EmphasisHeading
           className="mt-4 max-w-3xl text-3xl sm:text-5xl"
           before={t("home.contentCounts.titleBefore")}

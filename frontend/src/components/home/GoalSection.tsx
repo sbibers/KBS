@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
-import { Section, EyebrowPill } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { MediaImage } from "@/components/ui/MediaImage";
@@ -23,7 +23,6 @@ export const GoalSection = () => {
           <div className="absolute inset-0 bg-space-950/20" />
           <div className="relative mx-auto flex w-full max-w-7xl px-5 sm:px-8">
             <div className="editorial-card max-w-xl rounded-2xl bg-white/95 p-8 backdrop-blur-sm sm:p-12">
-              <EyebrowPill>{t("home.goal.badge")}</EyebrowPill>
               <EmphasisHeading
                 className="mt-4 text-3xl sm:text-4xl"
                 before={t("home.goal.titleBefore")}

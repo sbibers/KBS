@@ -1,13 +1,11 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { EyebrowPill } from "@/components/ui/Section";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { premiumEase } from "@/components/animation/motionPresets";
 import { cn } from "@/utils/cn";
 
 interface HeroBannerProps {
   image: string;
-  eyebrow?: string;
   title: string;
   subtitle?: string;
   children?: ReactNode;
@@ -21,7 +19,6 @@ interface HeroBannerProps {
  */
 export const HeroBanner = ({
   image,
-  eyebrow,
   title,
   subtitle,
   children,
@@ -56,11 +53,6 @@ export const HeroBanner = ({
           transition={reduceMotion ? { duration: 0 } : { duration: 0.75, ease: premiumEase }}
           className={cn("max-w-2xl", isCenter && "mx-auto")}
         >
-          {eyebrow && (
-            <span className="inline-block">
-              <EyebrowPill light>{eyebrow}</EyebrowPill>
-            </span>
-          )}
           <h1 className="mt-4 text-balance text-4xl font-extrabold leading-tight text-white sm:text-5xl">
             {title}
           </h1>

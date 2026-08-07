@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { statisticsApi } from "@/api/statistics.api";
-import { Section, EyebrowPill } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { FadeIn, StaggerGroup, StaggerChild } from "@/components/animation/FadeIn";
@@ -39,11 +39,7 @@ export const StatisticsSection = ({
   return (
     <Section fullBleed className={className ?? (dark ? "bg-space-950" : "bg-surface")}>
       <FadeIn>
-        {dark ? (
-          <SectionLabel light>{badge ?? t("home.stats.badge")}</SectionLabel>
-        ) : (
-          <EyebrowPill>{badge ?? t("home.stats.badge")}</EyebrowPill>
-        )}
+        {dark && <SectionLabel light>{badge ?? t("home.stats.badge")}</SectionLabel>}
         <EmphasisHeading
           light={dark}
           className="mt-5 max-w-3xl text-3xl sm:text-5xl"

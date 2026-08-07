@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { MapPin, Clock, ArrowRight, ArrowLeft, Briefcase, ShieldCheck, BadgeCheck, Lightbulb, Handshake, Target } from "lucide-react";
 import { jobsApi } from "@/api/jobs.api";
-import { Section, EyebrowPill } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { HeroBanner } from "@/components/shared/HeroBanner";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
@@ -105,9 +105,6 @@ export const CareersPage = () => {
 
       <Section fullBleed id="openings" className="bg-surface-container-low" contentClassName="max-w-4xl">
         <FadeIn className="mx-auto mb-12 max-w-2xl text-center">
-          <span className="inline-block">
-            <EyebrowPill>{t("careers.openings.badge")}</EyebrowPill>
-          </span>
           <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
             {t("careers.openings.title")}
           </h2>
@@ -176,7 +173,6 @@ export const CareersPage = () => {
             <div className="absolute inset-0 bg-space-950/70 lg:bg-transparent lg:bg-linear-to-r lg:from-space-950/95 lg:via-space-950/75 lg:to-space-950/10" />
             <div className="relative mx-auto flex w-full max-w-7xl px-5 sm:px-8">
               <div className="max-w-2xl py-20 sm:py-24">
-                <EyebrowPill light>{t("careers.culture.badge")}</EyebrowPill>
                 <EmphasisHeading
                   light
                   className="mt-5 text-3xl sm:text-5xl"
