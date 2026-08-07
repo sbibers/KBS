@@ -136,7 +136,7 @@
     },
     "services": {
       "badge": "Our Solutions & Services",
-      "title": "Eight service lines, one integrated practice",
+      "title": "{{count}} service lines, one integrated practice",
       "subtitle": "From day-to-day bookkeeping to AI-enabled financial transformation, our services are designed to work together — so your finance function stays accurate, compliant, and decision-ready.",
       "viewAll": "Our Solutions & Services",
       "learnMore": "Service Detail",
@@ -232,7 +232,7 @@
     "subtitle": "From day-to-day bookkeeping to AI-enabled financial transformation, our services are designed to work together — so your finance function stays accurate, compliant, and decision-ready.",
     "detailNotFound": "Service not found",
     "intro": {
-      "title": "Eight service lines, one integrated practice",
+      "title": "{{count}} service lines, one integrated practice",
       "body": "From day-to-day bookkeeping to AI-enabled financial transformation, our services are designed to work together — so your finance function stays accurate, compliant, and decision-ready."
     },
     "industries": {

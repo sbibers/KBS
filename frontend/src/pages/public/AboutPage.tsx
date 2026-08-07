@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { aboutApi } from "@/api/about.api";
 import { assetUrl } from "@/api/axios";
+import { settingsApi } from "@/api/settings.api";
 import { FadeIn, StaggerChild, StaggerGroup } from "@/components/animation/FadeIn";
 import { HeroBanner } from "@/components/shared/HeroBanner";
 import { MediaImage } from "@/components/ui/MediaImage";
@@ -58,6 +59,25 @@ export const AboutPage = () => {
     queryKey: ["about"],
     queryFn: aboutApi.get,
   });
+  const { data: settings } = useQuery({ queryKey: ["settings"], queryFn: settingsApi.get });
+
+  // Preserve the official profile if Settings has not been initialized yet.
+  const email = settings?.email || officialContact.email;
+  const phone = settings?.phone || officialContact.phone;
+  const socials: Record<SocialNetwork, { label: string; href: string }> = {
+    instagram: {
+      label: officialContact.socials.instagram.label,
+      href: settings?.instagram || officialContact.socials.instagram.href,
+    },
+    linkedin: {
+      label: officialContact.socials.linkedin.label,
+      href: settings?.linkedin || officialContact.socials.linkedin.href,
+    },
+    facebook: {
+      label: officialContact.socials.facebook.label,
+      href: settings?.facebook || officialContact.socials.facebook.href,
+    },
+  };
 
   return (
     <div>
@@ -228,20 +248,20 @@ export const AboutPage = () => {
                   <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.website")}</p><p className="mt-1 font-semibold text-on-surface">{officialContact.website}</p></div>
                 </div>
               </a>
-              <a href={`mailto:${officialContact.email}`}>
+              <a href={`mailto:${email}`}>
                 <div className="editorial-card flex h-full items-center gap-4 rounded-2xl p-5">
                   <Mail className="text-green-600" />
-                  <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.email")}</p><p className="mt-1 font-semibold text-on-surface">{officialContact.email}</p></div>
+                  <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.email")}</p><p className="mt-1 font-semibold text-on-surface">{email}</p></div>
                 </div>
               </a>
-              <a href={`tel:${officialContact.phone.replace(/\s/g, "")}`}>
+              <a href={`tel:${phone.replace(/\s/g, "")}`}>
                 <div className="editorial-card flex h-full items-center gap-4 rounded-2xl p-5">
                   <Phone className="text-green-600" />
-                  <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.phone")}</p><p className="mt-1 font-semibold text-on-surface" dir="ltr">{officialContact.phone}</p></div>
+                  <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.phone")}</p><p className="mt-1 font-semibold text-on-surface" dir="ltr">{phone}</p></div>
                 </div>
               </a>
               {(["instagram", "linkedin", "facebook"] as const).map((network) => {
-                const social = officialContact.socials[network];
+                const social = socials[network];
                 return (
                   <a key={network} href={social.href} target="_blank" rel="noreferrer">
                     <div className="editorial-card flex h-full items-center gap-4 rounded-2xl p-5">

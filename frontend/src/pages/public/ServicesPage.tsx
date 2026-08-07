@@ -37,6 +37,7 @@ export const ServicesPage = () => {
     queryFn: servicesApi.list,
   });
   const services = data && data.length > 0 ? data : data ? officialServices : [];
+  const serviceCount = data && data.length > 0 ? data.length : officialServices.length;
 
   return (
     <div>
@@ -56,7 +57,7 @@ export const ServicesPage = () => {
       <Section fullBleed className="bg-surface text-center">
         <FadeIn className="mx-auto max-w-2xl">
           <h2 className="text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
-            {t("services.intro.title")}
+            {t("services.intro.title", { count: serviceCount })}
           </h2>
           <p className="mt-4 leading-relaxed text-on-surface-variant">{t("services.intro.body")}</p>
         </FadeIn>

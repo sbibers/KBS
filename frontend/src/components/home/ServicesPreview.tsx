@@ -21,6 +21,7 @@ export const ServicesPreview = () => {
   });
 
   const services = (data && data.length > 0 ? data : data ? officialServices : []).slice(0, 4);
+  const serviceCount = data && data.length > 0 ? data.length : officialServices.length;
 
   return (
     <Section fullBleed className="bg-surface">
@@ -28,7 +29,7 @@ export const ServicesPreview = () => {
         <FadeIn>
           <EyebrowPill>{t("home.services.badge")}</EyebrowPill>
           <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
-            {t("home.services.title")}
+            {t("home.services.title", { count: serviceCount })}
           </h2>
         </FadeIn>
         {services.length > 0 && (
