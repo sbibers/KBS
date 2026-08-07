@@ -2,7 +2,6 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { FolderKanban } from "lucide-react";
 import { projectsApi } from "@/api/projects.api";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
@@ -69,7 +68,6 @@ export const ProjectDetailPage = () => {
         eyebrow={t("nav.projects")}
         backTo="/projects"
         backLabel={t("common.back")}
-        fallback={<FolderKanban size={72} className="text-fawn-400" />}
         meta={category ? <Badge tone="gold">{category}</Badge> : undefined}
       />
 

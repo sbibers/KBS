@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { Lightbulb, LineChart, Rocket, Search, Settings, ClipboardCheck } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
@@ -8,12 +7,12 @@ import { MediaImage } from "@/components/ui/MediaImage";
 import { placeholders } from "@/utils/placeholders";
 
 const steps = [
-  { key: "understand", icon: Lightbulb },
-  { key: "assess", icon: Search },
-  { key: "design", icon: ClipboardCheck },
-  { key: "implement", icon: Settings },
-  { key: "monitor", icon: LineChart },
-  { key: "improve", icon: Rocket },
+  { key: "understand" },
+  { key: "assess" },
+  { key: "design" },
+  { key: "implement" },
+  { key: "monitor" },
+  { key: "improve" },
 ] as const;
 
 export const ApproachSection = () => {
@@ -44,7 +43,7 @@ export const ApproachSection = () => {
         <StaggerGroup className="ms-auto flex max-w-3xl flex-col gap-3">
           {steps.map((step, index) => (
             <StaggerChild key={step.key}>
-              <article className="editorial-card editorial-card-dark group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 rounded-2xl p-6 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:gap-6">
+              <article className="editorial-card editorial-card-dark group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 rounded-2xl p-6 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6">
                 <span className="pt-0.5 text-sm font-bold tracking-[0.16em] text-green-400">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -56,11 +55,6 @@ export const ApproachSection = () => {
                     {t(`home.approach.steps.${step.key}.description`)}
                   </p>
                 </div>
-                <step.icon
-                  size={22}
-                  strokeWidth={1.6}
-                  className="hidden text-white/35 transition-colors duration-300 group-hover:text-green-400 sm:block"
-                />
               </article>
             </StaggerChild>
           ))}

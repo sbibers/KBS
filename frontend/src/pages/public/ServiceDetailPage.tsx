@@ -2,7 +2,6 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { pickServiceIcon } from "@/utils/serviceIcon";
 import { servicesApi } from "@/api/services.api";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
@@ -56,7 +55,6 @@ export const ServiceDetailPage = () => {
 
   const description = pick(service.descriptionEn, service.descriptionAr, i18n.language);
   const image = resolveServiceImage(service);
-  const Icon = pickServiceIcon(service.titleEn);
   const serviceDetails = getServiceDetails(service, i18n.language);
 
   return (
@@ -68,12 +66,6 @@ export const ServiceDetailPage = () => {
         eyebrow={t("nav.services")}
         backTo="/services"
         backLabel={t("common.back")}
-        fallback={<Icon size={72} className="text-green-400" />}
-        meta={
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-fawn-400 backdrop-blur-sm">
-            <Icon size={17} />
-          </span>
-        }
       />
 
       <Section fullBleed className="bg-surface" contentClassName="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">

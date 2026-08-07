@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { MapPin, Clock, ArrowRight, ArrowLeft, Briefcase, ShieldCheck, BadgeCheck, Lightbulb, Handshake, Target } from "lucide-react";
+import { MapPin, Clock, ArrowRight, ArrowLeft } from "lucide-react";
 import { jobsApi } from "@/api/jobs.api";
 import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -17,11 +17,11 @@ import { placeholders } from "@/utils/placeholders";
 import { useSeo } from "@/hooks/useSeo";
 
 const whyValues = [
-  { key: "integrity", icon: ShieldCheck },
-  { key: "professionalism", icon: BadgeCheck },
-  { key: "innovation", icon: Lightbulb },
-  { key: "partnership", icon: Handshake },
-  { key: "commitment", icon: Target },
+  { key: "integrity" },
+  { key: "professionalism" },
+  { key: "innovation" },
+  { key: "partnership" },
+  { key: "commitment" },
 ] as const;
 
 export const CareersPage = () => {
@@ -79,7 +79,7 @@ export const CareersPage = () => {
           <StaggerGroup className="border-t border-white/15">
             {whyValues.map((value, index) => (
               <StaggerChild key={value.key}>
-                <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:gap-6">
+                <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6">
                   <span className="pt-0.5 text-sm font-bold tracking-[0.16em] text-green-400">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -91,11 +91,6 @@ export const CareersPage = () => {
                       {t(`careers.why.values.${value.key}.description`)}
                     </p>
                   </div>
-                  <value.icon
-                    size={23}
-                    strokeWidth={1.5}
-                    className="hidden text-white/35 transition-colors duration-300 group-hover:text-green-400 sm:block"
-                  />
                 </article>
               </StaggerChild>
             ))}
@@ -113,7 +108,7 @@ export const CareersPage = () => {
         {isLoading && <LoadingState />}
         {isError && <ErrorState onRetry={() => refetch()} />}
         {!isLoading && !isError && data && data.length === 0 && (
-          <EmptyState label={t("careers.noOpenings")} icon={<Briefcase size={32} />} />
+          <EmptyState label={t("careers.noOpenings")} />
         )}
 
         {!isLoading && !isError && data && data.length > 0 && (

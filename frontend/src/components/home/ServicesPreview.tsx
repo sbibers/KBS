@@ -8,7 +8,6 @@ import { FadeIn, StaggerGroup, StaggerChild } from "@/components/animation/FadeI
 import { SkeletonGrid, ErrorState, EmptyState } from "@/components/ui/States";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { pick } from "@/utils/localized";
-import { pickServiceIcon } from "@/utils/serviceIcon";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { placeholders } from "@/utils/placeholders";
 import { officialServices } from "@/content/officialContent";
@@ -51,7 +50,6 @@ export const ServicesPreview = () => {
             {services.map((service) => {
               const title = pick(service.titleEn, service.titleAr, i18n.language);
               const description = pick(service.descriptionEn, service.descriptionAr, i18n.language);
-              const Icon = pickServiceIcon(service.titleEn);
               const image = resolveServiceImage(service);
 
               return (
@@ -69,18 +67,13 @@ export const ServicesPreview = () => {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-space-900">
-                          <Icon size={36} className="text-green-400" />
-                        </div>
+                        <div className="h-full w-full bg-space-900" aria-hidden="true" />
                       )}
                       <div className="absolute inset-0 bg-linear-to-t from-space-950/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
                     </div>
 
                     <div className="flex flex-1 flex-col p-7">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full border border-fawn-600/25 bg-fawn-50 text-fawn-700 transition-colors duration-300 group-hover:border-green-600/30 group-hover:bg-green-50 group-hover:text-green-700">
-                        <Icon size={20} />
-                      </div>
-                      <h3 className="mt-5 text-xl font-bold text-on-surface transition-colors group-hover:text-green-700">
+                      <h3 className="text-xl font-bold text-on-surface transition-colors group-hover:text-green-700">
                         {title}
                       </h3>
                       <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-on-surface-variant">

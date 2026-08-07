@@ -1,19 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import {
-  BarChart3,
-  Cloud,
-  Handshake,
-  History,
-  Landmark,
-  Mail,
-  Phone,
-  Globe2,
-  ShieldCheck,
-  SlidersHorizontal,
-  UsersRound,
-  type LucideIcon,
-} from "lucide-react";
+import { Globe2, Mail, Phone } from "lucide-react";
 import { aboutApi } from "@/api/about.api";
 import { assetUrl } from "@/api/axios";
 import { settingsApi } from "@/api/settings.api";
@@ -28,17 +15,6 @@ import { placeholders } from "@/utils/placeholders";
 import { pick } from "@/utils/localized";
 import { useSeo } from "@/hooks/useSeo";
 import { officialContact } from "@/content/officialContent";
-
-const WHY_ICONS: LucideIcon[] = [
-  Landmark,
-  History,
-  UsersRound,
-  SlidersHorizontal,
-  Cloud,
-  BarChart3,
-  ShieldCheck,
-  Handshake,
-];
 
 const assurancePillars = ["professional", "regulatory", "governance", "confidence"] as const;
 
@@ -127,12 +103,11 @@ export const AboutPage = () => {
 
               <StaggerGroup className="border-t border-white/15">
                 {data.whyKbs.map((point, index) => {
-                  const Icon = WHY_ICONS[index % WHY_ICONS.length];
                   const text = pick(point.en, point.ar, i18n.language);
                   const { title, description } = splitWhyPoint(text);
                   return (
                     <StaggerChild key={`${text}-${index}`}>
-                      <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:gap-6">
+                      <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6">
                         <span className="pt-0.5 text-sm font-bold tracking-[0.16em] text-green-400">
                           {String(index + 1).padStart(2, "0")}
                         </span>
@@ -140,11 +115,6 @@ export const AboutPage = () => {
                           <h3 className="text-lg font-bold text-white sm:text-xl">{title}</h3>
                           {description && <p className="mt-2 max-w-xl leading-7 text-white/60">{description}</p>}
                         </div>
-                        <Icon
-                          size={23}
-                          strokeWidth={1.5}
-                          className="hidden text-white/35 transition-colors duration-300 group-hover:text-green-400 sm:block"
-                        />
                       </article>
                     </StaggerChild>
                   );

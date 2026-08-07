@@ -2,7 +2,6 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Newspaper } from "lucide-react";
 import { newsApi } from "@/api/news.api";
 import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/animation/FadeIn";
@@ -67,7 +66,6 @@ export const NewsDetailPage = () => {
         eyebrow={t("nav.news")}
         backTo="/news"
         backLabel={t("common.back")}
-        fallback={<Newspaper size={72} className="text-fawn-400" />}
         meta={
           news.publishedAt ? (
             <Badge tone="success">

@@ -1,14 +1,13 @@
 import { useTranslation } from "react-i18next";
-import { ShieldCheck, Lightbulb, Target, TrendingUp } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { StaggerGroup, StaggerChild } from "@/components/animation/FadeIn";
 
 const values = [
-  { key: "trustworthiness", icon: ShieldCheck },
-  { key: "innovation", icon: Lightbulb },
-  { key: "precision", icon: Target },
-  { key: "growth", icon: TrendingUp },
+  { key: "trustworthiness" },
+  { key: "innovation" },
+  { key: "precision" },
+  { key: "growth" },
 ];
 
 export const AboutSection = () => {
@@ -30,17 +29,12 @@ export const AboutSection = () => {
             <StaggerChild key={value.key} className="group">
               <article className="editorial-card relative h-full overflow-hidden rounded-2xl p-7">
                 <span className="absolute start-0 top-0 h-1 w-16 bg-green-500" />
-                <div className="flex items-center justify-between gap-5">
+                <div>
                   <span className="text-xs font-bold tracking-[0.18em] text-green-700">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <value.icon
-                    size={20}
-                    strokeWidth={1.7}
-                    className="text-fawn-600 transition-colors duration-300 group-hover:text-green-700"
-                  />
                 </div>
-                <h3 className="mt-9 text-lg font-bold text-on-surface">{t(`home.trust.values.${value.key}.title`)}</h3>
+                <h3 className="mt-5 text-lg font-bold text-on-surface">{t(`home.trust.values.${value.key}.title`)}</h3>
                 <p className="mt-2 text-sm leading-6 text-on-surface-variant">
                   {t(`home.trust.values.${value.key}.description`)}
                 </p>

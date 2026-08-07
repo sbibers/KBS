@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Lightbulb, LineChart, Rocket, MessageCircle, Check, ArrowRight, Search, Settings } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import { servicesApi } from "@/api/services.api";
 import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -12,7 +12,6 @@ import { StaggerGroup, StaggerChild, FadeIn } from "@/components/animation/FadeI
 import { SkeletonGrid, ErrorState, EmptyState } from "@/components/ui/States";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { pick } from "@/utils/localized";
-import { pickServiceIcon } from "@/utils/serviceIcon";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { placeholders } from "@/utils/placeholders";
 import { useSeo } from "@/hooks/useSeo";
@@ -20,12 +19,12 @@ import { officialIndustries, officialServices } from "@/content/officialContent"
 import { getServiceDetails } from "@/utils/serviceDetails";
 
 const processSteps = [
-  { key: "consultation", icon: MessageCircle },
-  { key: "analysis", icon: Search },
-  { key: "solution", icon: Lightbulb },
-  { key: "implementation", icon: Settings },
-  { key: "monitoring", icon: LineChart },
-  { key: "improvement", icon: Rocket },
+  { key: "consultation" },
+  { key: "analysis" },
+  { key: "solution" },
+  { key: "implementation" },
+  { key: "monitoring" },
+  { key: "improvement" },
 ] as const;
 
 export const ServicesPage = () => {
@@ -72,7 +71,6 @@ export const ServicesPage = () => {
             {services.map((service) => {
               const title = pick(service.titleEn, service.titleAr, i18n.language);
               const description = pick(service.descriptionEn, service.descriptionAr, i18n.language);
-              const Icon = pickServiceIcon(service.titleEn);
               const benefits = getServiceDetails(service, i18n.language);
               const image = resolveServiceImage(service);
 
@@ -87,16 +85,11 @@ export const ServicesPage = () => {
                         className="h-44 w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-44 w-full items-center justify-center bg-space-900">
-                        <Icon size={40} className="text-green-400" />
-                      </div>
+                      <div className="h-44 w-full bg-space-900" aria-hidden="true" />
                     )}
 
                     <div className="flex flex-1 flex-col p-7">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fawn-100 text-fawn-600">
-                        <Icon size={22} />
-                      </div>
-                      <h3 className="mt-5 text-xl font-bold text-on-surface">{title}</h3>
+                      <h3 className="text-xl font-bold text-on-surface">{title}</h3>
                       <p className="mt-2.5 text-sm leading-relaxed text-on-surface-variant">{description}</p>
 
                       {benefits.length > 0 && (
@@ -178,7 +171,7 @@ export const ServicesPage = () => {
           <StaggerGroup className="border-t border-white/15">
             {processSteps.map((step, index) => (
               <StaggerChild key={step.key}>
-                <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:gap-6">
+                <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6">
                   <span className="pt-0.5 text-sm font-bold tracking-[0.16em] text-green-400">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -190,11 +183,6 @@ export const ServicesPage = () => {
                       {t(`services.process.steps.${step.key}.description`)}
                     </p>
                   </div>
-                  <step.icon
-                    size={23}
-                    strokeWidth={1.5}
-                    className="hidden text-white/35 transition-colors duration-300 group-hover:text-green-400 sm:block"
-                  />
                 </article>
               </StaggerChild>
             ))}
