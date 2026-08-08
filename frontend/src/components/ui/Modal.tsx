@@ -40,7 +40,7 @@ export const Modal = ({ open, title, onClose, children, maxWidth = "max-w-lg" }:
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className={`w-full ${maxWidth} rounded-2xl bg-white p-6 shadow-premium sm:p-7`}
+            className={`max-h-[calc(100vh-5rem)] w-full ${maxWidth} overflow-y-auto rounded-2xl bg-white p-6 shadow-premium sm:p-7`}
           >
             <div className="mb-5 flex items-center justify-between">
               <h3 className="text-lg font-bold text-space-900">{title}</h3>

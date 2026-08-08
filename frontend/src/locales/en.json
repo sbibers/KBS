@@ -529,6 +529,7 @@
       "job": "Job",
       "subject": "Subject",
       "phone": "Phone",
+      "message": "Message",
       "value": "Value",
       "createdAt": "Created",
       "noRecords": "No records yet.",
