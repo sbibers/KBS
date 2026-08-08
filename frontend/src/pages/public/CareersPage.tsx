@@ -63,41 +63,6 @@ export const CareersPage = () => {
         </div>
       </Section>
 
-      <Section fullBleed className="bg-space-950">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div className="relative lg:sticky lg:top-28 lg:self-start">
-            <SectionLabel light>{t("careers.why.badge")}</SectionLabel>
-            <EmphasisHeading
-              light
-              className="mt-5 max-w-xl text-3xl leading-tight sm:text-5xl"
-              before={t("careers.why.titleBefore")}
-              emphasis={t("careers.why.titleEmphasis")}
-              after={t("careers.why.titleAfter")}
-            />
-          </div>
-
-          <StaggerGroup className="border-t border-white/15">
-            {whyValues.map((value, index) => (
-              <StaggerChild key={value.key}>
-                <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6">
-                  <span className="pt-0.5 text-sm font-bold tracking-[0.16em] text-green-400">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-bold text-white sm:text-xl">
-                      {t(`careers.why.values.${value.key}.title`)}
-                    </h3>
-                    <p className="mt-2 max-w-xl leading-7 text-white/60">
-                      {t(`careers.why.values.${value.key}.description`)}
-                    </p>
-                  </div>
-                </article>
-              </StaggerChild>
-            ))}
-          </StaggerGroup>
-        </div>
-      </Section>
-
       <Section fullBleed id="openings" className="bg-surface-container-low" contentClassName="max-w-4xl">
         <FadeIn className="mx-auto mb-12 max-w-2xl text-center">
           <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
@@ -154,6 +119,41 @@ export const CareersPage = () => {
             })}
           </StaggerGroup>
         )}
+      </Section>
+
+      <Section fullBleed className="bg-space-950">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+          <div className="relative lg:sticky lg:top-28 lg:self-start">
+            <SectionLabel light>{t("careers.why.badge")}</SectionLabel>
+            <EmphasisHeading
+              light
+              className="mt-5 max-w-xl text-3xl leading-tight sm:text-5xl"
+              before={t("careers.why.titleBefore")}
+              emphasis={t("careers.why.titleEmphasis")}
+              after={t("careers.why.titleAfter")}
+            />
+          </div>
+
+          <StaggerGroup className="border-t border-white/15">
+            {whyValues.map((value, index) => (
+              <StaggerChild key={value.key}>
+                <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6">
+                  <span className="pt-0.5 text-sm font-bold tracking-[0.16em] text-green-400">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-bold text-white sm:text-xl">
+                      {t(`careers.why.values.${value.key}.title`)}
+                    </h3>
+                    <p className="mt-2 max-w-xl leading-7 text-white/60">
+                      {t(`careers.why.values.${value.key}.description`)}
+                    </p>
+                  </div>
+                </article>
+              </StaggerChild>
+            ))}
+          </StaggerGroup>
+        </div>
       </Section>
 
       <Section fullBleed className="bg-surface py-0 sm:py-0" contentClassName="max-w-none px-0 sm:px-0">

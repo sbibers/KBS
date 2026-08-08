@@ -20,8 +20,8 @@ export const HomePage = () => {
       <StatisticsSection tone="dark" />
       <ServicesPreview />
       <CaseStudiesSection />
-      <ApproachSection />
       <ServiceRequestSection />
+      <ApproachSection />
       <FinalCtaSection />
     </div>
   );
