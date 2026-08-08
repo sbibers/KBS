@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Globe2, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Globe2, Mail, Phone } from "lucide-react";
 import { aboutApi } from "@/api/about.api";
 import { assetUrl } from "@/api/axios";
 import { settingsApi } from "@/api/settings.api";
@@ -54,6 +54,40 @@ export const AboutPage = () => {
       href: settings?.facebook || officialContact.socials.facebook.href,
     },
   };
+  const contactItems = [
+    {
+      key: "website",
+      label: t("about.contactDetails.website"),
+      value: officialContact.website,
+      href: `https://${officialContact.website}`,
+      icon: <Globe2 size={21} />,
+      external: true,
+    },
+    {
+      key: "email",
+      label: t("about.contactDetails.email"),
+      value: email,
+      href: `mailto:${email}`,
+      icon: <Mail size={21} />,
+      external: false,
+    },
+    {
+      key: "phone",
+      label: t("about.contactDetails.phone"),
+      value: phone,
+      href: `tel:${phone.replace(/\s/g, "")}`,
+      icon: <Phone size={21} />,
+      external: false,
+    },
+    ...(["instagram", "linkedin", "facebook"] as const).map((network) => ({
+      key: network,
+      label: t("about.contactDetails.socialMedia"),
+      value: socials[network].label,
+      href: socials[network].href,
+      icon: <SocialIcon network={network} />,
+      external: true,
+    })),
+  ];
 
   return (
     <div>
@@ -212,37 +246,38 @@ export const AboutPage = () => {
               </h2>
               <p className="mt-5 leading-relaxed text-on-surface-variant">{t("about.contactBody")}</p>
             </FadeIn>
-            <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <a href={`https://${officialContact.website}`} target="_blank" rel="noreferrer">
-                <div className="editorial-card flex h-full items-center gap-4 rounded-2xl p-5">
-                  <Globe2 className="text-green-600" />
-                  <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.website")}</p><p className="mt-1 font-semibold text-on-surface">{officialContact.website}</p></div>
-                </div>
-              </a>
-              <a href={`mailto:${email}`}>
-                <div className="editorial-card flex h-full items-center gap-4 rounded-2xl p-5">
-                  <Mail className="text-green-600" />
-                  <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.email")}</p><p className="mt-1 font-semibold text-on-surface">{email}</p></div>
-                </div>
-              </a>
-              <a href={`tel:${phone.replace(/\s/g, "")}`}>
-                <div className="editorial-card flex h-full items-center gap-4 rounded-2xl p-5">
-                  <Phone className="text-green-600" />
-                  <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.phone")}</p><p className="mt-1 font-semibold text-on-surface" dir="ltr">{phone}</p></div>
-                </div>
-              </a>
-              {(["instagram", "linkedin", "facebook"] as const).map((network) => {
-                const social = socials[network];
-                return (
-                  <a key={network} href={social.href} target="_blank" rel="noreferrer">
-                    <div className="editorial-card flex h-full items-center gap-4 rounded-2xl p-5">
-                      <SocialIcon network={network as SocialNetwork} className="text-green-600" />
-                      <div><p className="text-xs font-bold uppercase text-on-surface-variant">{t("about.contactDetails.socialMedia")}</p><p className="mt-1 font-semibold text-on-surface">{social.label}</p></div>
+            <StaggerGroup className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {contactItems.map((item) => (
+                <StaggerChild key={item.key} className="h-full">
+                  <a
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noreferrer" : undefined}
+                    className="group relative flex min-h-48 h-full flex-col overflow-hidden rounded-3xl border border-space-800/8 bg-white/85 p-6 shadow-card transition-[border-color,background-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-green-500/30 hover:bg-white hover:shadow-premium-sm motion-reduce:transform-none sm:p-7"
+                  >
+                    <span className="absolute inset-x-0 top-0 h-1 origin-start scale-x-0 bg-green-500 transition-transform duration-300 group-hover:scale-x-100" />
+
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-50 text-green-600 transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:bg-green-500 group-hover:text-white motion-reduce:transform-none">
+                        {item.icon}
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-space-800/10 text-space-800/35 transition-[border-color,color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-green-500/30 group-hover:text-green-600 motion-reduce:transform-none rtl:group-hover:-translate-x-0.5">
+                        <ArrowUpRight size={17} className="rtl:-rotate-90" />
+                      </span>
+                    </div>
+
+                    <div className="mt-auto pt-8">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-on-surface-variant/65">
+                        {item.label}
+                      </p>
+                      <p className="mt-2 break-words text-base font-bold leading-6 text-on-surface" dir={item.key === "phone" ? "ltr" : undefined}>
+                        {item.value}
+                      </p>
                     </div>
                   </a>
-                );
-              })}
-            </div>
+                </StaggerChild>
+              ))}
+            </StaggerGroup>
           </Section>
         </>
       )}
