@@ -40,9 +40,11 @@ export const AdminMessagesPage = ({ requestOnly = false }: AdminMessagesPageProp
   const { data, isLoading, isError, refetch } = useQuery({ queryKey: ["messages"], queryFn: messagesApi.list });
   const { data: servicesData } = useQuery({ queryKey: ["services"], queryFn: servicesApi.list });
   const services = servicesData && servicesData.length > 0 ? servicesData : officialServices;
+  const isServiceRequest = (message: ContactMessage) =>
+    message.subject?.startsWith(SERVICE_REQUEST_SUBJECT_PREFIX) ?? false;
   const messages = requestOnly
-    ? data?.filter((message) => message.subject?.startsWith(SERVICE_REQUEST_SUBJECT_PREFIX))
-    : data;
+    ? data?.filter(isServiceRequest)
+    : data?.filter((message) => !isServiceRequest(message));
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["messages"] });
 

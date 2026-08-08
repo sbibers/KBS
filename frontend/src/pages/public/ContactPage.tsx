@@ -9,30 +9,42 @@ import {
   Globe2,
   Mail,
   Phone,
+  Send,
 } from "lucide-react";
 import { useState } from "react";
-import { messagesApi } from "@/api/messages.api";
+import { messagesApi, SERVICE_REQUEST_SUBJECT_PREFIX } from "@/api/messages.api";
+import { servicesApi } from "@/api/services.api";
 import { settingsApi } from "@/api/settings.api";
 import { Section } from "@/components/ui/Section";
 import { HeroBanner } from "@/components/shared/HeroBanner";
-import { ServiceRequestSection } from "@/components/home/ServiceRequestSection";
 import { SocialIcon, type SocialNetwork } from "@/components/shared/SocialIcon";
 import { FadeIn } from "@/components/animation/FadeIn";
-import { Input, Textarea } from "@/components/ui/Field";
+import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
+import { Input, Select, Textarea } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/context/ToastContext";
 import { useSeo } from "@/hooks/useSeo";
 import { placeholders } from "@/utils/placeholders";
-import { officialContact } from "@/content/officialContent";
+import { officialContact, officialServices } from "@/content/officialContent";
 import { trackEvent } from "@/analytics/umami";
+import { pick } from "@/utils/localized";
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
     name: z.string().min(1, t("common.requiredField")),
     email: z.string().min(1, t("common.requiredField")).email(t("common.invalidEmail")),
     phone: z.string().optional(),
-    subject: z.string().min(1, t("common.requiredField")),
+    subject: z.string().optional(),
+    serviceId: z.string().optional(),
     message: z.string().min(1, t("common.requiredField")),
+  }).superRefine((values, context) => {
+    if (!values.serviceId && !values.subject?.trim()) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["subject"],
+        message: t("common.requiredField"),
+      });
+    }
   });
 
 type FormValues = z.infer<ReturnType<typeof buildSchema>>;
@@ -42,24 +54,51 @@ export const ContactPage = () => {
   useSeo(t("contact.title"), t("contact.subtitle"));
   const { show } = useToast();
   const [submitted, setSubmitted] = useState(false);
+  const [submittedType, setSubmittedType] = useState<"message" | "request">("message");
 
   const { data: settings } = useQuery({ queryKey: ["settings"], queryFn: settingsApi.get });
+  const { data: servicesData } = useQuery({ queryKey: ["services"], queryFn: servicesApi.list });
+  const services = servicesData && servicesData.length > 0 ? servicesData : officialServices;
 
   const schema = buildSchema(t);
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
     reset,
-  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { name: "", email: "", phone: "", subject: "", serviceId: "", message: "" },
+  });
+  const selectedServiceId = watch("serviceId");
 
   const mutation = useMutation({
-    mutationFn: (values: FormValues) => messagesApi.submit(values),
+    mutationFn: (values: FormValues) => {
+      const service = values.serviceId
+        ? services.find((item) => item.id === Number(values.serviceId))
+        : undefined;
+
+      if (values.serviceId && !service) {
+        throw new Error(t("home.request.invalidService"));
+      }
+
+      return messagesApi.submit({
+        name: values.name,
+        email: values.email,
+        phone: values.phone,
+        subject: service ? `${SERVICE_REQUEST_SUBJECT_PREFIX}${service.id}` : values.subject?.trim() || "",
+        message: values.message,
+      });
+    },
     onSuccess: (_data, values) => {
+      const isServiceRequest = Boolean(values.serviceId);
       setSubmitted(true);
-      show(t("contact.success"), "success");
+      setSubmittedType(isServiceRequest ? "request" : "message");
+      show(isServiceRequest ? t("home.request.success") : t("contact.success"), "success");
       trackEvent("contact_form_submit", {
-        form_name: "contact",
+        form_name: isServiceRequest ? "service_request" : "contact",
+        service_selected: isServiceRequest,
         has_phone: Boolean(values.phone),
         language: i18n.language,
         page_path: window.location.pathname,
@@ -203,7 +242,9 @@ export const ContactPage = () => {
             {submitted ? (
               <div className="flex min-h-96 flex-col items-center justify-center gap-4 bg-green-50 px-6 py-16 text-center">
                 <CheckCircle2 size={44} className="text-green-600" />
-                <p className="max-w-sm text-on-surface-variant">{t("contact.success")}</p>
+                <p className="max-w-sm text-on-surface-variant">
+                  {submittedType === "request" ? t("home.request.success") : t("contact.success")}
+                </p>
                 <Button variant="outline" size="sm" onClick={() => setSubmitted(false)}>
                   {t("common.back")}
                 </Button>
@@ -213,6 +254,15 @@ export const ContactPage = () => {
                 onSubmit={handleSubmit((values) => mutation.mutate(values))}
                 className="flex flex-col gap-5 p-6 sm:p-8"
               >
+                <div>
+                  <EmphasisHeading
+                    className="text-3xl sm:text-4xl"
+                    before={t("home.request.titleBefore")}
+                    emphasis={t("home.request.titleEmphasis")}
+                    after={t("home.request.titleAfter")}
+                  />
+                  <p className="mt-4 leading-relaxed text-on-surface-variant">{t("home.request.subtitle")}</p>
+                </div>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <Input label={t("contact.name")} error={errors.name?.message} {...register("name")} />
                   <Input
@@ -224,19 +274,28 @@ export const ContactPage = () => {
                 </div>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <Input label={t("contact.phone")} dir="ltr" {...register("phone")} />
-                  <Input label={t("contact.subject")} error={errors.subject?.message} {...register("subject")} />
+                  <Select label={t("contact.service")} error={errors.serviceId?.message} {...register("serviceId")}>
+                    <option value="">{t("contact.noService")}</option>
+                    {services.map((service) => (
+                      <option key={service.id} value={service.id}>
+                        {pick(service.titleEn, service.titleAr, i18n.language)}
+                      </option>
+                    ))}
+                  </Select>
                 </div>
+                {!selectedServiceId && (
+                  <Input label={t("contact.subject")} error={errors.subject?.message} {...register("subject")} />
+                )}
                 <Textarea label={t("contact.message")} error={errors.message?.message} {...register("message")} />
                 <Button type="submit" loading={mutation.isPending} className="self-start">
-                  {mutation.isPending ? t("common.submitting") : t("common.submit")}
+                  {selectedServiceId ? t("home.request.submit") : mutation.isPending ? t("common.submitting") : t("common.submit")}
+                  {selectedServiceId && <Send size={17} className="rtl:-scale-x-100" />}
                 </Button>
               </form>
             )}
           </div>
         </FadeIn>
       </Section>
-
-      <ServiceRequestSection sectionClassName="bg-surface-container-low" />
     </div>
   );
 };

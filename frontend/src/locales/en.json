@@ -427,6 +427,8 @@
     "email": "Email address",
     "website": "Website",
     "phone": "Phone number (optional)",
+    "service": "Service (optional)",
+    "noService": "No service — send a message",
     "subject": "Subject",
     "message": "Message",
     "success": "Your message has been sent. Thank you for reaching out.",
@@ -437,7 +439,9 @@
     "followDescription": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
     "opensNewTab": "opens in a new tab",
     "mapTitle": "Website",
-    "formTitle": "Contact Us"
+    "formTitle": "Contact Us",
+    "sendMessage": "Send a message",
+    "requestService": "Request a service"
   },
   "footer": {
     "rights": "All rights reserved.",

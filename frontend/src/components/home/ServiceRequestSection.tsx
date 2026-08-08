@@ -28,11 +28,11 @@ const buildSchema = (t: (key: string) => string) =>
 
 type FormValues = z.infer<ReturnType<typeof buildSchema>>;
 
-interface ServiceRequestSectionProps {
-  sectionClassName?: string;
+interface ServiceRequestFormProps {
+  embedded?: boolean;
 }
 
-export const ServiceRequestSection = ({ sectionClassName = "bg-surface" }: ServiceRequestSectionProps) => {
+export const ServiceRequestForm = ({ embedded = false }: ServiceRequestFormProps) => {
   const { t, i18n } = useTranslation();
   const { show } = useToast();
   const [submitted, setSubmitted] = useState(false);
@@ -75,6 +75,72 @@ export const ServiceRequestSection = ({ sectionClassName = "bg-surface" }: Servi
   });
 
   return (
+    <>
+      {submitted ? (
+        <div className={embedded
+          ? "flex min-h-80 flex-col items-center justify-center gap-4 bg-green-50 p-8 text-center"
+          : "editorial-card flex min-h-80 flex-col items-center justify-center gap-4 rounded-2xl border-green-100 bg-green-50 p-8 text-center"}
+        >
+          <CheckCircle2 size={46} className="text-green-600" />
+          <h3 className="text-xl font-bold text-on-surface">{t("home.request.successTitle")}</h3>
+          <p className="max-w-md text-on-surface-variant">{t("home.request.success")}</p>
+          <Button variant="outline" size="sm" onClick={() => setSubmitted(false)}>
+            {t("home.request.sendAnother")}
+          </Button>
+        </div>
+      ) : (
+        <form
+          onSubmit={handleSubmit((values) => mutation.mutate(values))}
+          className={embedded ? "" : "editorial-card overflow-hidden rounded-2xl"}
+        >
+          {!embedded && <div className="h-1 bg-linear-to-r from-green-600 via-green-500 to-fawn-500" />}
+          <div className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2 sm:p-8">
+            <Input label={t("home.request.name")} error={errors.name?.message} {...register("name")} />
+            <Input
+              label={t("home.request.email")}
+              type="email"
+              error={errors.email?.message}
+              {...register("email")}
+            />
+            <Input label={t("home.request.phone")} dir="ltr" {...register("phone")} />
+            <Select label={t("home.request.service")} error={errors.serviceId?.message} {...register("serviceId")}>
+              <option value="">{t("home.request.chooseService")}</option>
+              {services.map((service) => (
+                <option key={service.id} value={service.id}>
+                  {pick(service.titleEn, service.titleAr, i18n.language)}
+                </option>
+              ))}
+            </Select>
+            <div className="sm:col-span-2">
+              <Textarea
+                label={t("home.request.problem")}
+                placeholder={t("home.request.problemPlaceholder")}
+                error={errors.message?.message}
+                className="min-h-36"
+                {...register("message")}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <Button type="submit" loading={mutation.isPending}>
+                {t("home.request.submit")}
+                <Send size={17} className="rtl:-scale-x-100" />
+              </Button>
+            </div>
+          </div>
+        </form>
+      )}
+    </>
+  );
+};
+
+interface ServiceRequestSectionProps {
+  sectionClassName?: string;
+}
+
+export const ServiceRequestSection = ({ sectionClassName = "bg-surface" }: ServiceRequestSectionProps) => {
+  const { t } = useTranslation();
+
+  return (
     <Section fullBleed className={sectionClassName}>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:items-start">
         <FadeIn className="lg:col-span-2">
@@ -88,56 +154,7 @@ export const ServiceRequestSection = ({ sectionClassName = "bg-surface" }: Servi
         </FadeIn>
 
         <FadeIn delay={0.1} className="lg:col-span-3">
-          {submitted ? (
-            <div className="editorial-card flex min-h-80 flex-col items-center justify-center gap-4 rounded-2xl border-green-100 bg-green-50 p-8 text-center">
-              <CheckCircle2 size={46} className="text-green-600" />
-              <h3 className="text-xl font-bold text-on-surface">{t("home.request.successTitle")}</h3>
-              <p className="max-w-md text-on-surface-variant">{t("home.request.success")}</p>
-              <Button variant="outline" size="sm" onClick={() => setSubmitted(false)}>
-                {t("home.request.sendAnother")}
-              </Button>
-            </div>
-          ) : (
-            <form
-              onSubmit={handleSubmit((values) => mutation.mutate(values))}
-              className="editorial-card overflow-hidden rounded-2xl"
-            >
-              <div className="h-1 bg-linear-to-r from-green-600 via-green-500 to-fawn-500" />
-              <div className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2 sm:p-8">
-                <Input label={t("home.request.name")} error={errors.name?.message} {...register("name")} />
-                <Input
-                  label={t("home.request.email")}
-                  type="email"
-                  error={errors.email?.message}
-                  {...register("email")}
-                />
-                <Input label={t("home.request.phone")} dir="ltr" {...register("phone")} />
-                <Select label={t("home.request.service")} error={errors.serviceId?.message} {...register("serviceId")}>
-                  <option value="">{t("home.request.chooseService")}</option>
-                  {services.map((service) => (
-                    <option key={service.id} value={service.id}>
-                      {pick(service.titleEn, service.titleAr, i18n.language)}
-                    </option>
-                  ))}
-                </Select>
-                <div className="sm:col-span-2">
-                  <Textarea
-                    label={t("home.request.problem")}
-                    placeholder={t("home.request.problemPlaceholder")}
-                    error={errors.message?.message}
-                    className="min-h-36"
-                    {...register("message")}
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <Button type="submit" loading={mutation.isPending}>
-                    {t("home.request.submit")}
-                    <Send size={17} className="rtl:-scale-x-100" />
-                  </Button>
-                </div>
-              </div>
-            </form>
-          )}
+          <ServiceRequestForm />
         </FadeIn>
       </div>
     </Section>

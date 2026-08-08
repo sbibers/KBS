@@ -6,7 +6,7 @@ import { projectsApi } from "@/api/projects.api";
 import { newsApi } from "@/api/news.api";
 import { jobsApi } from "@/api/jobs.api";
 import { applicationsApi } from "@/api/applications.api";
-import { messagesApi } from "@/api/messages.api";
+import { messagesApi, SERVICE_REQUEST_SUBJECT_PREFIX } from "@/api/messages.api";
 import { auditLogsApi } from "@/api/auditLogs.api";
 import { useAuth } from "@/context/AuthContext";
 import { Card } from "@/components/ui/Card";
@@ -38,7 +38,12 @@ export const DashboardPage = () => {
       tone: "text-green-600 bg-green-50",
     },
     { key: "applicationsCount", value: applications.data?.length, icon: FileText, tone: "text-fawn-700 bg-fawn-50" },
-    { key: "messagesCount", value: messages.data?.length, icon: Mail, tone: "text-space-800 bg-space-800/8" },
+    {
+      key: "messagesCount",
+      value: messages.data?.filter((message) => !message.subject?.startsWith(SERVICE_REQUEST_SUBJECT_PREFIX)).length,
+      icon: Mail,
+      tone: "text-space-800 bg-space-800/8",
+    },
   ] as const;
 
   return (
