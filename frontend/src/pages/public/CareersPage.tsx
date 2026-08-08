@@ -65,7 +65,7 @@ export const CareersPage = () => {
 
       <Section fullBleed className="bg-space-950">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div>
+          <div className="relative lg:sticky lg:top-28 lg:self-start">
             <SectionLabel light>{t("careers.why.badge")}</SectionLabel>
             <EmphasisHeading
               light

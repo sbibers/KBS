@@ -15,32 +15,40 @@ const steps = [
   { key: "improve" },
 ] as const;
 
-export const ApproachSection = () => {
+interface ApproachSectionProps {
+  withBackground?: boolean;
+}
+
+export const ApproachSection = ({ withBackground = true }: ApproachSectionProps) => {
   const { t } = useTranslation();
 
   return (
-    <Section fullBleed className="relative overflow-hidden bg-space-950">
-      <MediaImage
-        src={placeholders.approach}
-        alt=""
-        loading="lazy"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-space-950/95 via-space-950/85 to-space-950/70" />
+    <Section fullBleed className="relative overflow-clip bg-space-950">
+      {withBackground && (
+        <>
+          <MediaImage
+            src={placeholders.approach}
+            alt=""
+            loading="lazy"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-space-950/95 via-space-950/85 to-space-950/70" />
+        </>
+      )}
 
-      <FadeIn className="relative">
-        <SectionLabel light>{t("home.approach.badge")}</SectionLabel>
-        <EmphasisHeading
-          light
-          className="mt-5 max-w-3xl text-3xl leading-tight sm:text-5xl"
-          before={t("home.approach.titleBefore")}
-          emphasis={t("home.approach.titleEmphasis")}
-          after={t("home.approach.titleAfter")}
-        />
-      </FadeIn>
+      <div className="relative mt-14 grid items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <FadeIn className="relative lg:sticky lg:top-28 lg:self-start">
+          <SectionLabel light>{t("home.approach.badge")}</SectionLabel>
+          <EmphasisHeading
+            light
+            className="mt-5 max-w-3xl text-3xl leading-tight sm:text-5xl"
+            before={t("home.approach.titleBefore")}
+            emphasis={t("home.approach.titleEmphasis")}
+            after={t("home.approach.titleAfter")}
+          />
+        </FadeIn>
 
-      <div className="relative mt-14">
-        <StaggerGroup className="ms-auto flex max-w-3xl flex-col gap-3">
+        <StaggerGroup className="flex flex-col gap-3">
           {steps.map((step, index) => (
             <StaggerChild key={step.key}>
               <article className="editorial-card editorial-card-dark group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 rounded-2xl p-6 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6">

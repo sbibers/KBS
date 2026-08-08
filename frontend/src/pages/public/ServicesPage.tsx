@@ -18,15 +18,6 @@ import { useSeo } from "@/hooks/useSeo";
 import { officialIndustries, officialServices } from "@/content/officialContent";
 import { getServiceDetails } from "@/utils/serviceDetails";
 
-const processSteps = [
-  { key: "consultation" },
-  { key: "analysis" },
-  { key: "solution" },
-  { key: "implementation" },
-  { key: "monitoring" },
-  { key: "improvement" },
-] as const;
-
 export const ServicesPage = () => {
   const { t, i18n } = useTranslation();
   useSeo(t("services.title"), t("services.subtitle"));
@@ -122,67 +113,34 @@ export const ServicesPage = () => {
         )}
       </Section>
 
-      <Section fullBleed className="bg-surface-container-low">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
-          <div>
-            <SectionLabel>{t("services.industries.badge")}</SectionLabel>
-            <h2 className="mt-5 max-w-xl text-balance text-3xl font-extrabold leading-tight text-on-surface sm:text-5xl">
+      <Section fullBleed className="bg-space-950">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+          <FadeIn className="relative lg:sticky lg:top-28 lg:self-start">
+            <SectionLabel light>{t("services.industries.badge")}</SectionLabel>
+            <h2 className="mt-5 max-w-xl text-balance text-3xl font-extrabold leading-tight text-white sm:text-5xl">
               {t("services.industries.title")}
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-8 text-on-surface-variant sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-8 text-white/65 sm:text-lg">
               {t("services.industries.subtitle")}
             </p>
 
-            <div className="mt-10 max-w-xl border-s-2 border-green-500 ps-6">
-              <p className="text-base font-semibold leading-8 text-on-surface">
+            <div className="mt-10 max-w-xl border-s-2 border-green-400 ps-6">
+              <p className="text-base font-semibold leading-8 text-white">
                 {t("services.industries.flexible")}
               </p>
             </div>
-          </div>
-
-          <StaggerGroup className="grid border-t border-space-800/15 sm:grid-cols-2">
-            {officialIndustries.map((industry, index) => (
-              <StaggerChild key={industry.en} className="border-b border-space-800/15 sm:odd:border-e">
-                <div className="grid min-h-24 grid-cols-[3rem_minmax(0,1fr)] items-start gap-3 py-6 sm:px-6 sm:ps-0">
-                  <span className="pt-0.5 text-xs font-bold tracking-[0.18em] text-green-700">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-base font-bold leading-7 text-on-surface sm:text-lg">
-                    {pick(industry.en, industry.ar, i18n.language)}
-                  </h3>
-                </div>
-              </StaggerChild>
-            ))}
-          </StaggerGroup>
-        </div>
-      </Section>
-
-      <Section fullBleed className="bg-space-950">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
-          <div>
-            <SectionLabel light>{t("services.process.badge")}</SectionLabel>
-            <h2 className="mt-5 max-w-xl text-balance text-3xl font-extrabold leading-tight text-white sm:text-5xl">
-              {t("services.process.titleBefore")}
-              <span className="font-light italic text-green-400">{t("services.process.titleEmphasis")}</span>
-              {t("services.process.titleAfter")}
-            </h2>
-          </div>
+          </FadeIn>
 
           <StaggerGroup className="border-t border-white/15">
-            {processSteps.map((step, index) => (
-              <StaggerChild key={step.key}>
+            {officialIndustries.map((industry, index) => (
+              <StaggerChild key={industry.en}>
                 <article className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6">
                   <span className="pt-0.5 text-sm font-bold tracking-[0.16em] text-green-400">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div>
-                    <h3 className="text-lg font-bold text-white sm:text-xl">
-                      {t(`services.process.steps.${step.key}.title`)}
-                    </h3>
-                    <p className="mt-2 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
-                      {t(`services.process.steps.${step.key}.description`)}
-                    </p>
-                  </div>
+                  <h3 className="text-lg font-bold text-white sm:text-xl">
+                    {pick(industry.en, industry.ar, i18n.language)}
+                  </h3>
                 </article>
               </StaggerChild>
             ))}
