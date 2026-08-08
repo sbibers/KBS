@@ -109,28 +109,57 @@ export const SecurityPage = () => {
     <div>
       <AdminPageHeader title={t("admin.security.title")} />
 
-      <Card className="max-w-xl p-6 sm:p-8">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-green-50 text-green-600">
-            <ShieldCheck size={20} />
-          </div>
+      <Card className="w-full p-6 sm:p-8">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12 xl:gap-16">
           <div>
-            <h2 className="text-lg font-bold text-space-900">{t("admin.security.formTitle")}</h2>
-            <p className="text-sm text-space-800/60">{t("admin.security.subtitle")}</p>
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-green-50 text-green-600">
+                <ShieldCheck size={20} />
+              </div>
+              <div>
+                <h2 className="text-lg font-bold text-space-900">{t("admin.security.formTitle")}</h2>
+                <p className="text-sm text-space-800/60">{t("admin.security.subtitle")}</p>
+              </div>
+            </div>
+
+            <div className="mt-7 rounded-2xl border border-space-800/8 bg-space-800/3 p-5 sm:p-6">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                {policyChecks.map((check) => {
+                  const passed = newPassword.length > 0 && check.test(newPassword);
+                  return (
+                    <li
+                      key={check.key}
+                      className={cn(
+                        "flex items-center gap-2 text-sm transition-colors",
+                        passed ? "font-medium text-green-700" : "text-space-800/50"
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "flex h-6 w-6 shrink-0 items-center justify-center rounded-full",
+                          passed ? "bg-green-100 text-green-700" : "bg-space-800/6 text-space-800/40"
+                        )}
+                      >
+                        {passed ? <Check size={13} /> : <X size={13} />}
+                      </span>
+                      {t(`admin.security.policy.${check.key}`)}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
-        </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-7 flex flex-col gap-5">
-          <Input
-            label={t("admin.security.currentPassword")}
-            type={showCurrent ? "text" : "password"}
-            autoComplete="current-password"
-            error={errors.currentPassword?.message}
-            endAdornment={<PasswordToggle visible={showCurrent} onToggle={() => setShowCurrent((v) => !v)} />}
-            {...register("currentPassword")}
-          />
+          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+            <Input
+              label={t("admin.security.currentPassword")}
+              type={showCurrent ? "text" : "password"}
+              autoComplete="current-password"
+              error={errors.currentPassword?.message}
+              endAdornment={<PasswordToggle visible={showCurrent} onToggle={() => setShowCurrent((v) => !v)} />}
+              {...register("currentPassword")}
+            />
 
-          <div>
             <Input
               label={t("admin.security.newPassword")}
               type={showNew ? "text" : "password"}
@@ -140,44 +169,26 @@ export const SecurityPage = () => {
               {...register("newPassword")}
             />
 
-            <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-              {policyChecks.map((check) => {
-                const passed = newPassword.length > 0 && check.test(newPassword);
-                return (
-                  <li
-                    key={check.key}
-                    className={cn(
-                      "flex items-center gap-1.5 text-xs transition-colors",
-                      passed ? "text-green-700" : "text-space-800/45"
-                    )}
-                  >
-                    {passed ? <Check size={13} /> : <X size={13} />}
-                    {t(`admin.security.policy.${check.key}`)}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+            <Input
+              label={t("admin.security.confirmPassword")}
+              type={showConfirm ? "text" : "password"}
+              autoComplete="new-password"
+              error={errors.confirmPassword?.message}
+              endAdornment={<PasswordToggle visible={showConfirm} onToggle={() => setShowConfirm((v) => !v)} />}
+              {...register("confirmPassword")}
+            />
 
-          <Input
-            label={t("admin.security.confirmPassword")}
-            type={showConfirm ? "text" : "password"}
-            autoComplete="new-password"
-            error={errors.confirmPassword?.message}
-            endAdornment={<PasswordToggle visible={showConfirm} onToggle={() => setShowConfirm((v) => !v)} />}
-            {...register("confirmPassword")}
-          />
+            {success && (
+              <p className="rounded-xl bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
+                {t("admin.security.redirecting")}
+              </p>
+            )}
 
-          {success && (
-            <p className="rounded-xl bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
-              {t("admin.security.redirecting")}
-            </p>
-          )}
-
-          <Button type="submit" loading={mutation.isPending} className="self-start">
-            {mutation.isPending ? t("common.saving") : t("admin.security.submit")}
-          </Button>
-        </form>
+            <Button type="submit" loading={mutation.isPending} className="self-start">
+              {mutation.isPending ? t("common.saving") : t("admin.security.submit")}
+            </Button>
+          </form>
+        </div>
       </Card>
     </div>
   );

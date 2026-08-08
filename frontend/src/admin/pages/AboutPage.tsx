@@ -179,7 +179,7 @@ export const AdminAboutPage = () => {
     <div>
       <AdminPageHeader title={t("admin.about.title")} onAdd={openCreateEmployee} />
 
-      <Card className="max-w-4xl p-6 sm:p-8">
+      <Card className="w-full p-6 sm:p-8">
         <div className="mb-6">
           <h2 className="text-xl font-bold text-space-900">{t("admin.about.companyInformation")}</h2>
           <p className="mt-1 text-sm text-space-800/55">{t("admin.about.aboutText")}</p>

@@ -95,7 +95,7 @@ export const AdminSettingsPage = () => {
     <div>
       <AdminPageHeader title={t("admin.settings.title")} />
 
-      <Card className="max-w-3xl p-6 sm:p-8">
+      <Card className="w-full p-6 sm:p-8">
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input
