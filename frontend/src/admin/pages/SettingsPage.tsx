@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { settingsApi, type SettingsPayload } from "@/api/settings.api";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
-import { ImagePicker } from "@/components/admin/ImagePicker";
 import { Card } from "@/components/ui/Card";
 import { Input, Textarea } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
@@ -144,8 +143,6 @@ export const AdminSettingsPage = () => {
               {...register("instagram")}
             />
           </div>
-
-          <ImagePicker value={logoId} onChange={setLogoId} />
 
           <Button type="submit" loading={saveMutation.isPending} className="self-start">
             {saveMutation.isPending ? t("common.saving") : t("common.save")}
