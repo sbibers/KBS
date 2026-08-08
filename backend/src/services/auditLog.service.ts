@@ -16,7 +16,8 @@ export type AuditEntity =
     | "STATISTIC"
     | "ADMIN"
     | "ABOUT_PAGE"
-    | "EMPLOYEE";
+    | "EMPLOYEE"
+    | "PAGE_HERO";
 
 
 export const createAuditLog = async (

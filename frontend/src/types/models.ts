@@ -8,6 +8,16 @@ export interface ImageRecord {
   createdAt: string;
 }
 
+export type PageHeroKey = "HOME" | "ABOUT" | "SERVICES" | "PROJECTS" | "REPORTING" | "CAREERS" | "CONTACT";
+
+export interface PageHero {
+  id: number;
+  page: PageHeroKey;
+  mediaId: number | null;
+  media?: ImageRecord | null;
+  updatedAt: string;
+}
+
 export interface Service {
   id: number;
   titleEn: string;

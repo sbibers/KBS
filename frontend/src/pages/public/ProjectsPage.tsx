@@ -52,6 +52,7 @@ export const ProjectsPage = () => {
   return (
     <div>
       <HeroBanner
+        page="PROJECTS"
         image={placeholders.projectsHero}
         title={t("projects.title")}
         subtitle={t("projects.subtitle")}

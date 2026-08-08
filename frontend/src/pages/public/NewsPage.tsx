@@ -26,7 +26,7 @@ export const NewsPage = () => {
 
   return (
     <div>
-      <HeroBanner image={placeholders.newsHero} title={t("news.title")} subtitle={t("news.subtitle")} />
+      <HeroBanner page="REPORTING" image={placeholders.newsHero} title={t("news.title")} subtitle={t("news.subtitle")} />
 
       <Section fullBleed className="bg-surface">
         {isLoading && <LoadingState />}

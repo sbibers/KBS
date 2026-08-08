@@ -34,7 +34,7 @@ export const CareersPage = () => {
 
   return (
     <div>
-      <HeroBanner image={placeholders.careersHero} title={t("careers.title")} subtitle={t("careers.subtitle")}>
+      <HeroBanner page="CAREERS" image={placeholders.careersHero} title={t("careers.title")} subtitle={t("careers.subtitle")}>
         <div className="flex w-fit">
           <a href="#openings">
             <Button size="lg">

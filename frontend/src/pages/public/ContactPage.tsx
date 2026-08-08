@@ -131,6 +131,7 @@ export const ContactPage = () => {
   return (
     <div>
       <HeroBanner
+        page="CONTACT"
         image={placeholders.contactHero}
         title={t("contact.title")}
         subtitle={t("contact.subtitle")}

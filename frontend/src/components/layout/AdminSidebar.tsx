@@ -32,7 +32,7 @@ const items = [
   { to: "/admin/applications", key: "applications", icon: FileText },
   { to: "/admin/service-requests", key: "serviceRequests", icon: MessageSquareText },
   { to: "/admin/messages", key: "messages", icon: Mail },
-  { to: "/admin/images", key: "images", icon: ImageIcon },
+  { to: "/admin/media", key: "images", icon: ImageIcon },
   { to: "/admin/analytics", key: "analytics", icon: ChartNoAxesCombined },
   { to: "/admin/settings", key: "settings", icon: SettingsIcon },
   { to: "/admin/security", key: "security", icon: KeyRound },

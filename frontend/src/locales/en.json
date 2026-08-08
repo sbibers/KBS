@@ -469,7 +469,7 @@
       "applications": "Applications",
       "serviceRequests": "Service Requests",
       "messages": "Messages",
-      "images": "Images",
+      "images": "Media Library",
       "analytics": "Analytics",
       "settings": "Settings",
       "security": "Security",
@@ -608,8 +608,42 @@
     },
     "images": {
       "title": "Media Library",
-      "empty": "No images uploaded yet.",
-      "inUseError": "This image is still used elsewhere and can't be deleted."
+      "empty": "No media uploaded yet.",
+      "inUseError": "This media file is still used elsewhere and can't be deleted.",
+      "uploadMedia": "Upload media",
+      "uploadingMedia": "Uploading media…",
+      "heroMedia": "Page hero media",
+      "heroMediaHelp": "Choose the active hero image for every page. The Home page can use either an image or a video.",
+      "allMedia": "All media",
+      "allMediaHelp": "Images for services, projects, reports, employees, and page heroes remain together in this library.",
+      "custom": "Custom",
+      "default": "Default",
+      "image": "Image",
+      "video": "Video",
+      "imageOnly": "Image only",
+      "imageOrVideo": "Image or video",
+      "chooseMedia": "Choose media",
+      "changeMedia": "Change media",
+      "useDefault": "Use default",
+      "heroActive": "Active hero",
+      "chooseFor": "Choose media for {{page}}",
+      "homePickerHelp": "Select one image or video as the active Home hero.",
+      "imagePickerHelp": "Select one image as the active hero for this page.",
+      "noCompatibleMedia": "Upload a compatible media file to choose it here.",
+      "filters": {
+        "all": "All",
+        "image": "Images",
+        "video": "Videos"
+      },
+      "pages": {
+        "home": "Home page",
+        "about": "About Us page",
+        "services": "Services page",
+        "projects": "Projects page",
+        "reporting": "Reporting page",
+        "careers": "Careers page",
+        "contact": "Contact Us page"
+      }
     },
     "settings": {
       "title": "Site Settings",

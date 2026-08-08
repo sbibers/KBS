@@ -21,6 +21,7 @@ import statisticsRoutes from "./routes/statistics/statistics.routes";
 import auditLogRoutes from "./routes/auditLog/auditLog.routes";
 import analyticsRoutes from "./routes/analytics/analytics.routes";
 import aboutRoutes from "./routes/about/about.routes";
+import pageHeroRoutes from "./routes/pageHero/pageHero.routes";
 import { notFoundHandler, errorHandler } from "./middleware/error.middleware";
 
 
@@ -118,6 +119,13 @@ app.use(
 app.use(
     "/api/images",
     imageRoutes
+);
+
+
+// Page hero media (public read, admin-managed)
+app.use(
+    "/api/heroes",
+    pageHeroRoutes
 );
 
 

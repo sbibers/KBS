@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 import { PublicLayout } from "@/layouts/PublicLayout";
 import { AdminLayout } from "@/layouts/AdminLayout";
 import { LoadingState } from "@/components/ui/States";
@@ -95,7 +95,8 @@ function App() {
         <Route path="applications" element={<AdminApplicationsPage />} />
         <Route path="service-requests" element={<AdminServiceRequestsPage />} />
         <Route path="messages" element={<AdminMessagesPage />} />
-        <Route path="images" element={<AdminImagesPage />} />
+        <Route path="media" element={<AdminImagesPage />} />
+        <Route path="images" element={<Navigate to="/admin/media" replace />} />
         <Route path="analytics" element={<AnalyticsPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />
         <Route path="security" element={<AdminSecurityPage />} />

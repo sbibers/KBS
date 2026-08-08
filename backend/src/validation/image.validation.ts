@@ -1,14 +1,18 @@
 export const ALLOWED_IMAGE_MIME_TYPES = [
     "image/jpeg",
     "image/png",
-    "image/webp"
+    "image/webp",
+    "video/mp4",
+    "video/webm"
 ];
 
 export const ALLOWED_IMAGE_EXTENSIONS = [
     ".jpg",
     ".jpeg",
     ".png",
-    ".webp"
+    ".webp",
+    ".mp4",
+    ".webm"
 ];
 
-export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
+export const MAX_IMAGE_SIZE_BYTES = 50 * 1024 * 1024;

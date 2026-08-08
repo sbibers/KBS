@@ -83,17 +83,29 @@ export const deleteImage = async (
         serviceCount,
         projectCount,
         newsCount,
+        employeeCount,
         sectionCount,
-        settingsCount
+        settingsCount,
+        pageHeroCount
     ] = await Promise.all([
         prisma.service.count({ where: { imageId: id } }),
         prisma.project.count({ where: { imageId: id } }),
         prisma.news.count({ where: { imageId: id } }),
+        prisma.employee.count({ where: { imageId: id } }),
         prisma.section.count({ where: { imageId: id } }),
-        prisma.settings.count({ where: { logoId: id } })
+        prisma.settings.count({ where: { logoId: id } }),
+        prisma.pageHero.count({ where: { mediaId: id } })
     ]);
 
-    const isInUse = (serviceCount + projectCount + newsCount + sectionCount + settingsCount) > 0;
+    const isInUse = (
+        serviceCount +
+        projectCount +
+        newsCount +
+        employeeCount +
+        sectionCount +
+        settingsCount +
+        pageHeroCount
+    ) > 0;
 
     if (isInUse) {
         throw new AppError("Cannot delete image: it is still used by other content", 409);

@@ -2,10 +2,14 @@ import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { premiumEase } from "@/components/animation/motionPresets";
+import { assetUrl } from "@/api/axios";
+import { usePageHero } from "@/hooks/usePageHero";
+import type { PageHeroKey } from "@/types/models";
 import { cn } from "@/utils/cn";
 
 interface HeroBannerProps {
   image: string;
+  page: Exclude<PageHeroKey, "HOME">;
   title: string;
   subtitle?: string;
   children?: ReactNode;
@@ -19,6 +23,7 @@ interface HeroBannerProps {
  */
 export const HeroBanner = ({
   image,
+  page,
   title,
   subtitle,
   children,
@@ -26,11 +31,13 @@ export const HeroBanner = ({
 }: HeroBannerProps) => {
   const isCenter = align === "center";
   const reduceMotion = useReducedMotion();
+  const { hero } = usePageHero(page);
+  const selectedImage = hero?.media?.fileType?.startsWith("image/") ? assetUrl(hero.media.url) : null;
 
   return (
     <div className="relative flex min-h-[82vh] items-end overflow-hidden bg-space-950 lg:min-h-[86vh]">
       <MediaImage
-        src={image}
+        src={selectedImage ?? image}
         alt=""
         loading="eager"
         fetchPriority="high"

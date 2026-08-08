@@ -58,9 +58,23 @@ model Image {
   projects Project[]
   news     News[]
   employees Employee[]
+  pageHeroes PageHero[]
 
   settings Settings?
   sections Section[]
+}
+
+// ======================
+// PAGE HERO MEDIA
+// ======================
+
+model PageHero {
+  id        Int      @id @default(autoincrement())
+  page      String   @unique @db.VarChar(30)
+  mediaId   Int?
+  updatedAt DateTime @updatedAt
+
+  media Image? @relation(fields: [mediaId], references: [id], onDelete: SetNull)
 }
 
 // ======================

@@ -31,7 +31,10 @@ export const ImagePicker = ({ value, onChange }: ImagePickerProps) => {
     onError: (error: { message: string }) => show(error.message, "error"),
   });
 
-  const selected = images?.find((img) => img.id === value);
+  const imageMedia = images?.filter((item) =>
+    item.fileType?.startsWith("image/") ?? /\.(jpe?g|png|webp)$/i.test(item.filename)
+  );
+  const selected = imageMedia?.find((img) => img.id === value);
 
   return (
     <div>
@@ -96,7 +99,7 @@ export const ImagePicker = ({ value, onChange }: ImagePickerProps) => {
 
       {browsing && (
         <div className="mt-3 grid max-h-48 grid-cols-5 gap-2 overflow-y-auto rounded-xl border border-space-800/8 p-3 sm:grid-cols-6">
-          {images?.map((img) => (
+          {imageMedia?.map((img) => (
             <button
               key={img.id}
               type="button"
@@ -118,7 +121,7 @@ export const ImagePicker = ({ value, onChange }: ImagePickerProps) => {
               />
             </button>
           ))}
-          {images?.length === 0 && (
+          {imageMedia?.length === 0 && (
             <p className="col-span-full py-4 text-center text-xs text-space-800/40">{t("admin.images.empty")}</p>
           )}
         </div>

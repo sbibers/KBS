@@ -5,7 +5,10 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { premiumEase } from "@/components/animation/motionPresets";
+import { assetUrl } from "@/api/axios";
+import { usePageHero } from "@/hooks/usePageHero";
 
 const HERO_VIDEOS = [
   "/assets/videos/hero_1.mp4",
@@ -17,6 +20,7 @@ const HERO_VIDEOS = [
 export const Hero = () => {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
+  const { hero } = usePageHero("HOME");
   const [activeIndex, setActiveIndex] = useState(0);
   const [readyVideos, setReadyVideos] = useState<boolean[]>(() => HERO_VIDEOS.map(() => false));
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
@@ -68,6 +72,11 @@ export const Hero = () => {
   }, []);
 
   const nextIndex = (activeIndex + 1) % HERO_VIDEOS.length;
+  const selectedMedia = hero?.media;
+  const selectedMediaUrl = assetUrl(selectedMedia?.url);
+  const selectedIsVideo = selectedMedia?.fileType?.startsWith("video/") ?? false;
+  const selectedIsImage = selectedMedia?.fileType?.startsWith("image/") ?? false;
+  const hasSelectedMedia = !!selectedMediaUrl && (selectedIsVideo || selectedIsImage);
 
   useEffect(
     () => () => {
@@ -115,25 +124,46 @@ export const Hero = () => {
 
   return (
     <div className="relative flex min-h-[92vh] items-end overflow-hidden bg-space-950">
-      {HERO_VIDEOS.map((video, index) => (
+      {hasSelectedMedia && selectedIsVideo && (
         <video
-          key={video}
-          ref={(element) => {
-            videoRefs.current[index] = element;
-          }}
-          src={video}
-          autoPlay={!reduceMotion && index === activeIndex}
+          src={selectedMediaUrl!}
+          autoPlay={!reduceMotion}
           muted
           loop
           playsInline
-          preload={index === activeIndex || index === nextIndex ? "auto" : "metadata"}
+          preload="auto"
           aria-hidden="true"
-          onLoadedData={() => markVideoReady(index)}
-          className={`hero-video absolute inset-0 h-full w-full object-cover ${
-            index === activeIndex ? "is-active" : ""
-          } ${readyVideos[index] ? "is-ready" : ""}`}
+          className="absolute inset-0 h-full w-full object-cover"
         />
-      ))}
+      )}
+      {hasSelectedMedia && selectedIsImage && (
+        <MediaImage
+          src={selectedMediaUrl!}
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+      {!hasSelectedMedia && HERO_VIDEOS.map((video, index) => (
+          <video
+            key={video}
+            ref={(element) => {
+              videoRefs.current[index] = element;
+            }}
+            src={video}
+            autoPlay={!reduceMotion && index === activeIndex}
+            muted
+            loop
+            playsInline
+            preload={index === activeIndex || index === nextIndex ? "auto" : "metadata"}
+            aria-hidden="true"
+            onLoadedData={() => markVideoReady(index)}
+            className={`hero-video absolute inset-0 h-full w-full object-cover ${
+              index === activeIndex ? "is-active" : ""
+            } ${readyVideos[index] ? "is-ready" : ""}`}
+          />
+        ))}
       <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/55 to-space-950/20" />
       <div className="bg-grid-fawn absolute inset-0 opacity-20" />
       <div className="ambient-orb pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-green-500/10 blur-3xl" />
@@ -172,7 +202,7 @@ export const Hero = () => {
         </motion.div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center sm:bottom-8">
+      {!hasSelectedMedia && <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center sm:bottom-8">
         <div className="flex items-center gap-2 rounded-full border border-white/15 bg-space-950/35 px-3 py-2 backdrop-blur-md">
           {HERO_VIDEOS.map((video, index) => (
             <button
@@ -199,7 +229,7 @@ export const Hero = () => {
             </button>
           ))}
         </div>
-      </div>
+      </div>}
     </div>
   );
 };

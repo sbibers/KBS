@@ -44,7 +44,7 @@ const fileFilter = (
         !ALLOWED_IMAGE_MIME_TYPES.includes(file.mimetype) ||
         !ALLOWED_IMAGE_EXTENSIONS.includes(ext)
     ) {
-        return cb(new AppError("Only jpg, jpeg, png, and webp images are allowed", 400));
+        return cb(new AppError("Only jpg, jpeg, png, webp, mp4, and webm media files are allowed", 400));
     }
 
     cb(null, true);
