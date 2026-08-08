@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
+import { servicesApi } from "@/api/services.api";
 import { statisticsApi } from "@/api/statistics.api";
 import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -29,6 +30,12 @@ export const StatisticsSection = ({
 }: StatisticsSectionProps) => {
   const { t, i18n } = useTranslation();
   const { data } = useQuery({ queryKey: ["statistics"], queryFn: statisticsApi.list });
+  const { data: services, isError: servicesError } = useQuery({
+    queryKey: ["services"],
+    queryFn: servicesApi.list,
+    refetchInterval: 30_000,
+    refetchOnWindowFocus: true,
+  });
 
   const statistics = data && data.length > 0 ? data : data ? officialStatistics : [];
 
@@ -50,16 +57,29 @@ export const StatisticsSection = ({
       </FadeIn>
 
       <StaggerGroup className={cn("mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4", dark ? "gap-x-8" : "gap-5")}>
-        {statistics.map((stat) => (
+        {statistics.map((stat) => {
+          const isServiceLines = stat.id === 1002
+            || stat.titleEn.trim().toLowerCase() === "service lines"
+            || stat.titleAr.trim() === "خطوط خدمات";
+          const value = isServiceLines
+            ? servicesError
+              ? "—"
+              : services
+                ? String(services.length)
+                : stat.value
+            : stat.value;
+
+          return (
           <StaggerChild key={stat.id}>
             <div className={cn("h-full", dark ? "border-t border-white/15 py-8" : "editorial-card rounded-2xl p-8")}>
-              <Counter value={stat.value} className={cn("text-5xl font-extrabold", dark ? "text-white" : "text-space-900")} />
+              <Counter value={value} className={cn("text-5xl font-extrabold", dark ? "text-white" : "text-space-900")} />
               <p className={cn("mt-3 text-sm leading-relaxed", dark ? "text-white/60" : "text-on-surface-variant")}>
                 {pick(stat.titleEn, stat.titleAr, i18n.language)}
               </p>
             </div>
           </StaggerChild>
-        ))}
+          );
+        })}
       </StaggerGroup>
     </Section>
   );
