@@ -1,22 +1,22 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
-import { Check, CheckCircle2, ChevronDown, ListChecks, MessageSquareText, PhoneCall, Send, Sparkles } from "lucide-react";
+import { CheckCircle2, ListChecks, MessageSquareText, PhoneCall, Send, Sparkles } from "lucide-react";
 import { messagesApi, SERVICE_REQUEST_SUBJECT_PREFIX } from "@/api/messages.api";
 import { servicesApi } from "@/api/services.api";
 import { trackEvent } from "@/analytics/umami";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/Field";
+import { ServicePicker } from "@/components/ui/ServicePicker";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { Section } from "@/components/ui/Section";
 import { officialServices } from "@/content/officialContent";
 import { useToast } from "@/context/ToastContext";
 import { pick } from "@/utils/localized";
-import type { Service } from "@/types/models";
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
@@ -32,141 +32,6 @@ type FormValues = z.infer<ReturnType<typeof buildSchema>>;
 interface ServiceRequestFormProps {
   embedded?: boolean;
 }
-
-interface ServicePickerProps {
-  services: Service[];
-  value: string;
-  onChange: (value: string) => void;
-  label: string;
-  placeholder: string;
-  error?: string;
-  language: string;
-}
-
-const ServicePicker = ({ services, value, onChange, label, placeholder, error, language }: ServicePickerProps) => {
-  const [open, setOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const fieldId = useId();
-  const listId = `${fieldId}-listbox`;
-  const selectedIndex = services.findIndex((service) => String(service.id) === value);
-  const selectedService = selectedIndex >= 0 ? services[selectedIndex] : undefined;
-
-  useEffect(() => {
-    const closeOnOutsideClick = (event: PointerEvent) => {
-      if (!containerRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", closeOnOutsideClick);
-    return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
-  }, []);
-
-  const openList = () => {
-    setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0);
-    setOpen(true);
-  };
-
-  const choose = (index: number) => {
-    const service = services[index];
-    if (!service) return;
-    onChange(String(service.id));
-    setActiveIndex(index);
-    setOpen(false);
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === "Escape") {
-      setOpen(false);
-      return;
-    }
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      if (open) choose(activeIndex);
-      else openList();
-      return;
-    }
-    if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
-      event.preventDefault();
-      if (!open) {
-        openList();
-        return;
-      }
-      if (event.key === "Home") setActiveIndex(0);
-      else if (event.key === "End") setActiveIndex(services.length - 1);
-      else {
-        const direction = event.key === "ArrowDown" ? 1 : -1;
-        setActiveIndex((current) => (current + direction + services.length) % services.length);
-      }
-    }
-  };
-
-  return (
-    <div ref={containerRef} className="relative flex flex-col gap-1.5">
-      <label id={`${fieldId}-label`} className="text-sm font-semibold text-space-800">
-        {label}
-      </label>
-      <button
-        type="button"
-        role="combobox"
-        aria-labelledby={`${fieldId}-label`}
-        aria-controls={listId}
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        aria-invalid={!!error}
-        aria-describedby={error ? `${fieldId}-error` : undefined}
-        aria-activedescendant={open ? `${fieldId}-option-${activeIndex}` : undefined}
-        onClick={() => (open ? setOpen(false) : openList())}
-        onKeyDown={handleKeyDown}
-        className={`group flex w-full items-center justify-between gap-3 rounded-xl border bg-surface/70 px-4 py-2.5 text-start text-sm transition-all duration-200 hover:border-space-800/20 hover:bg-white focus:outline-none focus:ring-2 focus:ring-green-500/30 ${
-          error ? "border-red-400" : open ? "border-green-500/60 bg-white shadow-premium-sm" : "border-space-800/10"
-        }`}
-      >
-        <span className={selectedService ? "truncate font-medium text-space-900" : "truncate text-space-900/55"}>
-          {selectedService ? pick(selectedService.titleEn, selectedService.titleAr, language) : placeholder}
-        </span>
-        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${open ? "bg-green-100 text-green-700" : "bg-white text-space-800/55 group-hover:text-green-700"}`}>
-          <ChevronDown size={16} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
-        </span>
-      </button>
-
-      {open && (
-        <div className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border border-space-800/10 bg-white p-2 shadow-premium">
-          <ul id={listId} role="listbox" aria-labelledby={`${fieldId}-label`} className="max-h-72 space-y-1 overflow-y-auto overscroll-contain pe-1">
-            {services.map((service, index) => {
-              const selected = String(service.id) === value;
-              const active = index === activeIndex;
-              return (
-                <li
-                  key={service.id}
-                  id={`${fieldId}-option-${index}`}
-                  role="option"
-                  aria-selected={selected}
-                  onPointerMove={() => setActiveIndex(index)}
-                  onMouseDown={(event) => {
-                    event.preventDefault();
-                    choose(index);
-                  }}
-                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-sm transition-colors ${
-                    selected
-                      ? "bg-green-50 font-semibold text-green-800"
-                      : active
-                        ? "bg-space-50 text-space-950"
-                        : "text-space-800 hover:bg-space-50"
-                  }`}
-                >
-                  <span>{pick(service.titleEn, service.titleAr, language)}</span>
-                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${selected ? "bg-green-600 text-white" : "text-transparent"}`}>
-                    <Check size={14} strokeWidth={3} />
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-      {error && <span id={`${fieldId}-error`} className="text-xs font-medium text-red-600" role="alert">{error}</span>}
-    </div>
-  );
-};
 
 export const ServiceRequestForm = ({ embedded = false }: ServiceRequestFormProps) => {
   const { t, i18n } = useTranslation();

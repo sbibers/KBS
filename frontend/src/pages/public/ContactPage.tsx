@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
@@ -8,8 +8,10 @@ import {
   CheckCircle2,
   Globe2,
   Mail,
+  MessageSquareText,
   Phone,
   Send,
+  Sparkles,
 } from "lucide-react";
 import { useState } from "react";
 import { messagesApi, SERVICE_REQUEST_SUBJECT_PREFIX } from "@/api/messages.api";
@@ -20,14 +22,14 @@ import { HeroBanner } from "@/components/shared/HeroBanner";
 import { SocialIcon, type SocialNetwork } from "@/components/shared/SocialIcon";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
-import { Input, Select, Textarea } from "@/components/ui/Field";
+import { Input, Textarea } from "@/components/ui/Field";
+import { ServicePicker } from "@/components/ui/ServicePicker";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/context/ToastContext";
 import { useSeo } from "@/hooks/useSeo";
 import { placeholders } from "@/utils/placeholders";
 import { officialContact, officialServices } from "@/content/officialContent";
 import { trackEvent } from "@/analytics/umami";
-import { pick } from "@/utils/localized";
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
@@ -63,6 +65,7 @@ export const ContactPage = () => {
   const schema = buildSchema(t);
   const {
     register,
+    control,
     handleSubmit,
     watch,
     formState: { errors },
@@ -137,163 +140,98 @@ export const ContactPage = () => {
         subtitle={t("contact.subtitle")}
       />
 
-      <Section
-        fullBleed
-        className="bg-surface"
-        contentClassName="grid grid-cols-1 gap-12 lg:grid-cols-5"
-      >
-        <FadeIn className="h-full lg:col-span-2">
-          <div className="editorial-card h-full rounded-2xl p-6 sm:p-8">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-green-600" />
-              <h2 className="text-xl font-bold text-on-surface">{t("contact.info")}</h2>
-            </div>
-            <ul className="mt-7 flex flex-col divide-y divide-space-800/10">
-              <li className="group flex items-start gap-3 pb-5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 motion-reduce:transform-none">
-                  <Globe2 size={18} />
+      <Section fullBleed className="relative overflow-hidden bg-surface">
+        <div aria-hidden="true" className="pointer-events-none absolute -start-28 top-16 h-80 w-80 rounded-full bg-green-500/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -end-20 bottom-0 h-80 w-80 rounded-full bg-fawn-400/15 blur-3xl" />
+
+        <FadeIn>
+          <div className="premium-panel relative grid rounded-[2rem] bg-white shadow-premium lg:grid-cols-5">
+            <aside className="relative overflow-hidden rounded-t-[2rem] bg-space-950 p-6 sm:p-9 lg:col-span-2 lg:rounded-s-[2rem] lg:rounded-e-none lg:p-10">
+              <div aria-hidden="true" className="bg-grid-fawn absolute inset-0 opacity-30" />
+              <div aria-hidden="true" className="absolute -end-24 -top-24 h-64 w-64 rounded-full bg-green-500/20 blur-3xl" />
+              <div className="relative flex h-full flex-col">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.16em] text-green-400">
+                  <Sparkles size={14} />
+                  {t("contact.info")}
                 </span>
-                <div>
-                  <p className="text-sm font-semibold text-on-surface">{t("contact.website")}</p>
-                  <a href={`https://${officialContact.website}`} target="_blank" rel="noreferrer" className="text-sm text-on-surface-variant transition-colors hover:text-green-600">
-                    {officialContact.website}
+                <h2 className="mt-6 max-w-sm text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+                  {t("contact.subtitle")}
+                </h2>
+                <p className="mt-4 max-w-sm text-sm leading-7 text-white/60">{t("contact.workingHours")}</p>
+
+                <div className="mt-8 space-y-3">
+                  <a href={`https://${officialContact.website}`} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 text-white transition-all hover:-translate-y-0.5 hover:border-green-400/35 hover:bg-white/10 motion-reduce:transform-none">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-400/15 text-green-400"><Globe2 size={19} /></span>
+                    <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase tracking-wider text-white/40">{t("contact.website")}</span><span className="mt-0.5 block truncate text-sm font-semibold">{officialContact.website}</span></span>
+                    <ArrowUpRight size={16} className="text-white/30 transition-colors group-hover:text-green-400 rtl:-scale-x-100" />
                   </a>
-                </div>
-              </li>
-              <li className="group flex items-start gap-3 py-5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 motion-reduce:transform-none">
-                  <Mail size={18} />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-on-surface">{t("contact.email")}</p>
-                  <a
-                    href={`mailto:${email}`}
-                    className="rounded-sm text-sm text-on-surface-variant transition-colors duration-300 hover:text-green-600"
-                  >
-                    {email}
+                  <a href={`mailto:${email}`} className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 text-white transition-all hover:-translate-y-0.5 hover:border-green-400/35 hover:bg-white/10 motion-reduce:transform-none">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-400/15 text-green-400"><Mail size={19} /></span>
+                    <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase tracking-wider text-white/40">{t("contact.email")}</span><span className="mt-0.5 block truncate text-sm font-semibold">{email}</span></span>
+                    <ArrowUpRight size={16} className="text-white/30 transition-colors group-hover:text-green-400 rtl:-scale-x-100" />
                   </a>
-                </div>
-              </li>
-              <li className="group flex items-start gap-3 pt-5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 motion-reduce:transform-none">
-                  <Phone size={18} />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-on-surface">{t("contact.phone")}</p>
                   {phones.map((phone) => (
-                    <a
-                      key={phone}
-                      href={`tel:${phone.replace(/\s/g, "")}`}
-                      dir="ltr"
-                      className="block rounded-sm text-sm text-on-surface-variant transition-colors duration-300 hover:text-green-600"
-                    >
-                      {phone}
+                    <a key={phone} href={`tel:${phone.replace(/\s/g, "")}`} className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 text-white transition-all hover:-translate-y-0.5 hover:border-green-400/35 hover:bg-white/10 motion-reduce:transform-none">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-400/15 text-green-400"><Phone size={19} /></span>
+                      <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase tracking-wider text-white/40">{t("contact.phone")}</span><span dir="ltr" className="mt-0.5 block w-fit text-sm font-semibold">{phone}</span></span>
+                      <ArrowUpRight size={16} className="text-white/30 transition-colors group-hover:text-green-400 rtl:-scale-x-100" />
                     </a>
                   ))}
                 </div>
-              </li>
-            </ul>
-            <p className="mt-7 border-s-2 border-green-500 ps-3 text-sm text-on-surface-variant/70">{t("contact.workingHours")}</p>
 
-            <div className="relative mt-8 overflow-hidden rounded-2xl bg-space-900 p-5 shadow-premium-sm sm:p-6">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -end-16 -top-16 h-40 w-40 rounded-full bg-green-500/15 blur-3xl"
-              />
-              <div className="relative">
-                <h3 className="text-lg font-extrabold text-white">{t("contact.followUs")}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/60">
-                  {t("contact.followDescription")}
-                </p>
-                <div className="mt-5 grid grid-cols-1 gap-2.5">
-                  {socials.map(({ label, href, network }) => (
-                    <a
-                      key={network}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${label} — ${t("contact.opensNewTab")}`}
-                      className="group flex min-w-0 items-center gap-2.5 rounded-2xl border border-white/10 bg-white/5 p-2.5 text-white transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-green-400/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 motion-reduce:transform-none"
-                    >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-400/15 text-green-400 transition-[background-color,color] duration-300 group-hover:bg-green-400 group-hover:text-space-950">
+                <div className="mt-8 border-t border-white/10 pt-6 lg:mt-auto">
+                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-white/40">{t("contact.followUs")}</p>
+                  <div className="flex flex-wrap gap-2.5">
+                    {socials.map(({ label, href, network }) => (
+                      <a key={network} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} — ${t("contact.opensNewTab")}`} className="group flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-green-400 transition-all hover:-translate-y-0.5 hover:border-green-400 hover:bg-green-400 hover:text-space-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 motion-reduce:transform-none">
                         <SocialIcon network={network} size={19} strokeWidth={2} />
-                      </span>
-                      <span className="min-w-0 flex-1 truncate text-sm font-bold">{label}</span>
-                      <ArrowUpRight
-                        size={15}
-                        aria-hidden="true"
-                        className="shrink-0 text-white/35 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green-400 motion-reduce:transform-none rtl:group-hover:-translate-x-0.5"
-                      />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.1} className="h-full lg:col-span-3">
-          <div className="editorial-card h-full overflow-hidden rounded-2xl">
-            <div className="bg-space-900 px-6 py-5 sm:px-8">
-              <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-green-400" />
-                <h2 className="text-xl font-bold text-white">{t("contact.formTitle")}</h2>
-              </div>
-            </div>
-            {submitted ? (
-              <div className="flex min-h-96 flex-col items-center justify-center gap-4 bg-green-50 px-6 py-16 text-center">
-                <CheckCircle2 size={44} className="text-green-600" />
-                <p className="max-w-sm text-on-surface-variant">
-                  {submittedType === "request" ? t("home.request.success") : t("contact.success")}
-                </p>
-                <Button variant="outline" size="sm" onClick={() => setSubmitted(false)}>
-                  {t("common.back")}
-                </Button>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubmit((values) => mutation.mutate(values))}
-                className="flex flex-col gap-5 p-6 sm:p-8"
-              >
-                <div>
-                  <EmphasisHeading
-                    className="text-3xl sm:text-4xl"
-                    before={t("home.request.titleBefore")}
-                    emphasis={t("home.request.titleEmphasis")}
-                    after={t("home.request.titleAfter")}
-                  />
-                  <p className="mt-4 leading-relaxed text-on-surface-variant">{t("home.request.subtitle")}</p>
-                </div>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <Input label={t("contact.name")} error={errors.name?.message} {...register("name")} />
-                  <Input
-                    label={t("contact.email")}
-                    type="email"
-                    error={errors.email?.message}
-                    {...register("email")}
-                  />
-                </div>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <Input label={t("contact.phone")} dir="ltr" {...register("phone")} />
-                  <Select label={t("contact.service")} error={errors.serviceId?.message} {...register("serviceId")}>
-                    <option value="">{t("contact.noService")}</option>
-                    {services.map((service) => (
-                      <option key={service.id} value={service.id}>
-                        {pick(service.titleEn, service.titleAr, i18n.language)}
-                      </option>
+                      </a>
                     ))}
-                  </Select>
+                  </div>
                 </div>
-                {!selectedServiceId && (
-                  <Input label={t("contact.subject")} error={errors.subject?.message} {...register("subject")} />
-                )}
-                <Textarea label={t("contact.message")} error={errors.message?.message} {...register("message")} />
-                <Button type="submit" loading={mutation.isPending} className="self-start">
-                  {selectedServiceId ? t("home.request.submit") : mutation.isPending ? t("common.submitting") : t("common.submit")}
-                  {selectedServiceId && <Send size={17} className="rtl:-scale-x-100" />}
-                </Button>
-              </form>
-            )}
+              </div>
+            </aside>
+
+            <div className="rounded-b-[2rem] p-6 sm:p-9 lg:col-span-3 lg:rounded-e-[2rem] lg:rounded-s-none lg:p-11">
+              {submitted ? (
+                <div className="flex min-h-[36rem] flex-col items-center justify-center gap-4 rounded-3xl border border-green-100 bg-green-50/80 px-6 py-16 text-center">
+                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white text-green-600 shadow-premium-sm"><CheckCircle2 size={42} /></span>
+                  <h2 className="text-2xl font-extrabold text-on-surface">{t("contact.formTitle")}</h2>
+                  <p className="max-w-sm text-on-surface-variant">{submittedType === "request" ? t("home.request.success") : t("contact.success")}</p>
+                  <Button variant="outline" size="sm" onClick={() => setSubmitted(false)}>{t("common.back")}</Button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit((values) => mutation.mutate(values))} className="flex flex-col gap-6">
+                  <div className="border-b border-space-800/8 pb-7">
+                    <div className="flex items-start gap-4">
+                      <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-green-50 text-green-600"><MessageSquareText size={20} /></span>
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-green-700">{t("contact.formTitle")}</p>
+                        <EmphasisHeading className="mt-1 text-3xl sm:text-4xl" before={t("home.request.titleBefore")} emphasis={t("home.request.titleEmphasis")} after={t("home.request.titleAfter")} />
+                      </div>
+                    </div>
+                    <p className="mt-4 max-w-2xl leading-7 text-on-surface-variant">{t("home.request.subtitle")}</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <Input label={t("contact.name")} error={errors.name?.message} className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("name")} />
+                    <Input label={t("contact.email")} type="email" error={errors.email?.message} className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("email")} />
+                    <Input label={t("contact.phone")} dir="ltr" className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("phone")} />
+                    <Controller name="serviceId" control={control} render={({ field }) => (
+                      <ServicePicker services={services} value={field.value ?? ""} onChange={field.onChange} label={t("contact.service")} placeholder={t("contact.noService")} emptyOption={t("contact.noService")} error={errors.serviceId?.message} language={i18n.language} />
+                    )} />
+                  </div>
+                  {!selectedServiceId && <Input label={t("contact.subject")} error={errors.subject?.message} className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("subject")} />}
+                  <Textarea label={t("contact.message")} error={errors.message?.message} className="min-h-36 border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("message")} />
+                  <div className="flex sm:justify-end">
+                    <Button type="submit" size="lg" loading={mutation.isPending} className="w-full shadow-premium-sm sm:w-auto">
+                      {selectedServiceId ? t("home.request.submit") : mutation.isPending ? t("common.submitting") : t("common.submit")}
+                      <Send size={17} className="rtl:-scale-x-100" />
+                    </Button>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
         </FadeIn>
       </Section>
