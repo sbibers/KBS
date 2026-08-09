@@ -1,102 +1,217 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { projectsApi } from "@/api/projects.api";
 import { assetUrl } from "@/api/axios";
+import { premiumEase } from "@/components/animation/motionPresets";
 import { Section } from "@/components/ui/Section";
-import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
-import { FadeIn } from "@/components/animation/FadeIn";
-import { LoadingState } from "@/components/ui/States";
+import { ErrorState, EmptyState, LoadingState } from "@/components/ui/States";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { pick } from "@/utils/localized";
 import { placeholders } from "@/utils/placeholders";
 
 const fallbackImages = [placeholders.caseStudyAccounting, placeholders.caseStudyTax, placeholders.caseStudyProgramming];
+const ROTATION_INTERVAL = 5000;
 
 export const CaseStudiesSection = () => {
   const { t, i18n } = useTranslation();
-  const { data, isLoading } = useQuery({ queryKey: ["projects"], queryFn: projectsApi.list });
+  const reduceMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const { data, isLoading, isError, refetch } = useQuery({
+    queryKey: ["projects"],
+    queryFn: projectsApi.list,
+  });
+  const projects = useMemo(() => data ?? [], [data]);
+  const projectCount = projects.length;
+  const activeProject = projects[activeIndex];
 
-  if (!isLoading && (!data || data.length === 0)) return null;
+  const showNext = useCallback(() => {
+    setActiveIndex((current) => (projectCount > 0 ? (current + 1) % projectCount : 0));
+  }, [projectCount]);
 
-  const projects = data?.slice(0, 3) ?? [];
+  const showPrevious = useCallback(() => {
+    setActiveIndex((current) => (projectCount > 0 ? (current - 1 + projectCount) % projectCount : 0));
+  }, [projectCount]);
+
+  useEffect(() => {
+    setActiveIndex((current) => (projectCount > 0 ? current % projectCount : 0));
+  }, [projectCount]);
+
+  useEffect(() => {
+    if (projectCount <= 1) return;
+    const timer = window.setTimeout(showNext, ROTATION_INTERVAL);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, projectCount, showNext]);
+
+  useEffect(() => {
+    if (projectCount <= 1) return;
+    const nextProject = projects[(activeIndex + 1) % projectCount];
+    const nextImage = assetUrl(nextProject.image?.url);
+    if (!nextImage) return;
+
+    const preload = new Image();
+    preload.src = nextImage;
+  }, [activeIndex, projectCount, projects]);
+
+  if (isLoading) {
+    return (
+      <Section fullBleed className="bg-space-950">
+        <LoadingState />
+      </Section>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Section fullBleed className="bg-space-950">
+        <ErrorState onRetry={() => refetch()} />
+      </Section>
+    );
+  }
+
+  if (!activeProject) {
+    return (
+      <Section fullBleed className="bg-surface">
+        <EmptyState />
+      </Section>
+    );
+  }
+
+  const title = pick(activeProject.titleEn, activeProject.titleAr, i18n.language);
+  const description = pick(activeProject.descriptionEn, activeProject.descriptionAr, i18n.language);
+  const category = pick(activeProject.categoryEn, activeProject.categoryAr, i18n.language);
+  const activeImage = assetUrl(activeProject.image?.url)
+    ?? fallbackImages[activeIndex % fallbackImages.length];
 
   return (
-    <Section fullBleed className="bg-surface-container-low">
-      <FadeIn>
-        <EmphasisHeading
-          className="mt-4 text-3xl sm:text-5xl"
-          before={t("home.caseStudies.titleBefore")}
-          emphasis={t("home.caseStudies.titleEmphasis")}
-          after={t("home.caseStudies.titleAfter")}
-        />
-      </FadeIn>
+    <section className="relative flex min-h-[760px] w-full overflow-hidden bg-space-950">
+      <AnimatePresence initial={false} mode="sync">
+        <motion.div
+          key={activeProject.id}
+          initial={reduceMotion ? false : { opacity: 0, scale: 1.035 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.015 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.85, ease: premiumEase }}
+          className="absolute inset-0"
+        >
+          <MediaImage src={activeImage} alt={title} loading="eager" className="h-full w-full object-cover" />
+        </motion.div>
+      </AnimatePresence>
 
-      <div className="mt-14 flex flex-col gap-6">
-        {isLoading && <LoadingState />}
+      <div className="absolute inset-0 bg-linear-to-r from-space-950 via-space-950/68 to-space-950/20 rtl:bg-linear-to-l" />
+      <div className="absolute inset-0 bg-linear-to-t from-space-950/90 via-transparent to-space-950/45" />
+      <div className="bg-grid-fawn absolute inset-0 opacity-15" />
 
-        {!isLoading &&
-          projects.map((project, index) => {
-            const title = pick(project.titleEn, project.titleAr, i18n.language);
-            const description = pick(project.descriptionEn, project.descriptionAr, i18n.language);
-            const category = pick(project.categoryEn, project.categoryAr, i18n.language);
-            const image = assetUrl(project.image?.url) ?? fallbackImages[index % fallbackImages.length];
+      <div className="relative z-10 mx-auto flex min-h-[760px] w-full max-w-7xl flex-col px-5 py-16 sm:px-8 sm:py-20">
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-400">
+              {t("home.caseStudies.badge")}
+            </p>
+            <h2 className="mt-4 max-w-2xl text-balance text-3xl font-extrabold leading-tight text-white sm:text-5xl">
+              {t("home.caseStudies.titleBefore")}
+              <span className="text-green-400">{t("home.caseStudies.titleEmphasis")}</span>
+              {t("home.caseStudies.titleAfter")}
+            </h2>
+          </div>
 
-            return (
-              <FadeIn key={project.id} delay={index * 0.08}>
-                <div className="premium-panel group relative flex min-h-[26rem] flex-col justify-between overflow-hidden rounded-2xl sm:min-h-[30rem]">
-                  <MediaImage
-                    src={image}
-                    alt=""
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/35 to-space-950/10" />
-
-                  <div className="relative flex flex-wrap gap-2 p-6 sm:p-8">
-                    {category && (
-                      <span className="rounded-full bg-green-500 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
-                        {category}
-                      </span>
-                    )}
-                    {!project.status && (
-                      <span className="rounded-full border border-white/40 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
-                        {t("common.inactive")}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="relative flex flex-wrap items-end justify-between gap-6 p-6 sm:p-8">
-                    <div className="max-w-2xl rounded-2xl bg-space-950/40 p-5 backdrop-blur-sm">
-                      <h3 className="text-2xl font-extrabold text-white sm:text-3xl">{title}</h3>
-                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/75">{description}</p>
-                    </div>
-                    <Link
-                      to={`/projects/${project.id}`}
-                      className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-space-900 transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-premium-sm active:translate-y-0 motion-reduce:transform-none"
-                    >
-                      {t("home.caseStudies.viewCaseStudy")}
-                      <ArrowUpRight size={16} className="rtl:-scale-x-100" />
-                    </Link>
-                  </div>
-                </div>
-              </FadeIn>
-            );
-          })}
-      </div>
-
-      {!isLoading && data && data.length > 3 && (
-        <div className="mt-10 text-center">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 rounded-full bg-space-900 px-6 py-3.5 text-sm font-semibold text-white transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-space-800 hover:shadow-premium-sm active:translate-y-0 motion-reduce:transform-none"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-space-950/25 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-green-400/50 hover:bg-space-950/45 motion-reduce:transform-none"
           >
             {t("home.caseStudies.viewMore")}
             <ArrowRight size={16} className="rtl:rotate-180" />
           </Link>
         </div>
-      )}
-    </Section>
+
+        <div className="mt-auto flex flex-col gap-9 pt-20 lg:flex-row lg:items-end lg:justify-between">
+          <AnimatePresence initial={false} mode="wait">
+            <motion.div
+              key={activeProject.id}
+              initial={reduceMotion ? false : { opacity: 0, x: i18n.dir() === "rtl" ? -28 : 28 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: i18n.dir() === "rtl" ? 18 : -18 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.55, ease: premiumEase }}
+              className="max-w-2xl"
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="text-sm font-bold tracking-[0.16em] text-green-400">
+                  {String(activeIndex + 1).padStart(2, "0")} / {String(projectCount).padStart(2, "0")}
+                </p>
+                {category && (
+                  <span className="rounded-full border border-green-400/45 bg-space-950/30 px-3 py-1 text-xs font-bold uppercase tracking-wide text-green-300 backdrop-blur-md">
+                    {category}
+                  </span>
+                )}
+              </div>
+              <h3 className="mt-4 text-balance text-4xl font-extrabold leading-tight text-white sm:text-6xl">
+                {title}
+              </h3>
+              <p className="mt-5 max-w-xl text-base leading-8 text-white/72 sm:text-lg">{description}</p>
+              <Link
+                to={`/projects/${activeProject.id}`}
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-green-500 px-6 py-3 text-sm font-bold text-white transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-green-600 hover:shadow-premium-sm motion-reduce:transform-none"
+              >
+                {t("home.caseStudies.viewCaseStudy")}
+                <ArrowUpRight size={16} className="rtl:-scale-x-100" />
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+
+          {projectCount > 1 && (
+            <div className="shrink-0 lg:w-80">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={showPrevious}
+                    aria-label="Previous project"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-space-950/30 text-white backdrop-blur-md transition-colors hover:border-green-400/50 hover:bg-white/10"
+                  >
+                    <ArrowLeft size={18} className="rtl:rotate-180" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNext}
+                    aria-label="Next project"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-space-950/30 text-white backdrop-blur-md transition-colors hover:border-green-400/50 hover:bg-white/10"
+                  >
+                    <ArrowRight size={18} className="rtl:rotate-180" />
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  {projects.map((project, index) => (
+                    <button
+                      key={project.id}
+                      type="button"
+                      onClick={() => setActiveIndex(index)}
+                      aria-label={`Show ${pick(project.titleEn, project.titleAr, i18n.language)}`}
+                      aria-current={index === activeIndex ? "true" : undefined}
+                      className={`h-2 rounded-full transition-[width,background-color] duration-300 ${
+                        index === activeIndex ? "w-7 bg-green-400" : "w-2 bg-white/45 hover:bg-white/75"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5 h-px overflow-hidden bg-white/20">
+                <motion.span
+                  key={activeProject.id}
+                  initial={reduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={reduceMotion ? { duration: 0 } : { duration: ROTATION_INTERVAL / 1000, ease: "linear" }}
+                  className="block h-full origin-left bg-green-400 rtl:origin-right"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
   );
 };
