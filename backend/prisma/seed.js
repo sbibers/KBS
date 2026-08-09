@@ -5,11 +5,23 @@ const prisma = new PrismaClient();
 const OFFICIAL_SERVICES = Object.freeze([
     {
         id: 1001,
-        titleEn: "Accounting Services",
-        titleAr: "الخدمات المحاسبية",
-        descriptionEn: "Online accounting, bookkeeping, monthly closing, bank reconciliation, and financial statements.",
-        descriptionAr: "المحاسبة الإلكترونية، ومسك الدفاتر، والإغلاق المالي الشهري، والتسوية البنكية، والقوائم المالية.",
+        titleEn: "Accounting & Outsourcing Services",
+        titleAr: "خدمات المحاسبة والاستعانة بمصادر خارجية",
+        descriptionEn: "Flexible accounting and outsourcing solutions for day-to-day financial operations and accurate, organized financial records.",
+        descriptionAr: "حلول مرنة للمحاسبة والاستعانة بمصادر خارجية لدعم العمليات المالية اليومية والحفاظ على سجلات مالية دقيقة ومنظمة.",
+        detailsEn: "Online Accounting\nBookkeeping\nBookkeeping Outsourcing\nTransaction Processing\nData Processing\nAccounts Payable & Accounts Receivable (AP/AR)\nMonthly Financial Closing\nBank Reconciliation\nFinancial Statements & Reporting\nManagement Reporting",
+        detailsAr: "المحاسبة الإلكترونية\nمسك الدفاتر\nالاستعانة بمصادر خارجية لمسك الدفاتر\nمعالجة المعاملات\nمعالجة البيانات\nإدارة الحسابات الدائنة والمدينة\nالإغلاق المالي الشهري\nالتسوية البنكية\nالقوائم المالية والتقارير\nالتقارير الإدارية",
         displayOrder: 0
+    },
+    {
+        id: 1009,
+        titleEn: "Catch-Up Bookkeeping & Accounting Cleanup",
+        titleAr: "استدراك مسك الدفاتر وتنظيف الحسابات",
+        descriptionEn: "We organize incomplete, outdated, or disorganized accounting records and bring the books up to date for accurate financial reporting.",
+        descriptionAr: "ننظم السجلات المحاسبية غير المكتملة أو القديمة أو غير المرتبة، ونحدّث الدفاتر لضمان دقة التقارير المالية.",
+        detailsEn: "Catch-Up Bookkeeping\nAccounting Cleanup\nAccount Reconciliation\nHistorical Transaction Review\nFinancial Records Organization",
+        detailsAr: "استدراك مسك الدفاتر\nتنظيف الحسابات\nتسوية الحسابات\nمراجعة المعاملات التاريخية\nتنظيم السجلات المالية",
+        displayOrder: 1
     },
     {
         id: 1002,
@@ -17,7 +29,9 @@ const OFFICIAL_SERVICES = Object.freeze([
         titleAr: "الامتثال والاستشارات الضريبية",
         descriptionEn: "Income tax, sales tax (VAT), tax planning, clearance certificates, and advisory support.",
         descriptionAr: "ضريبة الدخل، وضريبة المبيعات (القيمة المضافة)، والتخطيط الضريبي، وشهادات المخالصة، والدعم الاستشاري.",
-        displayOrder: 1
+        detailsEn: "Income Tax\nSales Tax (VAT)\nTax Compliance\nTax Planning\nTax Clearance Certificates\nTax Advisory Services",
+        detailsAr: "ضريبة الدخل\nضريبة المبيعات (القيمة المضافة)\nالامتثال الضريبي\nالتخطيط الضريبي\nشهادات المخالصة الضريبية\nخدمات الاستشارات الضريبية",
+        displayOrder: 2
     },
     {
         id: 1003,
@@ -25,7 +39,9 @@ const OFFICIAL_SERVICES = Object.freeze([
         titleAr: "خدمات المدير المالي الافتراضي",
         descriptionEn: "Budgeting, financial planning, cash flow management, executive reporting, and KPI dashboards.",
         descriptionAr: "إعداد الموازنات، والتخطيط المالي، وإدارة التدفقات النقدية، والتقارير التنفيذية، ولوحات مؤشرات الأداء الرئيسية.",
-        displayOrder: 2
+        detailsEn: "Budget Preparation\nFinancial Planning\nCash Flow Management\nExecutive Reporting\nKPI Dashboards\nFinancial Decision Support",
+        detailsAr: "إعداد الموازنة\nالتخطيط المالي\nإدارة التدفقات النقدية\nالتقارير التنفيذية\nلوحات مؤشرات الأداء الرئيسية\nدعم القرارات المالية",
+        displayOrder: 3
     },
     {
         id: 1004,
@@ -33,15 +49,19 @@ const OFFICIAL_SERVICES = Object.freeze([
         titleAr: "إدارة الرواتب",
         descriptionEn: "Payroll processing, social security calculations, reporting, and labour law compliance.",
         descriptionAr: "معالجة الرواتب، وحسابات الضمان الاجتماعي، وإعداد التقارير، والامتثال لقانون العمل.",
-        displayOrder: 3
+        detailsEn: "Payroll Processing\nSocial Security Calculations\nPayroll Reports\nEmployee Reporting\nCompliance with Labor & Social Security Regulations",
+        detailsAr: "معالجة الرواتب\nحسابات الضمان الاجتماعي\nتقارير الرواتب\nتقارير الموظفين\nالامتثال لأنظمة العمل والضمان الاجتماعي",
+        displayOrder: 4
     },
     {
         id: 1005,
-        titleEn: "Financial Systems Design",
-        titleAr: "تصميم الأنظمة المالية",
+        titleEn: "Financial Systems Design & Development",
+        titleAr: "تصميم وتطوير الأنظمة المالية",
         descriptionEn: "System design, chart of accounts, process automation, policies, and system implementation.",
         descriptionAr: "تصميم الأنظمة، ودليل الحسابات، وأتمتة العمليات، والسياسات، وتنفيذ الأنظمة.",
-        displayOrder: 4
+        detailsEn: "Financial System Design\nChart of Accounts Development\nFinancial Process Automation\nFinancial Policies & Procedures Development\nAccounting System Implementation",
+        detailsAr: "تصميم النظام المالي\nتطوير دليل الحسابات\nأتمتة العمليات المالية\nتطوير السياسات والإجراءات المالية\nتنفيذ النظام المحاسبي",
+        displayOrder: 5
     },
     {
         id: 1006,
@@ -49,71 +69,99 @@ const OFFICIAL_SERVICES = Object.freeze([
         titleAr: "استشارات الأعمال",
         descriptionEn: "Restructuring, cost analysis, pricing strategy, internal controls, SOPs, and efficiency gains.",
         descriptionAr: "إعادة الهيكلة، وتحليل التكاليف، واستراتيجية التسعير، والضوابط الداخلية، وإجراءات التشغيل القياسية، وتحسين الكفاءة.",
-        displayOrder: 5
-    },
-    {
-        id: 1007,
-        titleEn: "Dashboards & Reporting",
-        titleAr: "لوحات المعلومات والتقارير",
-        descriptionEn: "Financial dashboards, KPIs, management reporting, performance analysis, and decision support.",
-        descriptionAr: "لوحات المعلومات المالية، ومؤشرات الأداء الرئيسية، والتقارير الإدارية، وتحليل الأداء، ودعم القرار.",
+        detailsEn: "Business Restructuring\nCost Analysis\nPricing Strategies\nInternal Controls\nPolicies & Procedures (SOPs)\nOperational Efficiency Improvement",
+        detailsAr: "إعادة هيكلة الأعمال\nتحليل التكاليف\nاستراتيجيات التسعير\nالضوابط الداخلية\nالسياسات والإجراءات (إجراءات التشغيل القياسية)\nتحسين الكفاءة التشغيلية",
         displayOrder: 6
     },
     {
+        id: 1007,
+        titleEn: "Financial Dashboards & Reporting",
+        titleAr: "لوحات المعلومات والتقارير المالية",
+        descriptionEn: "Financial dashboards, KPIs, management reporting, performance analysis, and decision support.",
+        descriptionAr: "لوحات المعلومات المالية، ومؤشرات الأداء الرئيسية، والتقارير الإدارية، وتحليل الأداء، ودعم القرار.",
+        detailsEn: "Financial Dashboards\nKey Performance Indicators (KPIs)\nManagement Reporting\nFinancial Performance Analysis\nDecision Support",
+        detailsAr: "لوحات المعلومات المالية\nمؤشرات الأداء الرئيسية\nالتقارير الإدارية\nتحليل الأداء المالي\nدعم القرار",
+        displayOrder: 7
+    },
+    {
         id: 1008,
-        titleEn: "AI-Powered Finance",
-        titleAr: "الحلول المالية المدعومة بالذكاء الاصطناعي",
+        titleEn: "AI-Powered Finance Solutions",
+        titleAr: "حلول مالية مدعومة بالذكاء الاصطناعي",
         descriptionEn: "Process automation, AI-driven reporting, digital transformation, and cloud-based solutions.",
         descriptionAr: "أتمتة العمليات، والتقارير المدعومة بالذكاء الاصطناعي، والتحول الرقمي، والحلول السحابية.",
-        displayOrder: 7
+        detailsEn: "Financial Process Automation\nAI-Driven Financial Reporting\nDigital Transformation\nCloud-Based Financial Solutions\nFinancial Process Optimization",
+        detailsAr: "أتمتة العمليات المالية\nالتقارير المالية المدعومة بالذكاء الاصطناعي\nالتحول الرقمي\nالحلول المالية السحابية\nتحسين العمليات المالية",
+        displayOrder: 8
     }
 ]);
 
 const LEGACY_OFFICIAL_TITLES = new Map([
-    [1001, new Set(["Accounting & Bookkeeping", "Accounting Services"])],
+    [1001, new Set(["Accounting & Bookkeeping", "Accounting Services", "Accounting & Outsourcing Services"])],
     [1002, new Set(["Tax Consulting & Compliance", "Tax Compliance & Advisory"])],
     [1003, new Set(["Business Consulting", "Virtual CFO Services"])],
     [1004, new Set(["Auditing & Assurance", "Payroll Management"])],
-    [1005, new Set(["Software & Digital Solutions", "Financial Systems Design"])],
+    [1005, new Set(["Software & Digital Solutions", "Financial Systems Design", "Financial Systems Design & Development"])],
     [1006, new Set(["Business Advisory"])],
-    [1007, new Set(["Dashboards & Reporting"])],
-    [1008, new Set(["AI-Powered Finance"])]
+    [1007, new Set(["Dashboards & Reporting", "Financial Dashboards & Reporting"])],
+    [1008, new Set(["AI-Powered Finance", "AI-Powered Finance Solutions"])]
 ]);
 
 const OFFICIAL_ABOUT = {
     aboutTextEn:
-        "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, tax advisory, and business consulting services. We help businesses build robust financial systems, streamline their financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data.\n\n" +
+        "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, accounting outsourcing, tax advisory, and business consulting services.\n\n" +
+        "We help businesses build robust financial systems, streamline financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data.\n\n" +
         "As a strategic financial partner, we deliver integrated financial solutions that combine professional expertise, modern technology, and industry best practices to support business growth, improve financial performance, and achieve long-term sustainability.",
     aboutTextAr:
-        "KBS هي شركة متخصصة في المحاسبة واستشارات الأعمال، تقدم خدمات الإدارة المالية والمحاسبة الإلكترونية والاستشارات الضريبية واستشارات الأعمال. نساعد الشركات على بناء أنظمة مالية متينة، وتبسيط عملياتها المالية، وضمان الامتثال للأنظمة، واتخاذ قرارات مدروسة تستند إلى بيانات مالية دقيقة.\n\n" +
+        "KBS هي شركة متخصصة في المحاسبة واستشارات الأعمال، تقدم خدمات الإدارة المالية والمحاسبة الإلكترونية والاستعانة بمصادر خارجية للمحاسبة والاستشارات الضريبية واستشارات الأعمال.\n\n" +
+        "نساعد الشركات على بناء أنظمة مالية متينة، وتبسيط العمليات المالية، وضمان الامتثال للأنظمة، واتخاذ قرارات مدروسة تستند إلى بيانات مالية دقيقة.\n\n" +
         "وباعتبارنا شريكاً مالياً استراتيجياً، نقدم حلولاً مالية متكاملة تجمع بين الخبرة المهنية والتقنية الحديثة وأفضل الممارسات في القطاع لدعم نمو الأعمال وتحسين الأداء المالي وتحقيق الاستدامة على المدى الطويل.",
     whyKbs: [
         {
-            en: "Specialised professional team\nAccounting, tax, and financial advisory specialists with deep cross-industry exposure.",
-            ar: "فريق مهني متخصص\nمتخصصون في المحاسبة والضرائب والاستشارات المالية يتمتعون بخبرة واسعة في مختلف القطاعات."
+            en: "Comprehensive financial and business solutions under one roof.",
+            ar: "حلول مالية وتجارية متكاملة تحت سقف واحد."
         },
         {
-            en: "Technology-driven solutions\nCloud-based platforms and automation that replace manual effort with reliable process.",
-            ar: "حلول قائمة على التقنية\nمنصات سحابية وأتمتة تستبدل الجهد اليدوي بعمليات موثوقة."
+            en: "Over 20 years of practical experience.",
+            ar: "أكثر من 20 عاماً من الخبرة العملية."
         },
         {
-            en: "Accurate financial reporting\nReporting you can act on — built for informed, timely management decisions.",
-            ar: "تقارير مالية دقيقة\nتقارير قابلة للتنفيذ، مصممة لاتخاذ قرارات إدارية مدروسة وفي الوقت المناسب."
+            en: "A specialized team of accounting, tax, and financial advisory professionals.",
+            ar: "فريق متخصص من خبراء المحاسبة والضرائب والاستشارات المالية."
         },
         {
-            en: "Compliance expertise\nFull financial and tax compliance, managed proactively rather than reactively.",
-            ar: "خبرة في الامتثال\nامتثال مالي وضريبي كامل يُدار بصورة استباقية لا تفاعلية."
+            en: "Flexible solutions tailored to businesses of different sizes and requirements.",
+            ar: "حلول مرنة مصممة للشركات باختلاف أحجامها ومتطلباتها."
         },
         {
-            en: "Long-term business partnership\nFlexible engagement models that scale as your business grows.",
-            ar: "شراكة أعمال طويلة الأمد\nنماذج تعاون مرنة تتوسع مع نمو أعمالك."
+            en: "Accounting outsourcing and back-office support capabilities.",
+            ar: "قدرات في الاستعانة بمصادر خارجية للمحاسبة ودعم الأعمال الخلفية."
+        },
+        {
+            en: "Cloud-based and technology-driven financial solutions.",
+            ar: "حلول مالية سحابية قائمة على التقنية."
+        },
+        {
+            en: "Accurate financial reporting for informed decision-making.",
+            ar: "تقارير مالية دقيقة لاتخاذ قرارات مدروسة."
+        },
+        {
+            en: "Strong commitment to financial and tax compliance.",
+            ar: "التزام قوي بالامتثال المالي والضريبي."
+        },
+        {
+            en: "A strategic partnership approach focused on long-term business value.",
+            ar: "نهج شراكة استراتيجية يركز على قيمة الأعمال طويلة الأجل."
         }
     ]
 };
 
+const LEGACY_ABOUT_TEXT_EN =
+    "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, tax advisory, and business consulting services. We help businesses build robust financial systems, streamline their financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data.\n\n" +
+    "As a strategic financial partner, we deliver integrated financial solutions that combine professional expertise, modern technology, and industry best practices to support business growth, improve financial performance, and achieve long-term sustainability.";
+
 const OFFICIAL_STATISTICS = [
     { id: 1001, titleEn: "Years of Experience", titleAr: "عاماً من الخبرة", value: "20+" },
-    { id: 1002, titleEn: "Service Lines", titleAr: "خطوط خدمات", value: "8" },
+    { id: 1002, titleEn: "Service Lines", titleAr: "مسارات خدمية", value: "9" },
     { id: 1003, titleEn: "Integrated Practice", titleAr: "ممارسة متكاملة", value: "1" },
     { id: 1004, titleEn: "Stage Engagement Methodology", titleAr: "مراحل لمنهجية العمل", value: "6" }
 ];
@@ -134,9 +182,12 @@ const toServiceData = (service, includeId = false) => {
         titleAr: service.titleAr,
         descriptionEn: service.descriptionEn,
         descriptionAr: service.descriptionAr,
+        detailsEn: service.detailsEn,
+        detailsAr: service.detailsAr,
+        displayOrder: service.displayOrder,
         status: true
     };
-    return includeId ? { id: service.id, displayOrder: service.displayOrder, ...data } : data;
+    return includeId ? { id: service.id, ...data } : data;
 };
 
 async function seedOfficialServices() {
@@ -173,7 +224,7 @@ async function seedOfficialServices() {
         await tx.$queryRaw`
             SELECT setval(
                 pg_get_serial_sequence('"Service"', 'id'),
-                GREATEST((SELECT MAX(id) FROM "Service"), 1008),
+                GREATEST((SELECT MAX(id) FROM "Service"), 1009),
                 true
             )
         `;
@@ -183,8 +234,14 @@ async function seedOfficialServices() {
 }
 
 async function seedSingletonDefaults() {
-    if ((await prisma.aboutPage.count()) === 0) {
+    const aboutPage = await prisma.aboutPage.findFirst({ orderBy: { id: "asc" } });
+    if (!aboutPage) {
         await prisma.aboutPage.create({ data: OFFICIAL_ABOUT });
+    } else if ([LEGACY_ABOUT_TEXT_EN, OFFICIAL_ABOUT.aboutTextEn].includes(aboutPage.aboutTextEn)) {
+        await prisma.aboutPage.update({
+            where: { id: aboutPage.id },
+            data: OFFICIAL_ABOUT
+        });
     }
 
     if ((await prisma.settings.count()) === 0) {
@@ -194,6 +251,11 @@ async function seedSingletonDefaults() {
     if ((await prisma.statistic.count()) === 0) {
         await prisma.statistic.createMany({
             data: OFFICIAL_STATISTICS.map((statistic) => ({ ...statistic, status: true }))
+        });
+    } else {
+        await prisma.statistic.updateMany({
+            where: { id: 1002, titleEn: "Service Lines", value: { in: ["8", "9"] } },
+            data: { titleAr: "مسارات خدمية", value: "9" }
         });
     }
 }

@@ -9,33 +9,51 @@ import {
 } from "../validation/about.validation";
 
 export const DEFAULT_ABOUT_TEXT_EN =
-    "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, tax advisory, and business consulting services. We help businesses build robust financial systems, streamline their financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data.\n\n" +
+    "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, accounting outsourcing, tax advisory, and business consulting services.\n\n" +
+    "We help businesses build robust financial systems, streamline financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data.\n\n" +
     "As a strategic financial partner, we deliver integrated financial solutions that combine professional expertise, modern technology, and industry best practices to support business growth, improve financial performance, and achieve long-term sustainability.";
 
 export const DEFAULT_ABOUT_TEXT_AR =
-    "KBS هي شركة متخصصة في المحاسبة واستشارات الأعمال، تقدم خدمات الإدارة المالية والمحاسبة الإلكترونية والاستشارات الضريبية واستشارات الأعمال. نساعد الشركات على بناء أنظمة مالية متينة، وتبسيط عملياتها المالية، وضمان الامتثال للأنظمة، واتخاذ قرارات مدروسة تستند إلى بيانات مالية دقيقة.\n\n" +
+    "KBS هي شركة متخصصة في المحاسبة واستشارات الأعمال، تقدم خدمات الإدارة المالية والمحاسبة الإلكترونية والاستعانة بمصادر خارجية للمحاسبة والاستشارات الضريبية واستشارات الأعمال.\n\n" +
+    "نساعد الشركات على بناء أنظمة مالية متينة، وتبسيط العمليات المالية، وضمان الامتثال للأنظمة، واتخاذ قرارات مدروسة تستند إلى بيانات مالية دقيقة.\n\n" +
     "وباعتبارنا شريكاً مالياً استراتيجياً، نقدم حلولاً مالية متكاملة تجمع بين الخبرة المهنية والتقنية الحديثة وأفضل الممارسات في القطاع لدعم نمو الأعمال وتحسين الأداء المالي وتحقيق الاستدامة على المدى الطويل.";
 
 export const DEFAULT_WHY_KBS = [
     {
-        en: "Specialised professional team\nAccounting, tax, and financial advisory specialists with deep cross-industry exposure.",
-        ar: "فريق مهني متخصص\nمتخصصون في المحاسبة والضرائب والاستشارات المالية يتمتعون بخبرة واسعة في مختلف القطاعات."
+        en: "Comprehensive financial and business solutions under one roof.",
+        ar: "حلول مالية وتجارية متكاملة تحت سقف واحد."
     },
     {
-        en: "Technology-driven solutions\nCloud-based platforms and automation that replace manual effort with reliable process.",
-        ar: "حلول قائمة على التقنية\nمنصات سحابية وأتمتة تستبدل الجهد اليدوي بعمليات موثوقة."
+        en: "Over 20 years of practical experience.",
+        ar: "أكثر من 20 عاماً من الخبرة العملية."
     },
     {
-        en: "Accurate financial reporting\nReporting you can act on — built for informed, timely management decisions.",
-        ar: "تقارير مالية دقيقة\nتقارير قابلة للتنفيذ، مصممة لاتخاذ قرارات إدارية مدروسة وفي الوقت المناسب."
+        en: "A specialized team of accounting, tax, and financial advisory professionals.",
+        ar: "فريق متخصص من خبراء المحاسبة والضرائب والاستشارات المالية."
     },
     {
-        en: "Compliance expertise\nFull financial and tax compliance, managed proactively rather than reactively.",
-        ar: "خبرة في الامتثال\nامتثال مالي وضريبي كامل يُدار بصورة استباقية لا تفاعلية."
+        en: "Flexible solutions tailored to businesses of different sizes and requirements.",
+        ar: "حلول مرنة مصممة للشركات باختلاف أحجامها ومتطلباتها."
     },
     {
-        en: "Long-term business partnership\nFlexible engagement models that scale as your business grows.",
-        ar: "شراكة أعمال طويلة الأمد\nنماذج تعاون مرنة تتوسع مع نمو أعمالك."
+        en: "Accounting outsourcing and back-office support capabilities.",
+        ar: "قدرات في الاستعانة بمصادر خارجية للمحاسبة ودعم الأعمال الخلفية."
+    },
+    {
+        en: "Cloud-based and technology-driven financial solutions.",
+        ar: "حلول مالية سحابية قائمة على التقنية."
+    },
+    {
+        en: "Accurate financial reporting for informed decision-making.",
+        ar: "تقارير مالية دقيقة لاتخاذ قرارات مدروسة."
+    },
+    {
+        en: "Strong commitment to financial and tax compliance.",
+        ar: "التزام قوي بالامتثال المالي والضريبي."
+    },
+    {
+        en: "A strategic partnership approach focused on long-term business value.",
+        ar: "نهج شراكة استراتيجية يركز على قيمة الأعمال طويلة الأجل."
     }
 ];
 

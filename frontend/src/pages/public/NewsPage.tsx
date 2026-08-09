@@ -87,7 +87,7 @@ export const NewsPage = () => {
       )}
 
       <CTASection
-        image={placeholders.contactHero}
+        image={placeholders.reportingCta}
         titleBefore={t("news.cta.titleBefore")}
         titleEmphasis={t("news.cta.titleEmphasis")}
         titleAfter={t("news.cta.titleAfter")}

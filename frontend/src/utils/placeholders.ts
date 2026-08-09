@@ -10,6 +10,7 @@ export const placeholders = {
   homeCta: "/assets/images/home-cta-banner.png",
   servicesClosingCta: "/assets/images/services-cta-banner.png",
   projectsCta: "/assets/images/projects-cta-banner.png",
+  reportingCta: "/assets/images/reporting-cta-banner.png",
   caseStudyAccounting: "/assets/images/case-study-accounting-placeholder.jpg",
   caseStudyTax: "/assets/images/case-study-tax-placeholder.jpg",
   caseStudyProgramming: "/assets/images/case-study-programming-placeholder.jpg",

@@ -19,19 +19,19 @@
   },
   "about": {
     "title": "About Us",
-    "subtitle": "A specialised financial partner for growing business",
+    "subtitle": "A specialized accounting and business advisory firm",
     "aboutEyebrow": "About Us",
-    "aboutHeading": "A specialised financial partner for growing business",
+    "aboutHeading": "Accounting & Business Advisory",
     "whyEyebrow": "Why KBS?",
-    "whyHeading": "A partner chosen for substance, not scale",
-    "whyIntro": "Comprehensive financial and business solutions under one roof — delivered by a strategic partner committed to long-term value.",
+    "whyHeading": "Why KBS?",
+    "whyIntro": "A strategic partnership approach focused on long-term business value.",
     "teamEyebrow": "Our Team",
     "teamHeading": "Experience behind every engagement",
-    "teamIntro": "KBS is backed by a team of experienced accountants and financial consultants with extensive expertise across various industries. Combining technical knowledge with practical experience, our professionals deliver integrated financial solutions that help clients achieve their business objectives with confidence and efficiency.",
+    "teamIntro": "KBS is backed by a team of experienced accountants and financial consultants with expertise across various industries. Combining technical knowledge with practical experience, our professionals deliver integrated financial solutions that help clients achieve their business objectives with confidence and efficiency.",
     "noTeam": "Team profiles to be added",
     "qualityEyebrow": "Quality & Compliance",
     "qualityHeading": "Built on standards clients can trust",
-    "qualityBody": "We are committed to delivering accounting and financial services that comply with the highest professional standards, local regulations, and international best practices. Through strong governance and effective internal controls, we ensure service excellence, accurate financial reporting, and lasting client confidence.",
+    "qualityBody": "We are committed to delivering accounting and financial services in accordance with high professional standards, applicable local regulations, and international best practices. Through strong governance and effective internal controls, we focus on service quality, accurate financial reporting, regulatory compliance, and building lasting client confidence.",
     "qualityPillars": {
       "professional": { "title": "Professional standards", "description": "Work delivered to recognised professional benchmarks." },
       "regulatory": { "title": "Regulatory alignment", "description": "Local regulations and international best practice applied." },
@@ -114,7 +114,7 @@
     },
     "trust": {
       "title": "What Defines Our Practice",
-      "subtitle": "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, tax advisory, and business consulting services. We help businesses build robust financial systems, streamline their financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data. As a strategic financial partner, we deliver integrated financial solutions that combine professional expertise, modern technology, and industry best practices to support business growth, improve financial performance, and achieve long-term sustainability.",
+      "subtitle": "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, accounting outsourcing, tax advisory, and business consulting services. We help businesses build robust financial systems, streamline financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data. As a strategic financial partner, we deliver integrated financial solutions that combine professional expertise, modern technology, and industry best practices to support business growth, improve financial performance, and achieve long-term sustainability.",
       "values": {
         "trustworthiness": {
           "title": "Financial expertise",
@@ -181,27 +181,27 @@
       "steps": {
         "understand": {
           "title": "Understand business needs",
-          "description": "We start by understanding your business model, priorities, and where finance must support them."
+          "description": "We begin by understanding the client's business model, financial requirements, priorities, and operational needs."
         },
         "assess": {
           "title": "Assess financial position",
-          "description": "A clear-eyed assessment of your current financial position, records, controls, and exposure."
+          "description": "We evaluate the existing financial records, processes, systems, controls, and reporting structure."
         },
         "design": {
-          "title": "Design financial solutions",
-          "description": "We design the most suitable financial solution — structure, systems, policies, and reporting."
+          "title": "Design the financial solution",
+          "description": "We develop a financial solution tailored to the client's needs, including the appropriate systems, processes, policies, and reporting structure."
         },
         "implement": {
-          "title": "Implement systems",
-          "description": "Implementation of the financial system, with your team trained on the way it will be run."
+          "title": "Implement the solution",
+          "description": "We implement the agreed financial systems and processes to establish an efficient and organized financial operation."
         },
         "monitor": {
           "title": "Monitor and report",
-          "description": "Ongoing support, monitoring, and reporting so performance stays visible month to month."
+          "description": "We provide ongoing monitoring, support, and financial reporting to maintain visibility over performance."
         },
         "improve": {
           "title": "Continuous improvement",
-          "description": "Optimisation as the business evolves — refining process, cost, and reporting over time."
+          "description": "We continuously review and improve financial processes, reporting, and operational efficiency as the business evolves."
         }
       }
     },
@@ -238,17 +238,22 @@
     "industries": {
       "badge": "Industries We Serve",
       "title": "Sector experience across the business landscape",
-      "subtitle": "Each sector carries its own cost structure, compliance profile, and reporting rhythm. We adapt our methodology to the industry we are serving.",
-      "flexible": "Flexible solutions tailored to businesses of all sizes — comprehensive financial and business services under one roof."
+      "subtitle": "KBS provides financial and accounting solutions tailored to the needs of businesses across a range of industries.",
+      "flexible": "Flexible solutions tailored to businesses of different sizes and requirements."
     },
     "benefitsLabel": "Service Detail",
     "benefits": {
       "accounting": [
         "Online Accounting",
         "Bookkeeping",
+        "Bookkeeping Outsourcing",
+        "Transaction Processing",
+        "Data Processing",
+        "Accounts Payable & Accounts Receivable (AP/AR)",
         "Monthly Financial Closing",
         "Bank Reconciliation",
-        "Financial Statements & Reporting"
+        "Financial Statements & Reporting",
+        "Management Reporting"
       ],
       "tax": [
         "Income Tax",
@@ -281,27 +286,27 @@
       "steps": {
         "consultation": {
           "title": "Understand business needs",
-          "description": "We start by understanding your business model, priorities, and where finance must support them."
+          "description": "We begin by understanding the client's business model, financial requirements, priorities, and operational needs."
         },
         "analysis": {
           "title": "Assess financial position",
-          "description": "A clear-eyed assessment of your current financial position, records, controls, and exposure."
+          "description": "We evaluate the existing financial records, processes, systems, controls, and reporting structure."
         },
         "solution": {
-          "title": "Design financial solutions",
-          "description": "We design the most suitable financial solution — structure, systems, policies, and reporting."
+          "title": "Design the financial solution",
+          "description": "We develop a financial solution tailored to the client's needs, including the appropriate systems, processes, policies, and reporting structure."
         },
         "implementation": {
-          "title": "Implement systems",
-          "description": "Implementation of the financial system, with your team trained on the way it will be run."
+          "title": "Implement the solution",
+          "description": "We implement the agreed financial systems and processes to establish an efficient and organized financial operation."
         },
         "monitoring": {
           "title": "Monitor and report",
-          "description": "Ongoing support, monitoring, and reporting so performance stays visible month to month."
+          "description": "We provide ongoing monitoring, support, and financial reporting to maintain visibility over performance."
         },
         "improvement": {
           "title": "Continuous improvement",
-          "description": "Optimisation as the business evolves — refining process, cost, and reporting over time."
+          "description": "We continuously review and improve financial processes, reporting, and operational efficiency as the business evolves."
         }
       }
     },
