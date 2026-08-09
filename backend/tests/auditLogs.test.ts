@@ -129,6 +129,37 @@ describe("Audit logs", () => {
         expect(page3.body.data.length).toBe(1);
     });
 
+    it("filters audit logs by the selected local calendar day", async () => {
+        const { admin, token } = await createSuperAdmin();
+
+        await prisma.auditLog.createMany({
+            data: [
+                { adminId: admin.id, action: "UPDATE", tableName: "SETTINGS", recordId: 1, createdAt: new Date("2026-08-08T20:59:59.000Z") },
+                { adminId: admin.id, action: "UPDATE", tableName: "SETTINGS", recordId: 2, createdAt: new Date("2026-08-08T21:00:00.000Z") },
+                { adminId: admin.id, action: "UPDATE", tableName: "SETTINGS", recordId: 3, createdAt: new Date("2026-08-09T20:59:59.000Z") },
+                { adminId: admin.id, action: "UPDATE", tableName: "SETTINGS", recordId: 4, createdAt: new Date("2026-08-09T21:00:00.000Z") }
+            ]
+        });
+
+        const res = await request(app)
+            .get("/api/audit-logs?date=2026-08-09&timezoneOffset=-180")
+            .set("Authorization", `Bearer ${token}`);
+
+        expect(res.status).toBe(200);
+        expect(res.body.data.map((log: { recordId: number }) => log.recordId)).toEqual([3, 2]);
+        expect(res.body.pagination.total).toBe(2);
+    });
+
+    it("rejects an invalid audit-log date", async () => {
+        const { token } = await createSuperAdmin();
+
+        const res = await request(app)
+            .get("/api/audit-logs?date=2026-02-31")
+            .set("Authorization", `Bearer ${token}`);
+
+        expect(res.status).toBe(400);
+    });
+
     it("rejects invalid pagination query params with 400", async () => {
         const { token } = await createSuperAdmin();
 

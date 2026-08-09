@@ -17,6 +17,15 @@
     "contact": "تواصل معنا",
     "adminLogin": "دخول الإدارة"
   },
+  "publicNavbar": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "services": "الخدمات",
+    "projects": "المشاريع",
+    "news": "الرؤى",
+    "careers": "الوظائف",
+    "contact": "التواصل"
+  },
   "about": {
     "title": "من نحن",
     "subtitle": "شركة متخصصة في المحاسبة واستشارات الأعمال",
@@ -700,9 +709,49 @@
     },
     "auditLogs": {
       "title": "سجل النشاطات",
-      "action": "الإجراء",
-      "table": "الجدول",
-      "recordId": "رقم السجل",
+      "day": "تاريخ النشاط",
+      "today": "اليوم",
+      "noLogsForDay": "لم يُسجّل أي نشاط في هذا اليوم.",
+      "activity": "النشاط",
+      "page": "الصفحة",
+      "activityTarget": "{{entity}} رقم {{id}}",
+      "actions": {
+        "CREATE": "إنشاء",
+        "UPDATE": "تعديل",
+        "DELETE": "حذف"
+      },
+      "entities": {
+        "SERVICE": "خدمة",
+        "PROJECT": "مشروع",
+        "NEWS": "محتوى رؤى",
+        "JOB": "وظيفة",
+        "APPLICATION": "طلب توظيف",
+        "IMAGE": "عنصر وسائط",
+        "SECTION": "قسم في الموقع",
+        "SETTINGS": "الإعدادات",
+        "MESSAGE": "رسالة أو طلب خدمة",
+        "SERVICE_REQUEST": "طلب خدمة",
+        "STATISTIC": "إحصائية",
+        "ADMIN": "حساب مسؤول",
+        "ABOUT_PAGE": "محتوى من نحن",
+        "EMPLOYEE": "موظف",
+        "PAGE_HERO": "صورة صفحة"
+      },
+      "pages": {
+        "about": "من نحن",
+        "services": "الخدمات",
+        "projects": "المشاريع",
+        "insights": "الرؤى",
+        "careers": "الوظائف",
+        "contactAndRequests": "التواصل / طلبات الخدمات",
+        "serviceRequests": "طلبات الخدمات",
+        "applications": "طلبات التوظيف",
+        "media": "مكتبة الوسائط",
+        "settings": "الإعدادات",
+        "security": "الأمان",
+        "dashboard": "لوحة التحكم",
+        "websiteContent": "محتوى الموقع"
+      },
       "admin": "المسؤول",
       "when": "الوقت"
     }

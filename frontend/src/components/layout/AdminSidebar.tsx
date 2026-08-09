@@ -23,20 +23,20 @@ import { useAuth } from "@/context/AuthContext";
 import { cn } from "@/utils/cn";
 
 const items = [
-  { to: "/admin", key: "dashboard", icon: LayoutDashboard, end: true },
-  { to: "/admin/about", key: "about", icon: Info },
-  { to: "/admin/services", key: "services", icon: Briefcase },
-  { to: "/admin/projects", key: "projects", icon: FolderKanban },
-  { to: "/admin/news", key: "news", icon: Newspaper },
-  { to: "/admin/jobs", key: "jobs", icon: BadgeCheck },
-  { to: "/admin/applications", key: "applications", icon: FileText },
-  { to: "/admin/service-requests", key: "serviceRequests", icon: MessageSquareText },
-  { to: "/admin/messages", key: "messages", icon: Mail },
-  { to: "/admin/media", key: "images", icon: ImageIcon },
-  { to: "/admin/analytics", key: "analytics", icon: ChartNoAxesCombined },
-  { to: "/admin/settings", key: "settings", icon: SettingsIcon },
-  { to: "/admin/security", key: "security", icon: KeyRound },
-  { to: "/admin/audit-logs", key: "auditLogs", icon: ScrollText },
+  { to: "/admin", label: "admin.sidebar.dashboard", icon: LayoutDashboard, end: true },
+  { to: "/admin/about", label: "publicNavbar.about", icon: Info },
+  { to: "/admin/services", label: "publicNavbar.services", icon: Briefcase },
+  { to: "/admin/projects", label: "publicNavbar.projects", icon: FolderKanban },
+  { to: "/admin/news", label: "publicNavbar.news", icon: Newspaper },
+  { to: "/admin/jobs", label: "publicNavbar.careers", icon: BadgeCheck },
+  { to: "/admin/messages", label: "publicNavbar.contact", icon: Mail },
+  { to: "/admin/service-requests", label: "admin.sidebar.serviceRequests", icon: MessageSquareText },
+  { to: "/admin/applications", label: "admin.sidebar.applications", icon: FileText },
+  { to: "/admin/media", label: "admin.sidebar.images", icon: ImageIcon },
+  { to: "/admin/analytics", label: "admin.sidebar.analytics", icon: ChartNoAxesCombined },
+  { to: "/admin/settings", label: "admin.sidebar.settings", icon: SettingsIcon },
+  { to: "/admin/security", label: "admin.sidebar.security", icon: KeyRound },
+  { to: "/admin/audit-logs", label: "admin.sidebar.auditLogs", icon: ScrollText },
 ];
 
 export const AdminSidebar = ({ onNavigate }: { onNavigate?: () => void }) => {
@@ -64,7 +64,7 @@ export const AdminSidebar = ({ onNavigate }: { onNavigate?: () => void }) => {
             }
           >
             <item.icon size={18} />
-            {t(`admin.sidebar.${item.key}`)}
+            {t(item.label)}
           </NavLink>
         ))}
       </nav>

@@ -9,11 +9,11 @@ import { cn } from "@/utils/cn";
 
 const links = [
   { to: "/", key: "home" },
+  { to: "/about", key: "about" },
   { to: "/services", key: "services" },
   { to: "/projects", key: "projects" },
   { to: "/news", key: "news" },
   { to: "/careers", key: "careers" },
-  { to: "/about", key: "about" },
   { to: "/contact", key: "contact" },
 ];
 
@@ -70,7 +70,7 @@ export const Navbar = () => {
                   )
                 }
               >
-                {t(`nav.${link.key}`)}
+                {t(`publicNavbar.${link.key}`)}
               </NavLink>
             ))}
           </div>
@@ -114,7 +114,7 @@ export const Navbar = () => {
                       )
                     }
                   >
-                    {t(`nav.${link.key}`)}
+                    {t(`publicNavbar.${link.key}`)}
                   </NavLink>
                 ))}
                 <div className="mt-3 flex items-center justify-end border-t border-white/10 px-4 pt-3">

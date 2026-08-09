@@ -3,6 +3,11 @@ import { prisma } from "../config/database";
 import { AppError } from "../utils/AppError";
 import { createAuditLog } from "./auditLog.service";
 
+const SERVICE_REQUEST_SUBJECT_PREFIX = "[SERVICE_REQUEST] ";
+const auditEntityForMessage = (subject: string | null) =>
+    subject?.startsWith(SERVICE_REQUEST_SUBJECT_PREFIX)
+        ? "SERVICE_REQUEST" as const
+        : "MESSAGE" as const;
 
 export const submitMessage = async (
     data: Prisma.MessageCreateInput
@@ -73,7 +78,7 @@ export const updateMessageStatus = async (
         }
     });
 
-    await createAuditLog(adminId, "UPDATE", "MESSAGE", updated.id);
+    await createAuditLog(adminId, "UPDATE", auditEntityForMessage(message.subject), updated.id);
 
     return updated;
 
@@ -102,6 +107,6 @@ export const deleteMessage = async (
         }
     });
 
-    await createAuditLog(adminId, "DELETE", "MESSAGE", id);
+    await createAuditLog(adminId, "DELETE", auditEntityForMessage(message.subject), id);
 
 };

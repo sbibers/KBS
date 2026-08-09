@@ -13,6 +13,7 @@ export type AuditEntity =
     | "SECTION"
     | "SETTINGS"
     | "MESSAGE"
+    | "SERVICE_REQUEST"
     | "STATISTIC"
     | "ADMIN"
     | "ABOUT_PAGE"
@@ -50,13 +51,26 @@ export const createAuditLog = async (
 
 export const getAuditLogs = async (
     page: number,
-    limit: number
+    limit: number,
+    date?: string,
+    timezoneOffset = 0
 ) => {
 
     const skip = (page - 1) * limit;
+    const where = date
+        ? (() => {
+            const [year, month, day] = date.split("-").map(Number);
+            const offsetMilliseconds = timezoneOffset * 60 * 1000;
+            const start = new Date(Date.UTC(year, month - 1, day) + offsetMilliseconds);
+            const end = new Date(Date.UTC(year, month - 1, day + 1) + offsetMilliseconds);
+
+            return { createdAt: { gte: start, lt: end } };
+        })()
+        : {};
 
     const [data, total] = await Promise.all([
         prisma.auditLog.findMany({
+            where,
             skip,
             take: limit,
             orderBy: {
@@ -72,7 +86,7 @@ export const getAuditLogs = async (
                 }
             }
         }),
-        prisma.auditLog.count()
+        prisma.auditLog.count({ where })
     ]);
 
     return {

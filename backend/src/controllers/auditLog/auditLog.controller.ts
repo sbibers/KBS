@@ -11,9 +11,9 @@ export const getAllAuditLogs = async (
     res: Response
 ) => {
 
-    const { page, limit } = req.pagination!;
+    const { page, limit, date, timezoneOffset = 0 } = req.pagination!;
 
-    const result = await getAuditLogs(page, limit);
+    const result = await getAuditLogs(page, limit, date, timezoneOffset);
 
     res.json(result);
 

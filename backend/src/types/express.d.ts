@@ -8,6 +8,8 @@ declare global {
             pagination?: {
                 page: number;
                 limit: number;
+                date?: string;
+                timezoneOffset?: number;
             };
             analyticsDateRange?: AnalyticsDateRange;
         }

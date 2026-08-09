@@ -17,6 +17,15 @@
     "contact": "Contact Us",
     "adminLogin": "Admin Login"
   },
+  "publicNavbar": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "projects": "Projects",
+    "news": "Insights",
+    "careers": "Careers",
+    "contact": "Contact"
+  },
   "about": {
     "title": "About Us",
     "subtitle": "A specialized accounting and business advisory firm",
@@ -688,9 +697,49 @@
     },
     "auditLogs": {
       "title": "Audit Logs",
-      "action": "Action",
-      "table": "Table",
-      "recordId": "Record ID",
+      "day": "Activity date",
+      "today": "Today",
+      "noLogsForDay": "No activity was recorded on this day.",
+      "activity": "Activity",
+      "page": "Page",
+      "activityTarget": "{{entity}} #{{id}}",
+      "actions": {
+        "CREATE": "Created",
+        "UPDATE": "Updated",
+        "DELETE": "Deleted"
+      },
+      "entities": {
+        "SERVICE": "Service",
+        "PROJECT": "Project",
+        "NEWS": "Insight",
+        "JOB": "Career",
+        "APPLICATION": "Application",
+        "IMAGE": "Media item",
+        "SECTION": "Website section",
+        "SETTINGS": "Settings",
+        "MESSAGE": "Message or request",
+        "SERVICE_REQUEST": "Service request",
+        "STATISTIC": "Statistic",
+        "ADMIN": "Administrator account",
+        "ABOUT_PAGE": "About content",
+        "EMPLOYEE": "Employee",
+        "PAGE_HERO": "Page image"
+      },
+      "pages": {
+        "about": "About",
+        "services": "Services",
+        "projects": "Projects",
+        "insights": "Insights",
+        "careers": "Careers",
+        "contactAndRequests": "Contact / Service Requests",
+        "serviceRequests": "Service Requests",
+        "applications": "Applications",
+        "media": "Media Library",
+        "settings": "Settings",
+        "security": "Security",
+        "dashboard": "Dashboard",
+        "websiteContent": "Website Content"
+      },
       "admin": "Admin",
       "when": "When"
     }
