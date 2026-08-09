@@ -108,6 +108,13 @@
       "titleEmphasis": "needs",
       "titleAfter": "",
       "subtitle": "Choose the service you need and describe the problem or challenge you are facing. Our team will review your request and contact you.",
+      "formEyebrow": "Consultation request",
+      "formTitle": "Share a few details",
+      "steps": {
+        "choose": "Choose the right service",
+        "describe": "Tell us what you need",
+        "connect": "Our team contacts you"
+      },
       "name": "Name",
       "email": "Email address",
       "phone": "Phone number (optional)",
