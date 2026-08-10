@@ -101,8 +101,8 @@ export const CaseStudiesSection = () => {
         </motion.div>
       </AnimatePresence>
 
-      <div className="absolute inset-0 bg-linear-to-r from-space-950 via-space-950/68 to-space-950/20 rtl:bg-linear-to-l" />
-      <div className="absolute inset-0 bg-linear-to-t from-space-950/90 via-transparent to-space-950/45" />
+      <div className="absolute inset-0 bg-linear-to-r from-space-950/58 via-space-950/34 to-space-950/8 rtl:bg-linear-to-l" />
+      <div className="absolute inset-0 bg-linear-to-t from-space-950/48 via-transparent to-space-950/18" />
       <div className="bg-grid-fawn absolute inset-0 opacity-15" />
 
       <div className="relative z-10 mx-auto flex min-h-[760px] w-full max-w-7xl flex-col px-5 py-16 sm:px-8 sm:py-20">

@@ -4,9 +4,10 @@ import { trackEvent } from "@/analytics/umami";
 
 interface LanguageSwitcherProps {
   variant?: "light" | "dark";
+  className?: string;
 }
 
-export const LanguageSwitcher = ({ variant = "light" }: LanguageSwitcherProps) => {
+export const LanguageSwitcher = ({ variant = "light", className }: LanguageSwitcherProps) => {
   const { i18n } = useTranslation();
   const isLight = variant === "light";
 
@@ -29,7 +30,8 @@ export const LanguageSwitcher = ({ variant = "light" }: LanguageSwitcherProps) =
         "rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none",
         isLight
           ? "border-white/20 text-white hover:bg-white/10"
-          : "border-space-800/15 text-space-800 hover:bg-space-800/5"
+          : "border-space-800/15 text-space-800 hover:bg-space-800/5",
+        className
       )}
       aria-label="Switch language"
     >

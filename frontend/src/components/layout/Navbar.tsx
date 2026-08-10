@@ -52,9 +52,9 @@ export const Navbar = () => {
             : "border-transparent bg-transparent shadow-none hover:border-white/10 hover:bg-space-900/95 hover:shadow-premium-sm hover:backdrop-blur-lg"
         )}
       >
-        <nav className="flex w-full items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+        <nav className="flex min-h-20 w-full items-center justify-between px-6 py-5 sm:px-10 lg:min-h-24 lg:px-12 lg:py-6">
           <Link to="/" aria-label="KBS home" className="rounded-xl focus-visible:outline-offset-4">
-            <Logo />
+            <Logo className="[&>span:first-child]:h-11 [&>span:first-child]:w-11 [&>span:last-child]:text-xl" />
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">
@@ -65,7 +65,7 @@ export const Navbar = () => {
                 end={link.to === "/"}
                 className={({ isActive }) =>
                   cn(
-                    "rounded-full px-4 py-2 text-sm font-semibold transition-[color,background-color] duration-300 motion-reduce:transition-none",
+                    "rounded-full px-4 py-2.5 text-base font-semibold transition-[color,background-color] duration-300 motion-reduce:transition-none xl:px-5 xl:text-lg",
                     isActive ? "bg-white/10 text-fawn-400" : "text-white/80 hover:text-white"
                   )
                 }
@@ -75,18 +75,18 @@ export const Navbar = () => {
             ))}
           </div>
 
-          <div className="hidden items-center lg:flex">
-            <LanguageSwitcher />
+          <div className="hidden scale-105 items-center lg:flex">
+            <LanguageSwitcher className="text-base xl:text-lg" />
           </div>
 
           <button
-            className="rounded-lg p-2 text-white transition-colors duration-300 hover:bg-white/10 lg:hidden"
+            className="rounded-lg p-3 text-white transition-colors duration-300 hover:bg-white/10 lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={open}
             aria-controls="mobile-navigation"
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
+            {open ? <X size={26} /> : <Menu size={26} />}
           </button>
         </nav>
 
@@ -109,7 +109,7 @@ export const Navbar = () => {
                     onClick={() => setOpen(false)}
                     className={({ isActive }) =>
                       cn(
-                        "rounded-xl px-4 py-2.5 text-sm font-medium transition-[color,background-color] duration-300",
+                        "rounded-xl px-4 py-3 text-base font-medium transition-[color,background-color] duration-300",
                         isActive ? "bg-white/10 text-fawn-400" : "text-white/80"
                       )
                     }
@@ -118,7 +118,7 @@ export const Navbar = () => {
                   </NavLink>
                 ))}
                 <div className="mt-3 flex items-center justify-end border-t border-white/10 px-4 pt-3">
-                  <LanguageSwitcher />
+                  <LanguageSwitcher className="text-base" />
                 </div>
               </div>
             </motion.div>
