@@ -25,6 +25,7 @@ const ApplicationFormPage = lazy(() =>
   import("@/pages/public/ApplicationFormPage").then((m) => ({ default: m.ApplicationFormPage }))
 );
 const ContactPage = lazy(() => import("@/pages/public/ContactPage").then((m) => ({ default: m.ContactPage })));
+const PriceAssessmentPage = lazy(() => import("@/pages/public/PriceAssessmentPage").then((m) => ({ default: m.PriceAssessmentPage })));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
 
 const LoginPage = lazy(() => import("@/admin/pages/LoginPage").then((m) => ({ default: m.LoginPage })));
@@ -48,6 +49,7 @@ const AdminSecurityPage = lazy(() => import("@/admin/pages/SecurityPage").then((
 const AdminAuditLogsPage = lazy(() =>
   import("@/admin/pages/AuditLogsPage").then((m) => ({ default: m.AdminAuditLogsPage }))
 );
+const AdminAssessmentPage = lazy(() => import("@/admin/pages/AssessmentPage").then((m) => ({ default: m.AdminAssessmentPage })));
 
 function App() {
   return (
@@ -66,6 +68,7 @@ function App() {
         <Route path="/careers" element={<CareersPage />} />
         <Route path="/careers/:id/apply" element={<ApplicationFormPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/price-assessment" element={<PriceAssessmentPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
@@ -101,6 +104,7 @@ function App() {
         <Route path="settings" element={<AdminSettingsPage />} />
         <Route path="security" element={<AdminSecurityPage />} />
         <Route path="audit-logs" element={<AdminAuditLogsPage />} />
+        <Route path="price-assessment" element={<AdminAssessmentPage />} />
       </Route>
       </Routes>
     </>

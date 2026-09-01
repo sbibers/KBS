@@ -54,10 +54,10 @@ model Image {
 
   uploadedBy Admin @relation(fields: [uploadedById], references: [id])
 
-  services Service[]
-  projects Project[]
-  news     News[]
-  employees Employee[]
+  services   Service[]
+  projects   Project[]
+  news       News[]
+  employees  Employee[]
   pageHeroes PageHero[]
 
   settings Settings?
@@ -134,18 +134,18 @@ enum NewsStatus {
 }
 
 model News {
-  id          Int        @id @default(autoincrement())
-  authorId    Int
-  imageId     Int?
-  titleEn     String     @db.VarChar(255)
-  titleAr     String     @db.VarChar(255)
-  contentEn   String
-  contentAr   String
+  id           Int        @id @default(autoincrement())
+  authorId     Int
+  imageId      Int?
+  titleEn      String     @db.VarChar(255)
+  titleAr      String     @db.VarChar(255)
+  contentEn    String
+  contentAr    String
   displayOrder Int        @default(0)
-  status      NewsStatus @default(DRAFT)
-  publishedAt DateTime?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  status       NewsStatus @default(DRAFT)
+  publishedAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   author Admin  @relation(fields: [authorId], references: [id])
   image  Image? @relation(fields: [imageId], references: [id])
@@ -213,6 +213,22 @@ enum MessageStatus {
   NEW
   READ
   REPLIED
+}
+
+enum AssessmentQuestionType {
+  SHORT_TEXT
+  LONG_TEXT
+  NUMBER
+  YES_NO
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+}
+
+enum AssessmentSubmissionStatus {
+  NEW
+  REVIEWED
+  CONTACTED
+  COMPLETED
 }
 
 model Message {
@@ -325,4 +341,136 @@ model AuditLog {
   admin Admin @relation(fields: [adminId], references: [id])
 
   @@index([createdAt])
+}
+
+// ======================
+// PRICE & BUSINESS ASSESSMENT
+// ======================
+
+model AssessmentSection {
+  id                 Int      @id @default(autoincrement())
+  seedKey            String?  @unique @db.VarChar(100)
+  titleEn            String   @db.VarChar(255)
+  titleAr            String   @db.VarChar(255)
+  descriptionEn      String?
+  descriptionAr      String?
+  displayOrder       Int      @default(0)
+  isActive           Boolean  @default(true)
+  showClassification Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  questions       AssessmentQuestion[]
+  classifications AssessmentClassification[]
+  submissions     AssessmentSubmission[]
+
+  @@index([isActive, displayOrder])
+}
+
+model AssessmentQuestion {
+  id                 Int                    @id @default(autoincrement())
+  seedKey            String?                @unique @db.VarChar(100)
+  sectionId          Int
+  textEn             String
+  textAr             String
+  helpTextEn         String?
+  helpTextAr         String?
+  type               AssessmentQuestionType
+  isRequired         Boolean                @default(false)
+  contributesToScore Boolean                @default(false)
+  displayOrder       Int                    @default(0)
+  isActive           Boolean                @default(true)
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+
+  section AssessmentSection          @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  options AssessmentQuestionOption[]
+  answers AssessmentAnswer[]
+
+  @@index([sectionId, isActive, displayOrder])
+}
+
+model AssessmentQuestionOption {
+  id           Int      @id @default(autoincrement())
+  seedKey      String?  @unique @db.VarChar(120)
+  questionId   Int
+  textEn       String   @db.VarChar(500)
+  textAr       String   @db.VarChar(500)
+  points       Int      @default(0)
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  question AssessmentQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId, isActive, displayOrder])
+}
+
+model AssessmentClassification {
+  id           Int      @id @default(autoincrement())
+  sectionId    Int
+  nameEn       String   @db.VarChar(150)
+  nameAr       String   @db.VarChar(150)
+  minScore     Int
+  maxScore     Int
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  section     AssessmentSection      @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  submissions AssessmentSubmission[]
+
+  @@index([sectionId, isActive, minScore, maxScore])
+}
+
+model AssessmentSubmission {
+  id                           Int                        @id @default(autoincrement())
+  sectionId                    Int?
+  classificationId             Int?
+  companyName                  String                     @db.VarChar(150)
+  contactPersonName            String                     @db.VarChar(150)
+  email                        String                     @db.VarChar(150)
+  phone                        String?                    @db.VarChar(50)
+  sectionTitleEnSnapshot       String                     @db.VarChar(255)
+  sectionTitleArSnapshot       String                     @db.VarChar(255)
+  classificationNameEnSnapshot String?                    @db.VarChar(150)
+  classificationNameArSnapshot String?                    @db.VarChar(150)
+  classificationMinSnapshot    Int?
+  classificationMaxSnapshot    Int?
+  totalScore                   Int                        @default(0)
+  status                       AssessmentSubmissionStatus @default(NEW)
+  createdAt                    DateTime                   @default(now())
+  updatedAt                    DateTime                   @updatedAt
+
+  section        AssessmentSection?        @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  classification AssessmentClassification? @relation(fields: [classificationId], references: [id], onDelete: SetNull)
+  answers        AssessmentAnswer[]
+
+  @@index([createdAt])
+  @@index([sectionId, status, createdAt])
+  @@index([classificationId, createdAt])
+  @@index([email])
+}
+
+model AssessmentAnswer {
+  id                      Int                    @id @default(autoincrement())
+  submissionId            Int
+  questionId              Int?
+  questionTextEnSnapshot  String
+  questionTextArSnapshot  String
+  questionTypeSnapshot    AssessmentQuestionType
+  questionOrderSnapshot   Int
+  answerValueSnapshot     Json
+  answerDisplayEnSnapshot String
+  answerDisplayArSnapshot String
+  pointsAwarded           Int                    @default(0)
+  createdAt               DateTime               @default(now())
+
+  submission AssessmentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  question   AssessmentQuestion?  @relation(fields: [questionId], references: [id], onDelete: SetNull)
+
+  @@index([submissionId, questionOrderSnapshot])
+  @@index([questionId])
 }

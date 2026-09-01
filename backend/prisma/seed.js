@@ -1,4 +1,5 @@
 const { PrismaClient } = require("@prisma/client");
+const { assessmentSeedSections } = require("./assessment-seed-data");
 
 const prisma = new PrismaClient();
 
@@ -260,12 +261,81 @@ async function seedSingletonDefaults() {
     }
 }
 
+async function seedClientAssessment() {
+    return prisma.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT 1 AS "locked" FROM pg_advisory_xact_lock(12625720)`;
+
+        let sectionsCreated = 0;
+        let questionsCreated = 0;
+        let optionsCreated = 0;
+
+        for (const sectionData of assessmentSeedSections) {
+            const { questions, ...sectionFields } = sectionData;
+            let section = await tx.assessmentSection.findUnique({
+                where: { seedKey: sectionFields.seedKey }
+            });
+
+            if (!section) {
+                section = await tx.assessmentSection.create({
+                    data: {
+                        ...sectionFields,
+                        isActive: true,
+                        showClassification: false
+                    }
+                });
+                sectionsCreated += 1;
+            }
+
+            for (const questionData of questions) {
+                const { options, ...questionFields } = questionData;
+                let question = await tx.assessmentQuestion.findUnique({
+                    where: { seedKey: questionFields.seedKey }
+                });
+
+                if (!question) {
+                    question = await tx.assessmentQuestion.create({
+                        data: {
+                            ...questionFields,
+                            sectionId: section.id,
+                            isActive: true
+                        }
+                    });
+                    questionsCreated += 1;
+                }
+
+                for (const option of options) {
+                    const existing = await tx.assessmentQuestionOption.findUnique({
+                        where: { seedKey: option.seedKey },
+                        select: { id: true }
+                    });
+                    if (existing) continue;
+
+                    await tx.assessmentQuestionOption.create({
+                        data: {
+                            ...option,
+                            questionId: question.id,
+                            isActive: true
+                        }
+                    });
+                    optionsCreated += 1;
+                }
+            }
+        }
+
+        return { sectionsCreated, questionsCreated, optionsCreated };
+    });
+}
+
 async function main() {
     const services = await seedOfficialServices();
     await seedSingletonDefaults();
+    const assessment = await seedClientAssessment();
 
     console.log(
         `[seed] Official KBS services: ${services.created} created, ${services.updated} updated, ${services.skipped} skipped.`
+    );
+    console.log(
+        `[seed] Client assessment: ${assessment.sectionsCreated} sections, ${assessment.questionsCreated} questions, ${assessment.optionsCreated} options created.`
     );
 }
 

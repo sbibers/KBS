@@ -39,10 +39,10 @@ describe("Image uploads", () => {
         expect(res.status).toBe(400);
     });
 
-    it("rejects a file over the 5MB size limit", async () => {
+    it("rejects a file over the 50MB size limit", async () => {
         const { token } = await createSuperAdmin();
 
-        const oversized = Buffer.alloc(6 * 1024 * 1024, 1);
+        const oversized = Buffer.alloc(51 * 1024 * 1024, 1);
 
         const res = await request(app)
             .post("/api/images")
@@ -50,7 +50,7 @@ describe("Image uploads", () => {
             .attach("image", oversized, "big.png");
 
         expect(res.status).toBe(400);
-        expect(res.body.message).toBe("File too large. Maximum size is 5MB.");
+        expect(res.body.message).toBe("File too large. Maximum size is 50MB.");
     });
 
     it("blocks upload without authentication", async () => {

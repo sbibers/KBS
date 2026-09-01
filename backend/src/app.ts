@@ -22,6 +22,7 @@ import auditLogRoutes from "./routes/auditLog/auditLog.routes";
 import analyticsRoutes from "./routes/analytics/analytics.routes";
 import aboutRoutes from "./routes/about/about.routes";
 import pageHeroRoutes from "./routes/pageHero/pageHero.routes";
+import assessmentRoutes from "./routes/assessment/assessment.routes";
 import { notFoundHandler, errorHandler } from "./middleware/error.middleware";
 
 
@@ -175,6 +176,12 @@ app.use(
 app.use(
     "/api/admin/analytics",
     analyticsRoutes
+);
+
+// Configurable Price & Business Assessment (public flow + protected admin CRUD)
+app.use(
+    "/api/assessments",
+    assessmentRoutes
 );
 
 

@@ -18,7 +18,7 @@ describe("About Us content", () => {
         expect(response.status).toBe(200);
         expect(response.body.aboutTextEn).toContain("specialized accounting");
         expect(response.body.aboutTextAr).toContain("متخصصة");
-        expect(response.body.whyKbs).toHaveLength(5);
+        expect(response.body.whyKbs).toHaveLength(9);
         expect(response.body.whyKbs[0]).toEqual(expect.objectContaining({ en: expect.any(String), ar: expect.any(String) }));
         expect(response.body.employees).toEqual([]);
     });

@@ -8,7 +8,7 @@ export interface ImageRecord {
   createdAt: string;
 }
 
-export type PageHeroKey = "HOME" | "ABOUT" | "SERVICES" | "PROJECTS" | "REPORTING" | "CAREERS" | "CONTACT";
+export type PageHeroKey = "HOME" | "ABOUT" | "SERVICES" | "PROJECTS" | "REPORTING" | "CAREERS" | "CONTACT" | "ASSESSMENT";
 
 export interface PageHero {
   id: number;
@@ -186,4 +186,98 @@ export interface Paginated<T> {
     total: number;
     totalPages: number;
   };
+}
+
+export type AssessmentQuestionType =
+  | "SHORT_TEXT"
+  | "LONG_TEXT"
+  | "NUMBER"
+  | "YES_NO"
+  | "SINGLE_CHOICE"
+  | "MULTIPLE_CHOICE";
+
+export type AssessmentSubmissionStatus = "NEW" | "REVIEWED" | "CONTACTED" | "COMPLETED";
+
+export interface AssessmentOption {
+  id: number;
+  questionId?: number;
+  textEn: string;
+  textAr: string;
+  points?: number;
+  displayOrder: number;
+  isActive?: boolean;
+}
+
+export interface AssessmentQuestion {
+  id: number;
+  sectionId?: number;
+  textEn: string;
+  textAr: string;
+  helpTextEn: string | null;
+  helpTextAr: string | null;
+  type: AssessmentQuestionType;
+  isRequired: boolean;
+  contributesToScore?: boolean;
+  displayOrder: number;
+  isActive?: boolean;
+  options: AssessmentOption[];
+}
+
+export interface AssessmentClassification {
+  id: number;
+  sectionId: number;
+  nameEn: string;
+  nameAr: string;
+  minScore: number;
+  maxScore: number;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+export interface AssessmentSectionSummary {
+  id: number;
+  titleEn: string;
+  titleAr: string;
+  descriptionEn: string | null;
+  descriptionAr: string | null;
+  displayOrder: number;
+  showClassification: boolean;
+  _count?: { questions: number; submissions?: number };
+}
+
+export interface AssessmentSection extends AssessmentSectionSummary {
+  isActive?: boolean;
+  questions: AssessmentQuestion[];
+  classifications?: AssessmentClassification[];
+}
+
+export interface AssessmentAnswerSnapshot {
+  id: number;
+  questionTextEnSnapshot: string;
+  questionTextArSnapshot: string;
+  questionTypeSnapshot: AssessmentQuestionType;
+  questionOrderSnapshot: number;
+  answerValueSnapshot: unknown;
+  answerDisplayEnSnapshot: string;
+  answerDisplayArSnapshot: string;
+  pointsAwarded: number;
+}
+
+export interface AssessmentSubmission {
+  id: number;
+  sectionId: number | null;
+  classificationId: number | null;
+  companyName: string;
+  contactPersonName: string;
+  email: string;
+  phone: string | null;
+  sectionTitleEnSnapshot: string;
+  sectionTitleArSnapshot: string;
+  classificationNameEnSnapshot: string | null;
+  classificationNameArSnapshot: string | null;
+  totalScore: number;
+  status: AssessmentSubmissionStatus;
+  createdAt: string;
+  updatedAt: string;
+  answers?: AssessmentAnswerSnapshot[];
 }

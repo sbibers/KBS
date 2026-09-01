@@ -24,6 +24,12 @@ export const resetDatabase = async () => {
 
     await prisma.$transaction([
         prisma.auditLog.deleteMany(),
+        prisma.assessmentAnswer.deleteMany(),
+        prisma.assessmentSubmission.deleteMany(),
+        prisma.assessmentQuestionOption.deleteMany(),
+        prisma.assessmentQuestion.deleteMany(),
+        prisma.assessmentClassification.deleteMany(),
+        prisma.assessmentSection.deleteMany(),
         prisma.employee.deleteMany(),
         prisma.aboutPage.deleteMany(),
         prisma.application.deleteMany(),
