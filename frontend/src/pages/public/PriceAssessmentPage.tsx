@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight, Building2, CheckCircle2, ClipboardCheck, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ClipboardCheck, Send } from "lucide-react";
 import { assessmentsApi, type AssessmentAnswerValue } from "@/api/assessments.api";
 import type { AssessmentQuestion, AssessmentSectionSummary } from "@/types/models";
 import { HeroBanner } from "@/components/shared/HeroBanner";
@@ -174,12 +174,9 @@ export const PriceAssessmentPage = () => {
             </button>
             <Card className="overflow-hidden">
               <div className="bg-space-950 px-6 py-6 text-white sm:px-9">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-green-400">{t("assessment.progress", { current: Math.min(questionIndex + 1, totalSteps), total: totalSteps })}</p>
-                    <h2 className="mt-2 text-2xl font-extrabold">{pick(sectionQuery.data.titleEn, sectionQuery.data.titleAr, i18n.language)}</h2>
-                  </div>
-                  <Building2 className="text-fawn-400" size={30} />
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-green-400">{t("assessment.progress", { current: Math.min(questionIndex + 1, totalSteps), total: totalSteps })}</p>
+                  <h2 className="mt-2 text-2xl font-extrabold">{pick(sectionQuery.data.titleEn, sectionQuery.data.titleAr, i18n.language)}</h2>
                 </div>
                 <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-green-500 transition-all" style={{ width: `${progress}%` }} /></div>
               </div>

@@ -23,7 +23,11 @@ export type AuditEntity =
     | "ASSESSMENT_QUESTION"
     | "ASSESSMENT_OPTION"
     | "ASSESSMENT_CLASSIFICATION"
-    | "ASSESSMENT_SUBMISSION";
+    | "ASSESSMENT_SUBMISSION"
+    | "PRICING_MARKET"
+    | "PRICING_GROUP"
+    | "PRICING_PACKAGE"
+    | "PRICING_CONTENT";
 
 
 export const createAuditLog = async (

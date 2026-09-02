@@ -474,3 +474,147 @@ model AssessmentAnswer {
   @@index([submissionId, questionOrderSnapshot])
   @@index([questionId])
 }
+
+// ======================
+// PACKAGES & PRICING
+// ======================
+
+model PricingMarket {
+  id            Int      @id @default(autoincrement())
+  seedKey       String?  @unique @db.VarChar(100)
+  countryCode   String   @unique @db.Char(2)
+  countryNameEn String   @db.VarChar(100)
+  countryNameAr String   @db.VarChar(100)
+  currencyCode  String   @db.Char(3)
+  isDefault     Boolean  @default(false)
+  displayOrder  Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  groups          PricingPackageGroup[]
+  contentSections PricingContentSection[]
+
+  @@index([isActive, displayOrder])
+}
+
+model PricingPackageGroup {
+  id                    Int      @id @default(autoincrement())
+  seedKey               String?  @unique @db.VarChar(120)
+  marketId              Int
+  code                  String   @db.VarChar(50)
+  titleEn               String?  @db.VarChar(255)
+  titleAr               String?  @db.VarChar(255)
+  descriptionEn         String?
+  descriptionAr         String?
+  monthlyLabelEn        String?  @db.VarChar(255)
+  monthlyLabelAr        String?  @db.VarChar(255)
+  annualLabelEn         String?  @db.VarChar(255)
+  annualLabelAr         String?  @db.VarChar(255)
+  pricingNoteEn         String?
+  pricingNoteAr         String?
+  annualDiscountPercent Decimal? @db.Decimal(5, 2)
+  displayOrder          Int      @default(0)
+  isActive              Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  market   PricingMarket    @relation(fields: [marketId], references: [id], onDelete: Cascade)
+  packages PricingPackage[]
+
+  @@unique([marketId, code])
+  @@index([marketId, isActive, displayOrder])
+}
+
+model PricingPackage {
+  id                 Int      @id @default(autoincrement())
+  seedKey            String?  @unique @db.VarChar(140)
+  groupId            Int
+  nameEn             String   @db.VarChar(255)
+  nameAr             String   @db.VarChar(255)
+  descriptionEn      String?
+  descriptionAr      String?
+  currencyCode       String   @db.Char(3)
+  monthlyPrice       Decimal  @db.Decimal(14, 2)
+  monthlyPriceFrom   Boolean  @default(false)
+  annualPrice        Decimal? @db.Decimal(14, 2)
+  annualPriceFrom    Boolean  @default(false)
+  transactionLimitEn String?  @db.VarChar(100)
+  transactionLimitAr String?  @db.VarChar(100)
+  employeeLimitEn    String?  @db.VarChar(100)
+  employeeLimitAr    String?  @db.VarChar(100)
+  summaryEn          String?
+  summaryAr          String?
+  featuresIntroEn    String?
+  featuresIntroAr    String?
+  priceNoteEn        String?
+  priceNoteAr        String?
+  displayOrder       Int      @default(0)
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  group    PricingPackageGroup     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  features PricingPackageFeature[]
+
+  @@index([groupId, isActive, displayOrder])
+  @@index([currencyCode])
+}
+
+model PricingPackageFeature {
+  id           Int      @id @default(autoincrement())
+  seedKey      String?  @unique @db.VarChar(170)
+  packageId    Int
+  type         String   @db.VarChar(30)
+  textEn       String
+  textAr       String
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  package PricingPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@index([packageId, type, isActive, displayOrder])
+}
+
+model PricingContentSection {
+  id           Int      @id @default(autoincrement())
+  seedKey      String?  @unique @db.VarChar(140)
+  marketId     Int
+  type         String   @db.VarChar(30)
+  titleEn      String?  @db.VarChar(255)
+  titleAr      String?  @db.VarChar(255)
+  bodyEn       String?
+  bodyAr       String?
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  market PricingMarket               @relation(fields: [marketId], references: [id], onDelete: Cascade)
+  items  PricingContentSectionItem[]
+
+  @@index([marketId, isActive, displayOrder])
+}
+
+model PricingContentSectionItem {
+  id           Int      @id @default(autoincrement())
+  seedKey      String?  @unique @db.VarChar(170)
+  sectionId    Int
+  textEn       String
+  textAr       String
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  section PricingContentSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@index([sectionId, isActive, displayOrder])
+}
+
+model SeedImport {
+  key         String   @id @db.VarChar(100)
+  completedAt DateTime @default(now())
+}

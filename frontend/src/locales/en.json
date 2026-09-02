@@ -21,6 +21,7 @@
     "home": "Home",
     "about": "About",
     "services": "Services",
+    "packages": "Packages",
     "assessment": "Assessment",
     "projects": "Projects",
     "news": "Insights",
@@ -54,6 +55,30 @@
     "noClassification": "No classification rule matches this score yet",
     "score": "Total score: {{score}}",
     "anotherAssessment": "Complete another section"
+  },
+  "packages": {
+    "title": "Packages & Pricing",
+    "subtitle": "Country-specific accounting and tax packages designed around your transaction volume, team size, and compliance needs.",
+    "unsupportedEyebrow": "Packages unavailable in your region",
+    "unsupportedTitle": "Our packages are currently available in Saudi Arabia and Iraq",
+    "unsupportedBody": "We could not find a published package for your location. Contact our team and we will prepare a solution and quote for your business.",
+    "requestQuote": "Contact us for a quote",
+    "noPackages": "No active packages are currently available in this group.",
+    "from": "From",
+    "perMonth": "Monthly price",
+    "perYear": "Annual price",
+    "transactions": "Monthly transactions",
+    "employees": "Employees",
+    "groupCodes": {
+      "ACCOUNTING": "Accounting packages",
+      "TAX": "Tax packages"
+    },
+    "featureTypes": {
+      "SUITABLE_FOR": "Suitable for",
+      "INCLUDED": "Included services",
+      "NOT_INCLUDED": "Not included",
+      "SCOPE": "Customized scope"
+    }
   },
   "about": {
     "title": "About Us",
@@ -521,6 +546,7 @@
       "messages": "Messages",
       "images": "Media Library",
       "analytics": "Analytics",
+      "packages": "Packages",
       "assessment": "Price & Assessment",
       "settings": "Settings",
       "security": "Security",
@@ -694,7 +720,8 @@
         "reporting": "Reporting page",
         "careers": "Careers page",
         "contact": "Contact Us page",
-        "assessment": "Price & Assessment page"
+        "assessment": "Price & Assessment page",
+        "packages": "Packages & Pricing page"
       }
     },
     "settings": {
@@ -797,6 +824,63 @@
         "MULTIPLE_CHOICE": "Multiple choice"
       }
     },
+    "packages": {
+      "title": "Packages",
+      "countryFilter": "Country",
+      "noMarkets": "No pricing markets are configured.",
+      "marketSettings": "Market settings",
+      "groupSettings": "Package group settings",
+      "packagesCount": "packages",
+      "addPackage": "Add package",
+      "editPackage": "Edit package",
+      "features": "features",
+      "items": "items",
+      "order": "Order",
+      "marketContent": "Country coverage, exclusions, and notes",
+      "marketContentHelp": "Manage the additional bilingual information supplied for this country.",
+      "addContent": "Add content section",
+      "editContent": "Edit content section",
+      "groupCountry": "Country and package group",
+      "nameEn": "Package name (English)",
+      "nameAr": "Package name (Arabic)",
+      "descriptionEn": "Description (English)",
+      "descriptionAr": "Description (Arabic)",
+      "currency": "Currency code",
+      "monthlyPrice": "Monthly price",
+      "annualPrice": "Annual price (optional)",
+      "monthlyFrom": "Monthly price starts from",
+      "annualFrom": "Annual price starts from",
+      "transactionsEn": "Transaction limit (English)",
+      "transactionsAr": "Transaction limit (Arabic)",
+      "employeesEn": "Employee limit (English)",
+      "employeesAr": "Employee limit (Arabic)",
+      "summaryEn": "Main services summary (English)",
+      "summaryAr": "Main services summary (Arabic)",
+      "introEn": "Feature introduction (English)",
+      "introAr": "Feature introduction (Arabic)",
+      "noteEn": "Pricing note (English)",
+      "noteAr": "Pricing note (Arabic)",
+      "addFeature": "Add feature",
+      "featureEn": "Feature (English)",
+      "featureAr": "Feature (Arabic)",
+      "countryCode": "Country code",
+      "countryNameEn": "Country name (English)",
+      "countryNameAr": "Country name (Arabic)",
+      "defaultMarket": "Default fallback market",
+      "titleEn": "Title (English)",
+      "titleAr": "Title (Arabic)",
+      "monthlyLabelEn": "Monthly label (English)",
+      "monthlyLabelAr": "Monthly label (Arabic)",
+      "annualLabelEn": "Annual label (English)",
+      "annualLabelAr": "Annual label (Arabic)",
+      "discount": "Annual discount percentage",
+      "contentType": "Content type",
+      "bodyEn": "Body (English)",
+      "bodyAr": "Body (Arabic)",
+      "addItem": "Add item",
+      "itemEn": "Item (English)",
+      "itemAr": "Item (Arabic)"
+    },
     "auditLogs": {
       "title": "Audit Logs",
       "day": "Activity date",
@@ -830,7 +914,11 @@
         "ASSESSMENT_QUESTION": "Assessment question",
         "ASSESSMENT_OPTION": "Assessment option",
         "ASSESSMENT_CLASSIFICATION": "Assessment classification",
-        "ASSESSMENT_SUBMISSION": "Assessment submission"
+        "ASSESSMENT_SUBMISSION": "Assessment submission",
+        "PRICING_MARKET": "Pricing market",
+        "PRICING_GROUP": "Package group",
+        "PRICING_PACKAGE": "Package",
+        "PRICING_CONTENT": "Pricing content"
       },
       "pages": {
         "about": "About",

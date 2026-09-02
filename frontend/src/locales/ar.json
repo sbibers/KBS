@@ -21,6 +21,7 @@
     "home": "الرئيسية",
     "about": "من نحن",
     "services": "الخدمات",
+    "packages": "الباقات",
     "assessment": "التقييم",
     "projects": "المشاريع",
     "news": "الرؤى",
@@ -54,6 +55,30 @@
     "noClassification": "لا توجد قاعدة تصنيف مطابقة لهذه النتيجة بعد",
     "score": "مجموع النقاط: {{score}}",
     "anotherAssessment": "إكمال قسم آخر"
+  },
+  "packages": {
+    "title": "الباقات والأسعار",
+    "subtitle": "باقات محاسبية وضريبية خاصة بكل دولة ومصممة حسب حجم المعاملات وعدد الموظفين واحتياجات الامتثال.",
+    "unsupportedEyebrow": "الباقات غير متاحة في منطقتك",
+    "unsupportedTitle": "باقاتنا متاحة حاليًا في المملكة العربية السعودية والعراق",
+    "unsupportedBody": "لم نتمكن من العثور على باقة منشورة لموقعك. تواصل مع فريقنا وسنعد حلاً وعرض سعر يناسب أعمالك.",
+    "requestQuote": "تواصل معنا لطلب عرض سعر",
+    "noPackages": "لا توجد باقات مفعلة حاليًا في هذه المجموعة.",
+    "from": "ابتداءً من",
+    "perMonth": "السعر الشهري",
+    "perYear": "السعر السنوي",
+    "transactions": "المعاملات الشهرية",
+    "employees": "الموظفون",
+    "groupCodes": {
+      "ACCOUNTING": "الباقات المحاسبية",
+      "TAX": "الباقات الضريبية"
+    },
+    "featureTypes": {
+      "SUITABLE_FOR": "مناسبة لـ",
+      "INCLUDED": "الخدمات المشمولة",
+      "NOT_INCLUDED": "غير مشمول",
+      "SCOPE": "النطاق المخصص"
+    }
   },
   "about": {
     "title": "من نحن",
@@ -533,6 +558,7 @@
       "messages": "الرسائل",
       "images": "مكتبة الوسائط",
       "analytics": "التحليلات",
+      "packages": "الباقات",
       "assessment": "السعر والتقييم",
       "settings": "الإعدادات",
       "security": "الأمان",
@@ -706,7 +732,8 @@
         "reporting": "صفحة التقارير",
         "careers": "صفحة الوظائف",
         "contact": "صفحة تواصل معنا",
-        "assessment": "صفحة السعر والتقييم"
+        "assessment": "صفحة السعر والتقييم",
+        "packages": "صفحة الباقات والأسعار"
       }
     },
     "settings": {
@@ -809,6 +836,63 @@
         "MULTIPLE_CHOICE": "اختيارات متعددة"
       }
     },
+    "packages": {
+      "title": "الباقات",
+      "countryFilter": "الدولة",
+      "noMarkets": "لم تتم إضافة أسواق أسعار.",
+      "marketSettings": "إعدادات السوق",
+      "groupSettings": "إعدادات مجموعة الباقات",
+      "packagesCount": "باقات",
+      "addPackage": "إضافة باقة",
+      "editPackage": "تعديل الباقة",
+      "features": "ميزات",
+      "items": "عناصر",
+      "order": "الترتيب",
+      "marketContent": "نطاق الدولة والاستثناءات والملاحظات",
+      "marketContentHelp": "إدارة المعلومات الإضافية ثنائية اللغة الخاصة بهذه الدولة.",
+      "addContent": "إضافة قسم محتوى",
+      "editContent": "تعديل قسم المحتوى",
+      "groupCountry": "الدولة ومجموعة الباقات",
+      "nameEn": "اسم الباقة بالإنجليزية",
+      "nameAr": "اسم الباقة بالعربية",
+      "descriptionEn": "الوصف بالإنجليزية",
+      "descriptionAr": "الوصف بالعربية",
+      "currency": "رمز العملة",
+      "monthlyPrice": "السعر الشهري",
+      "annualPrice": "السعر السنوي (اختياري)",
+      "monthlyFrom": "السعر الشهري يبدأ من",
+      "annualFrom": "السعر السنوي يبدأ من",
+      "transactionsEn": "حد المعاملات بالإنجليزية",
+      "transactionsAr": "حد المعاملات بالعربية",
+      "employeesEn": "حد الموظفين بالإنجليزية",
+      "employeesAr": "حد الموظفين بالعربية",
+      "summaryEn": "ملخص الخدمات بالإنجليزية",
+      "summaryAr": "ملخص الخدمات بالعربية",
+      "introEn": "مقدمة الميزات بالإنجليزية",
+      "introAr": "مقدمة الميزات بالعربية",
+      "noteEn": "ملاحظة السعر بالإنجليزية",
+      "noteAr": "ملاحظة السعر بالعربية",
+      "addFeature": "إضافة ميزة",
+      "featureEn": "الميزة بالإنجليزية",
+      "featureAr": "الميزة بالعربية",
+      "countryCode": "رمز الدولة",
+      "countryNameEn": "اسم الدولة بالإنجليزية",
+      "countryNameAr": "اسم الدولة بالعربية",
+      "defaultMarket": "السوق الافتراضي",
+      "titleEn": "العنوان بالإنجليزية",
+      "titleAr": "العنوان بالعربية",
+      "monthlyLabelEn": "تسمية الشهري بالإنجليزية",
+      "monthlyLabelAr": "تسمية الشهري بالعربية",
+      "annualLabelEn": "تسمية السنوي بالإنجليزية",
+      "annualLabelAr": "تسمية السنوي بالعربية",
+      "discount": "نسبة خصم الاشتراك السنوي",
+      "contentType": "نوع المحتوى",
+      "bodyEn": "النص بالإنجليزية",
+      "bodyAr": "النص بالعربية",
+      "addItem": "إضافة عنصر",
+      "itemEn": "العنصر بالإنجليزية",
+      "itemAr": "العنصر بالعربية"
+    },
     "auditLogs": {
       "title": "سجل النشاطات",
       "day": "تاريخ النشاط",
@@ -842,7 +926,11 @@
         "ASSESSMENT_QUESTION": "سؤال التقييم",
         "ASSESSMENT_OPTION": "خيار التقييم",
         "ASSESSMENT_CLASSIFICATION": "تصنيف التقييم",
-        "ASSESSMENT_SUBMISSION": "طلب تقييم"
+        "ASSESSMENT_SUBMISSION": "طلب تقييم",
+        "PRICING_MARKET": "سوق الأسعار",
+        "PRICING_GROUP": "مجموعة باقات",
+        "PRICING_PACKAGE": "باقة",
+        "PRICING_CONTENT": "محتوى الأسعار"
       },
       "pages": {
         "about": "من نحن",

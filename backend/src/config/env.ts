@@ -54,12 +54,25 @@ if (NODE_ENV === "production" && FRONTEND_URL.includes("*")) {
     );
 }
 
+const COUNTRY_DETECTION_MODE = optionalEnv("COUNTRY_DETECTION_MODE") ??
+    (NODE_ENV === "production" ? "production" : "development");
+if (!(["development", "production"] as const).includes(COUNTRY_DETECTION_MODE as "development" | "production")) {
+    throw new Error('COUNTRY_DETECTION_MODE must be either "development" or "production"');
+}
+
+const DEV_COUNTRY_CODE = optionalEnv("DEV_COUNTRY_CODE")?.toUpperCase();
+if (DEV_COUNTRY_CODE && !/^[A-Z]{2}$/.test(DEV_COUNTRY_CODE)) {
+    throw new Error("DEV_COUNTRY_CODE must be a two-letter ISO country code");
+}
+
 export const env = {
     NODE_ENV,
     DATABASE_URL: requireNonEmptyEnv("DATABASE_URL"),
     JWT_SECRET,
     FRONTEND_URL,
     PORT,
+    COUNTRY_DETECTION_MODE: COUNTRY_DETECTION_MODE as "development" | "production",
+    DEV_COUNTRY_CODE,
     UMAMI_URL: optionalEnv("UMAMI_URL"),
     UMAMI_WEBSITE_ID: optionalEnv("UMAMI_WEBSITE_ID"),
     UMAMI_API_KEY: optionalEnv("UMAMI_API_KEY"),

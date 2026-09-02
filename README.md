@@ -113,6 +113,75 @@ Open:
 
 The public application sends analytics to the same HTTPS origin at `/umami/api/send`; Nginx forwards only collection traffic to the private Umami container.
 
+## Packages and country-specific pricing
+
+The public Packages page is available at `/packages` (`/pricing` redirects to it). Package names, descriptions, limits, monthly and annual prices, currencies, feature lists, country coverage, exclusions, notes, ordering, and visibility are stored in PostgreSQL. The spreadsheet is used only to generate the initial checked-in seed dataset; the running application never reads it.
+
+Initial markets and currencies match the approved workbook:
+
+- Saudi Arabia (`SA`) uses Saudi riyals (`SAR`).
+- Iraq (`IQ`) uses US dollars (`USD`).
+
+The initial import contains two package groups per market—accounting and tax—and is protected by the `SeedImport` marker `pricing-workbook-v1`. Once imported, later seed runs leave pricing CMS data unchanged, including administrator edits and deletions.
+
+Administrators manage this data at `/admin/packages`. Public reads are served by:
+
+- `GET /api/packages/markets`
+- `GET /api/packages/location`
+- `GET /api/packages`
+
+Country selection is fully automatic. The public page has no market selector and does not store a country preference in localStorage. The backend detection logic is:
+
+1. `DEV_COUNTRY_CODE` when `COUNTRY_DETECTION_MODE=development`.
+2. The trusted Cloudflare `CF-IPCountry` request header when `COUNTRY_DETECTION_MODE=production`.
+3. The detected code must match an active pricing market in PostgreSQL.
+
+The public packages endpoint rejects query parameters, so a visitor cannot select another market through the URL. Unsupported or missing detected countries do not receive another country's prices; the page shows a supported-markets message and a Contact/Request a Quote action instead.
+
+### Test Saudi Arabia locally
+
+Set these values in the root `.env`:
+
+```env
+COUNTRY_DETECTION_MODE=development
+DEV_COUNTRY_CODE=SA
+```
+
+Recreate the backend so it receives the environment change:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.local-https.yml up -d --force-recreate backend
+```
+
+Open or refresh `https://localhost:8443/packages`. Saudi packages must load automatically with SAR prices. No frontend rebuild or localStorage change is required.
+
+### Test Iraq locally
+
+Change only the override and recreate the backend:
+
+```env
+COUNTRY_DETECTION_MODE=development
+DEV_COUNTRY_CODE=IQ
+```
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.local-https.yml up -d --force-recreate backend
+```
+
+Refresh `/packages`. Iraq packages must load automatically with their workbook USD prices. The frontend does not need to be restarted.
+
+### Production country detection
+
+The production Compose overlay forces `COUNTRY_DETECTION_MODE=production` and clears `DEV_COUNTRY_CODE`, so a development override cannot replace production detection. Production Nginx forwards Cloudflare's `CF-IPCountry` header to Express. Restrict direct origin access to Cloudflare IP ranges; otherwise a client reaching the origin directly could spoof any HTTP header. Unsupported or missing countries see the availability/contact state and never receive Saudi or Iraqi pricing as a fallback.
+
+The workbook extractor is reproducible but is not part of runtime:
+
+```bash
+python3 backend/prisma/scripts/extract-pricing-workbook.py \
+  "/path/to/Pricing Services KSA Iraq - English Arabic.xlsx" \
+  backend/prisma/pricing-seed-data.js
+```
+
 ## Umami architecture
 
 The Docker stack contains two physically separate PostgreSQL services and volumes:
@@ -186,6 +255,8 @@ Self-hosted Umami requires a username and password login to obtain a bearer toke
 | `POSTGRES_DB` | KBS database name | No |
 | `JWT_SECRET` | KBS administrator token signing | Yes |
 | `FRONTEND_URL` | Exact browser origin accepted by the backend | No |
+| `COUNTRY_DETECTION_MODE` | `development` for local override or `production` for Cloudflare detection | No |
+| `DEV_COUNTRY_CODE` | Local pricing market simulation (`SA` or `IQ`); ignored in production mode | No |
 | `UMAMI_DB_USER` | Dedicated Umami database role | No |
 | `UMAMI_DB_PASSWORD` | Dedicated Umami database password | Yes |
 | `UMAMI_DB_NAME` | Dedicated Umami database name | No |

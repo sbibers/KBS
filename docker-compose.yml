@@ -79,6 +79,10 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       JWT_SECRET: ${JWT_SECRET}
       FRONTEND_URL: ${FRONTEND_URL}
+      # Local Docker uses an explicit development detection mode even though
+      # the compiled Node runtime is optimized with NODE_ENV=production.
+      COUNTRY_DETECTION_MODE: ${COUNTRY_DETECTION_MODE:-development}
+      DEV_COUNTRY_CODE: ${DEV_COUNTRY_CODE:-SA}
       UPLOAD_PATH: /app/uploads
       UMAMI_URL: ${UMAMI_URL:-http://umami:3000}
       UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}

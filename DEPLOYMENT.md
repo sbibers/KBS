@@ -94,6 +94,14 @@ VITE_UMAMI_URL=/umami
 
 Keep `UMAMI_WEBSITE_ID` empty only for the first startup.
 
+The production Compose overlay forces pricing detection into production mode:
+
+```env
+COUNTRY_DETECTION_MODE=production
+```
+
+It also clears `DEV_COUNTRY_CODE`, so the local override cannot affect deployed pricing. Cloudflare adds `CF-IPCountry`, production Nginx forwards it to the backend, and Express selects an active database market (`SA`/`SAR` or `IQ`/`USD`). Restrict origin traffic to Cloudflare's published IP ranges; an origin that is directly reachable cannot safely treat a request header as trusted. Packages and pricing are read from PostgreSQL, never from the Excel workbook at runtime.
+
 ## 3. First startup and Umami website
 
 ```bash
@@ -135,12 +143,17 @@ Change the temporary password after the first KBS login.
 docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
 curl -I http://yourdomain.com
 curl https://yourdomain.com/api/health
+curl https://yourdomain.com/api/packages/location
+curl https://yourdomain.com/api/packages
 curl -I https://analytics.yourdomain.com
 ```
 
 Verify manually:
 
 - Public pages load in English and Arabic.
+- The Packages page automatically selects the Cloudflare country when it is supported and has no public market selector.
+- Saudi visitors see only `SAR` packages and Iraqi visitors see only `USD` packages.
+- Unsupported countries see the supported-markets message and Contact/Request a Quote action.
 - KBS administrator login and content management work.
 - Umami administrator login works only over HTTPS.
 - Navigating public pages creates pageviews in Umami.

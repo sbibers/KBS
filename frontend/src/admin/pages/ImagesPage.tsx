@@ -36,6 +36,7 @@ const HERO_SLOTS: HeroSlot[] = [
   { key: "CAREERS", labelKey: "careers", acceptsVideo: false, fallbackUrl: placeholders.careersHero, fallbackType: "image" },
   { key: "CONTACT", labelKey: "contact", acceptsVideo: false, fallbackUrl: placeholders.contactHero, fallbackType: "image" },
   { key: "ASSESSMENT", labelKey: "assessment", acceptsVideo: false, fallbackUrl: placeholders.servicesHero, fallbackType: "image" },
+  { key: "PACKAGES", labelKey: "packages", acceptsVideo: false, fallbackUrl: placeholders.servicesHero, fallbackType: "image" },
 ];
 
 const isVideoMedia = (media: ImageRecord) =>

@@ -23,6 +23,7 @@ import analyticsRoutes from "./routes/analytics/analytics.routes";
 import aboutRoutes from "./routes/about/about.routes";
 import pageHeroRoutes from "./routes/pageHero/pageHero.routes";
 import assessmentRoutes from "./routes/assessment/assessment.routes";
+import pricingRoutes from "./routes/pricing/pricing.routes";
 import { notFoundHandler, errorHandler } from "./middleware/error.middleware";
 
 
@@ -182,6 +183,12 @@ app.use(
 app.use(
     "/api/assessments",
     assessmentRoutes
+);
+
+// CMS-managed country-specific packages and pricing
+app.use(
+    "/api/packages",
+    pricingRoutes
 );
 
 

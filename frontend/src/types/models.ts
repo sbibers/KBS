@@ -8,7 +8,7 @@ export interface ImageRecord {
   createdAt: string;
 }
 
-export type PageHeroKey = "HOME" | "ABOUT" | "SERVICES" | "PROJECTS" | "REPORTING" | "CAREERS" | "CONTACT" | "ASSESSMENT";
+export type PageHeroKey = "HOME" | "ABOUT" | "SERVICES" | "PROJECTS" | "REPORTING" | "CAREERS" | "CONTACT" | "ASSESSMENT" | "PACKAGES";
 
 export interface PageHero {
   id: number;
@@ -280,4 +280,103 @@ export interface AssessmentSubmission {
   createdAt: string;
   updatedAt: string;
   answers?: AssessmentAnswerSnapshot[];
+}
+
+export interface PricingPackageFeature {
+  id: number;
+  packageId?: number;
+  type: string;
+  textEn: string;
+  textAr: string;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+export interface PricingPackage {
+  id: number;
+  groupId: number;
+  nameEn: string;
+  nameAr: string;
+  descriptionEn: string | null;
+  descriptionAr: string | null;
+  currencyCode: string;
+  monthlyPrice: string;
+  monthlyPriceFrom: boolean;
+  annualPrice: string | null;
+  annualPriceFrom: boolean;
+  transactionLimitEn: string | null;
+  transactionLimitAr: string | null;
+  employeeLimitEn: string | null;
+  employeeLimitAr: string | null;
+  summaryEn: string | null;
+  summaryAr: string | null;
+  featuresIntroEn: string | null;
+  featuresIntroAr: string | null;
+  priceNoteEn: string | null;
+  priceNoteAr: string | null;
+  displayOrder: number;
+  isActive: boolean;
+  features: PricingPackageFeature[];
+}
+
+export interface PricingPackageGroup {
+  id: number;
+  marketId: number;
+  code: string;
+  titleEn: string | null;
+  titleAr: string | null;
+  descriptionEn: string | null;
+  descriptionAr: string | null;
+  monthlyLabelEn: string | null;
+  monthlyLabelAr: string | null;
+  annualLabelEn: string | null;
+  annualLabelAr: string | null;
+  pricingNoteEn: string | null;
+  pricingNoteAr: string | null;
+  annualDiscountPercent: string | null;
+  displayOrder: number;
+  isActive: boolean;
+  packages: PricingPackage[];
+}
+
+export interface PricingContentItem {
+  id: number;
+  sectionId?: number;
+  textEn: string;
+  textAr: string;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+export interface PricingContentSection {
+  id: number;
+  marketId: number;
+  type: string;
+  titleEn: string | null;
+  titleAr: string | null;
+  bodyEn: string | null;
+  bodyAr: string | null;
+  displayOrder: number;
+  isActive: boolean;
+  items: PricingContentItem[];
+}
+
+export interface PricingMarket {
+  id: number;
+  countryCode: string;
+  countryNameEn: string;
+  countryNameAr: string;
+  currencyCode: string;
+  isDefault?: boolean;
+  displayOrder?: number;
+  isActive?: boolean;
+  groups?: PricingPackageGroup[];
+  contentSections?: PricingContentSection[];
+}
+
+export interface PricingLocation {
+  countryCode: string | null;
+  detectedCountryCode: string | null;
+  source: "development_override" | "cloudflare" | "unsupported";
+  detectedCountrySupported: boolean;
 }

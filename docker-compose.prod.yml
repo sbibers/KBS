@@ -69,6 +69,9 @@ services:
       # of nginx's internal container IP (which would make rate limiting
       # ineffective – all requests would share one bucket).
       TRUST_PROXY: "1"
+      # Production ignores DEV_COUNTRY_CODE and trusts Cloudflare detection.
+      COUNTRY_DETECTION_MODE: production
+      DEV_COUNTRY_CODE: ""
     logging:
       driver: json-file
       options:

@@ -18,6 +18,7 @@ import {
   KeyRound,
   ChartNoAxesCombined,
   ClipboardCheck,
+  PackageOpen,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import { useAuth } from "@/context/AuthContext";
@@ -35,6 +36,7 @@ const items = [
   { to: "/admin/applications", label: "admin.sidebar.applications", icon: FileText },
   { to: "/admin/media", label: "admin.sidebar.images", icon: ImageIcon },
   { to: "/admin/analytics", label: "admin.sidebar.analytics", icon: ChartNoAxesCombined },
+  { to: "/admin/packages", label: "admin.sidebar.packages", icon: PackageOpen },
   { to: "/admin/price-assessment", label: "admin.sidebar.assessment", icon: ClipboardCheck },
   { to: "/admin/settings", label: "admin.sidebar.settings", icon: SettingsIcon },
   { to: "/admin/security", label: "admin.sidebar.security", icon: KeyRound },

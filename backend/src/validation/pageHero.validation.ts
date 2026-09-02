@@ -8,7 +8,8 @@ export const PAGE_HERO_KEYS = [
     "REPORTING",
     "CAREERS",
     "CONTACT",
-    "ASSESSMENT"
+    "ASSESSMENT",
+    "PACKAGES"
 ] as const;
 
 export type PageHeroKey = (typeof PAGE_HERO_KEYS)[number];

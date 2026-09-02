@@ -1,5 +1,6 @@
 const { PrismaClient } = require("@prisma/client");
 const { assessmentSeedSections } = require("./assessment-seed-data");
+const { pricingSeedMarkets } = require("./pricing-seed-data");
 
 const prisma = new PrismaClient();
 
@@ -326,16 +327,83 @@ async function seedClientAssessment() {
     });
 }
 
+async function seedPricingPackages() {
+    return prisma.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT 1 AS "locked" FROM pg_advisory_xact_lock(12625721)`;
+
+        const counts = { markets: 0, groups: 0, packages: 0, features: 0, contentSections: 0, contentItems: 0 };
+        const importKey = "pricing-workbook-v1";
+        if (await tx.seedImport.findUnique({ where: { key: importKey } })) {
+            return { ...counts, alreadyImported: true };
+        }
+        for (const marketData of pricingSeedMarkets) {
+            const { groups, contentSections, ...marketFields } = marketData;
+            let market = await tx.pricingMarket.findUnique({ where: { seedKey: marketFields.seedKey } });
+            if (!market) {
+                market = await tx.pricingMarket.create({ data: marketFields });
+                counts.markets += 1;
+            }
+
+            for (const groupData of groups) {
+                const { packages, ...groupFields } = groupData;
+                let group = await tx.pricingPackageGroup.findUnique({ where: { seedKey: groupFields.seedKey } });
+                if (!group) {
+                    group = await tx.pricingPackageGroup.create({ data: { ...groupFields, marketId: market.id } });
+                    counts.groups += 1;
+                }
+
+                for (const packageData of packages) {
+                    const { features, ...packageFields } = packageData;
+                    let pricingPackage = await tx.pricingPackage.findUnique({ where: { seedKey: packageFields.seedKey } });
+                    if (!pricingPackage) {
+                        pricingPackage = await tx.pricingPackage.create({ data: { ...packageFields, groupId: group.id } });
+                        counts.packages += 1;
+                    }
+
+                    for (const feature of features) {
+                        if (await tx.pricingPackageFeature.findUnique({ where: { seedKey: feature.seedKey }, select: { id: true } })) continue;
+                        await tx.pricingPackageFeature.create({ data: { ...feature, packageId: pricingPackage.id } });
+                        counts.features += 1;
+                    }
+                }
+            }
+
+            for (const sectionData of contentSections) {
+                const { items, ...sectionFields } = sectionData;
+                let section = await tx.pricingContentSection.findUnique({ where: { seedKey: sectionFields.seedKey } });
+                if (!section) {
+                    section = await tx.pricingContentSection.create({ data: { ...sectionFields, marketId: market.id } });
+                    counts.contentSections += 1;
+                }
+                for (const item of items) {
+                    if (await tx.pricingContentSectionItem.findUnique({ where: { seedKey: item.seedKey }, select: { id: true } })) continue;
+                    await tx.pricingContentSectionItem.create({ data: { ...item, sectionId: section.id } });
+                    counts.contentItems += 1;
+                }
+            }
+        }
+        await tx.seedImport.create({ data: { key: importKey } });
+        return { ...counts, alreadyImported: false };
+    });
+}
+
 async function main() {
     const services = await seedOfficialServices();
     await seedSingletonDefaults();
     const assessment = await seedClientAssessment();
+    const pricing = await seedPricingPackages();
 
     console.log(
         `[seed] Official KBS services: ${services.created} created, ${services.updated} updated, ${services.skipped} skipped.`
     );
     console.log(
         `[seed] Client assessment: ${assessment.sectionsCreated} sections, ${assessment.questionsCreated} questions, ${assessment.optionsCreated} options created.`
+    );
+    console.log(
+        pricing.alreadyImported
+            ? "[seed] Pricing workbook v1 was already imported; database CMS data left unchanged."
+            : `[seed] Pricing: ${pricing.markets} markets, ${pricing.groups} groups, ${pricing.packages} packages, ` +
+              `${pricing.features} features, ${pricing.contentSections} content sections, ${pricing.contentItems} content items created.`
     );
 }
 
