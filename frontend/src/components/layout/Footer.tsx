@@ -12,6 +12,8 @@ const menuLinks = [
   { to: "/", key: "home" },
   { to: "/about", key: "about" },
   { to: "/services", key: "services" },
+  { to: "/packages", key: "packages" },
+  { to: "/price-assessment", key: "assessment" },
   { to: "/projects", key: "projects" },
   { to: "/news", key: "news" },
   { to: "/careers", key: "careers" },
