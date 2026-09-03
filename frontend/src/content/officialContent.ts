@@ -183,7 +183,7 @@ export const officialIndustries = [
 export const officialContact = {
   email: "info@kbsjo.com",
   phone: "+962 79 200 2224",
-  website: "KBS.com",
+  website: "kbs-solution.com",
   socials: {
     instagram: { label: "@kbs_enterprise", href: "https://www.instagram.com/kbs_enterprise" },
     linkedin: {
