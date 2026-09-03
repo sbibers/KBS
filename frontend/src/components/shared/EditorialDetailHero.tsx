@@ -25,7 +25,7 @@ export const EditorialDetailHero = ({
   meta,
   fallback,
 }: EditorialDetailHeroProps) => (
-  <header className="relative flex min-h-[78vh] items-end overflow-hidden bg-space-950 lg:min-h-[84vh]">
+  <header className="relative flex min-h-[68svh] items-end overflow-hidden bg-space-950 sm:min-h-[72svh] lg:min-h-[84vh]">
     {image ? (
       <MediaImage
         src={image}

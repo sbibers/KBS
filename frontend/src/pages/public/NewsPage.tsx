@@ -26,7 +26,13 @@ export const NewsPage = () => {
 
   return (
     <div>
-      <HeroBanner page="REPORTING" image={placeholders.newsHero} title={t("news.title")} subtitle={t("news.subtitle")} />
+      <HeroBanner
+        page="REPORTING"
+        image={placeholders.newsHero}
+        title={t("news.title")}
+        subtitle={t("news.subtitle")}
+        imageClassName="object-[70%_center] rtl:object-[30%_center] sm:object-[68%_center] sm:rtl:object-[32%_center] lg:object-center"
+      />
 
       <Section fullBleed className="bg-surface">
         {isLoading && <LoadingState />}
@@ -39,7 +45,7 @@ export const NewsPage = () => {
               to={`/news/${featured.id}`}
               className="editorial-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-2"
             >
-              <div className="relative h-64 w-full overflow-hidden bg-space-900 lg:h-full">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-space-900 lg:aspect-auto lg:h-full">
                 <MediaImage
                   src={assetUrl(featured.image?.url) ?? placeholders.newsFeatured}
                   alt=""

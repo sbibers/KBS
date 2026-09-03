@@ -56,6 +56,7 @@ export const ProjectsPage = () => {
         image={placeholders.projectsHero}
         title={t("projects.title")}
         subtitle={t("projects.subtitle")}
+        imageClassName="object-[72%_center] rtl:object-[28%_center] sm:object-[68%_center] sm:rtl:object-[32%_center] lg:object-center"
       >
         <Link to="/contact">
           <Button size="lg">

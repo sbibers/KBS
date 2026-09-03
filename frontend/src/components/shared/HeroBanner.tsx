@@ -14,6 +14,8 @@ interface HeroBannerProps {
   subtitle?: string;
   children?: ReactNode;
   align?: "start" | "center";
+  containerClassName?: string;
+  imageClassName?: string;
 }
 
 /**
@@ -28,6 +30,8 @@ export const HeroBanner = ({
   subtitle,
   children,
   align = "start",
+  containerClassName,
+  imageClassName,
 }: HeroBannerProps) => {
   const isCenter = align === "center";
   const reduceMotion = useReducedMotion();
@@ -35,13 +39,18 @@ export const HeroBanner = ({
   const selectedImage = hero?.media?.fileType?.startsWith("image/") ? assetUrl(hero.media.url) : null;
 
   return (
-    <div className="relative flex min-h-[82vh] items-end overflow-hidden bg-space-950 lg:min-h-[86vh]">
+    <div
+      className={cn(
+        "relative flex min-h-[68svh] items-end overflow-hidden bg-space-950 sm:min-h-[72svh] lg:min-h-[86vh]",
+        containerClassName
+      )}
+    >
       <MediaImage
         src={selectedImage ?? image}
         alt=""
         loading="eager"
         fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover"
+        className={cn("absolute inset-0 h-full w-full object-cover", imageClassName)}
       />
       <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/60 to-space-950/25" />
       <div className="bg-grid-fawn absolute inset-0 opacity-20" />

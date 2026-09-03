@@ -34,7 +34,13 @@ export const CareersPage = () => {
 
   return (
     <div>
-      <HeroBanner page="CAREERS" image={placeholders.careersHero} title={t("careers.title")} subtitle={t("careers.subtitle")}>
+      <HeroBanner
+        page="CAREERS"
+        image={placeholders.careersHero}
+        title={t("careers.title")}
+        subtitle={t("careers.subtitle")}
+        imageClassName="object-[72%_center] rtl:object-[28%_center] sm:object-[68%_center] sm:rtl:object-[32%_center] lg:object-center"
+      >
         <div className="flex w-fit">
           <a href="#openings">
             <Button size="lg">
@@ -158,12 +164,12 @@ export const CareersPage = () => {
 
       <Section fullBleed className="bg-surface py-0 sm:py-0" contentClassName="max-w-none px-0 sm:px-0">
         <FadeIn>
-          <div className="relative flex min-h-[42rem] items-center overflow-hidden">
+          <div className="relative flex min-h-[clamp(26rem,65svh,42rem)] items-center overflow-hidden sm:min-h-[clamp(30rem,65svh,42rem)] lg:min-h-[42rem]">
             <MediaImage
               src={placeholders.careersCulture}
               alt=""
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
+              className="absolute inset-0 h-full w-full object-cover object-[72%_center] rtl:object-[28%_center] sm:object-[68%_center] sm:rtl:object-[32%_center]"
             />
             <div className="absolute inset-0 bg-space-950/70 lg:bg-transparent lg:bg-linear-to-r lg:from-space-950/95 lg:via-space-950/75 lg:to-space-950/10" />
             <div className="relative mx-auto flex w-full max-w-7xl px-5 sm:px-8">

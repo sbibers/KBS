@@ -20,7 +20,7 @@ export const NewsCard = ({ news }: { news: News }) => {
         to={`/news/${news.id}`}
         className="editorial-card group block h-full overflow-hidden rounded-2xl"
       >
-        <div className="relative h-44 w-full overflow-hidden bg-space-900">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-space-900">
           {image ? (
             <MediaImage
               src={image}

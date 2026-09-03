@@ -87,7 +87,7 @@ export const CaseStudiesSection = () => {
     ?? fallbackImages[activeIndex % fallbackImages.length];
 
   return (
-    <section className="relative flex min-h-[760px] w-full overflow-hidden bg-space-950">
+    <section className="relative flex min-h-[clamp(32rem,78svh,47.5rem)] w-full overflow-hidden bg-space-950 sm:min-h-[clamp(36rem,78svh,47.5rem)] lg:min-h-[47.5rem]">
       <AnimatePresence initial={false} mode="sync">
         <motion.div
           key={activeProject.id}
@@ -97,7 +97,7 @@ export const CaseStudiesSection = () => {
           transition={reduceMotion ? { duration: 0 } : { duration: 0.85, ease: premiumEase }}
           className="absolute inset-0"
         >
-          <MediaImage src={activeImage} alt={title} loading="eager" className="h-full w-full object-cover" />
+          <MediaImage src={activeImage} alt={title} loading="lazy" className="h-full w-full object-cover" />
         </motion.div>
       </AnimatePresence>
 
@@ -105,7 +105,7 @@ export const CaseStudiesSection = () => {
       <div className="absolute inset-0 bg-linear-to-t from-space-950/48 via-transparent to-space-950/18" />
       <div className="bg-grid-fawn absolute inset-0 opacity-15" />
 
-      <div className="relative z-10 mx-auto flex min-h-[760px] w-full max-w-7xl flex-col px-5 py-16 sm:px-8 sm:py-20">
+      <div className="relative z-10 mx-auto flex min-h-[clamp(32rem,78svh,47.5rem)] w-full max-w-7xl flex-col px-5 py-16 sm:min-h-[clamp(36rem,78svh,47.5rem)] sm:px-8 sm:py-20 lg:min-h-[47.5rem]">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-400">

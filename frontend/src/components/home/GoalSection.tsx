@@ -13,12 +13,12 @@ export const GoalSection = () => {
   return (
     <Section fullBleed className="bg-surface-container-low py-0 sm:py-0" contentClassName="max-w-none px-0 sm:px-0">
       <FadeIn>
-        <div className="group relative flex min-h-[34rem] w-full items-center overflow-hidden">
+        <div className="group relative flex min-h-[clamp(26rem,62svh,34rem)] w-full items-center overflow-hidden sm:min-h-[clamp(28rem,62svh,34rem)] lg:min-h-[34rem]">
           <MediaImage
             src={placeholders.goal}
             alt=""
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[52%_center] sm:object-center"
           />
           <div className="absolute inset-0 bg-space-950/20" />
           <div className="relative mx-auto flex w-full max-w-7xl px-5 sm:px-8">

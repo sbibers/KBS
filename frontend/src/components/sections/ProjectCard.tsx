@@ -21,7 +21,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
         to={`/projects/${project.id}`}
         className="editorial-card group block h-full overflow-hidden rounded-2xl"
       >
-        <div className="relative h-48 w-full overflow-hidden bg-space-900">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-space-900">
           {image ? (
             <MediaImage
               src={image}

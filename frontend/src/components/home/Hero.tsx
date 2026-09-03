@@ -123,7 +123,7 @@ export const Hero = () => {
   }, [activeIndex, reduceMotion, selectVideo]);
 
   return (
-    <div className="relative flex min-h-[92vh] items-end overflow-hidden bg-space-950">
+    <div className="relative flex min-h-[clamp(32rem,82svh,57.5rem)] items-end overflow-hidden bg-space-950 lg:min-h-[92vh]">
       {hasSelectedMedia && selectedIsVideo && (
         <video
           src={selectedMediaUrl!}

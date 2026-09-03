@@ -36,6 +36,7 @@ export const ServicesPage = () => {
         image={placeholders.servicesHero}
         title={t("services.title")}
         subtitle={t("services.subtitle")}
+        imageClassName="object-[76%_center] rtl:object-[24%_center] sm:object-[72%_center] sm:rtl:object-[28%_center] lg:object-center"
       >
         <Link to="/contact">
           <Button size="lg">
@@ -69,16 +70,18 @@ export const ServicesPage = () => {
               return (
                 <StaggerChild key={service.id}>
                   <div className="editorial-card group flex h-full flex-col overflow-hidden rounded-2xl">
-                    {image ? (
-                      <MediaImage
-                        src={image}
-                        alt={title}
-                        loading="lazy"
-                        className="h-44 w-full object-cover"
-                      />
-                    ) : (
-                      <div className="h-44 w-full bg-space-900" aria-hidden="true" />
-                    )}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-space-900">
+                      {image ? (
+                        <MediaImage
+                          src={image}
+                          alt={title}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div className="h-full w-full bg-space-900" aria-hidden="true" />
+                      )}
+                    </div>
 
                     <div className="flex flex-1 flex-col p-7">
                       <h3 className="text-xl font-bold text-on-surface">{title}</h3>

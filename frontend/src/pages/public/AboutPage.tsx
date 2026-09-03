@@ -96,6 +96,8 @@ export const AboutPage = () => {
         image={placeholders.aboutHero}
         title={t("about.title")}
         subtitle={t("about.subtitle")}
+        containerClassName="min-h-[68svh] sm:min-h-[72svh] lg:min-h-[86vh]"
+        imageClassName="object-[72%_center] rtl:object-[28%_center] sm:object-[68%_center] sm:rtl:object-[32%_center] lg:object-center"
       />
 
       {isLoading && (

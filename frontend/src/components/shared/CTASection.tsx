@@ -32,12 +32,20 @@ export const CTASection = ({
 }: CTASectionProps) => (
   <Section fullBleed className={`${sectionClassName} py-0 sm:py-0`} contentClassName="max-w-none px-0 sm:px-0">
     <FadeIn>
-      <div className={`premium-panel relative flex items-center overflow-hidden ${editorial ? "min-h-[34rem]" : "min-h-[28rem]"}`}>
+      <div
+        className={`premium-panel relative flex items-center overflow-hidden ${
+          editorial
+            ? "min-h-[clamp(24rem,58svh,34rem)] sm:min-h-[clamp(28rem,58svh,34rem)] lg:min-h-[34rem]"
+            : "min-h-[clamp(20rem,52svh,28rem)] sm:min-h-[clamp(23rem,52svh,28rem)] lg:min-h-[28rem]"
+        }`}
+      >
         <MediaImage
           src={image}
           alt=""
           loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover ${editorial ? "object-[68%_center]" : ""}`}
+          className={`absolute inset-0 h-full w-full object-cover ${
+            editorial ? "object-[72%_center] sm:object-[68%_center]" : ""
+          }`}
         />
         <div
           className={

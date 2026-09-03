@@ -32,7 +32,13 @@ export const PackagesPage = () => {
 
   return (
     <div>
-      <HeroBanner page="PACKAGES" image={placeholders.servicesHero} title={t("packages.title")} subtitle={t("packages.subtitle")} />
+      <HeroBanner
+        page="PACKAGES"
+        image={placeholders.servicesHero}
+        title={t("packages.title")}
+        subtitle={t("packages.subtitle")}
+        imageClassName="object-[76%_center] rtl:object-[24%_center] sm:object-[72%_center] sm:rtl:object-[28%_center] lg:object-center"
+      />
       <Section fullBleed className="bg-surface">
         <div className="mx-auto max-w-7xl">
           {locationQuery.isLoading || pricingQuery.isLoading ? <LoadingState /> : null}

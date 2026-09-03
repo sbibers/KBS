@@ -138,6 +138,7 @@ export const ContactPage = () => {
         image={placeholders.contactHero}
         title={t("contact.title")}
         subtitle={t("contact.subtitle")}
+        imageClassName="object-[72%_center] rtl:object-[28%_center] sm:object-[68%_center] sm:rtl:object-[32%_center] lg:object-center"
       />
 
       <Section fullBleed className="relative overflow-hidden bg-surface">

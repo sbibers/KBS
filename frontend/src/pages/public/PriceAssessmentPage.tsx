@@ -124,6 +124,7 @@ export const PriceAssessmentPage = () => {
         image={placeholders.servicesHero}
         title={t("assessment.title")}
         subtitle={t("assessment.subtitle")}
+        imageClassName="object-[76%_center] rtl:object-[24%_center] sm:object-[72%_center] sm:rtl:object-[28%_center] lg:object-center"
       >
         <Button size="lg" onClick={() => document.getElementById("assessment-workspace")?.scrollIntoView({ behavior: "smooth" })}>
           {t("assessment.start")} <ClipboardCheck size={18} />
