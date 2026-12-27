@@ -1,14 +1,29 @@
-import { forwardRef, useState, type ImgHTMLAttributes } from "react";
+import { forwardRef, useCallback, useState, type ImgHTMLAttributes, type Ref } from "react";
 import { cn } from "@/utils/cn";
+
+const assignRef = <T,>(ref: Ref<T> | undefined, value: T | null) => {
+  if (typeof ref === "function") ref(value);
+  else if (ref) (ref as { current: T | null }).current = value;
+};
 
 export const MediaImage = forwardRef<HTMLImageElement, ImgHTMLAttributes<HTMLImageElement>>(
   ({ className, decoding = "async", onError, onLoad, src, ...rest }, ref) => {
     const [loadedSrc, setLoadedSrc] = useState<string>();
     const isLoaded = loadedSrc === src;
 
+    // A server-rendered image may finish loading before React hydrates and
+    // attaches onLoad, so also check the element when it mounts.
+    const setElement = useCallback(
+      (element: HTMLImageElement | null) => {
+        assignRef(ref, element);
+        if (element?.complete && element.naturalWidth > 0) setLoadedSrc(src);
+      },
+      [ref, src]
+    );
+
     return (
       <img
-        ref={ref}
+        ref={setElement}
         src={src}
         decoding={decoding}
         onLoad={(event) => {

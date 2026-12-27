@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 
 import {
     getServices,
-    getServiceById,
+    getServiceByIdOrSlug,
     createService,
     updateService,
     deleteService
@@ -29,8 +29,9 @@ export const getService = async (
     res:Response
 )=>{
 
-    const service = await getServiceById(
-        Number(req.params.id),
+    // Accepts either the public slug or a legacy numeric id.
+    const service = await getServiceByIdOrSlug(
+        String(req.params.id),
         !!req.admin
     );
 

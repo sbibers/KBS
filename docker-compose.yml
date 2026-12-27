@@ -89,6 +89,15 @@ services:
       UMAMI_API_KEY: ${UMAMI_API_KEY:-}
       UMAMI_USERNAME: ${UMAMI_USERNAME:-admin}
       UMAMI_PASSWORD: ${UMAMI_PASSWORD:-}
+      # Outgoing email (training applications are emailed with the subject
+      # "طلب تدريب"). Leave SMTP_HOST empty to disable email.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      TRAINING_APPLICATIONS_EMAIL: ${TRAINING_APPLICATIONS_EMAIL:-info@kbs.jo}
       # Backend is always reached via the frontend nginx proxy in Docker.
       TRUST_PROXY: "1"
     volumes:
@@ -103,9 +112,13 @@ services:
     # exec` can reach it. Enforces the same-origin design -- nothing to
     # CORS-configure for real browser traffic.
 
-  frontend:
+  # Server-side rendering of the public website (full HTML for search engines
+  # and link previews, real 404/301 status codes, robots.txt, sitemap.xml).
+  # Built from the same Dockerfile and build args as `frontend`.
+  ssr:
     build:
       context: ./frontend
+      target: ssr
       args:
         VITE_API_URL: /api
         VITE_ASSET_URL: ""
@@ -114,6 +127,33 @@ services:
     restart: unless-stopped
     depends_on:
       backend:
+        condition: service_healthy
+    environment:
+      SSR_API_URL: http://backend:5000/api
+      # Public canonical origin used in canonical/hreflang links and the sitemap.
+      # Empty = use the domain each request arrives on (set it once the
+      # official domain is confirmed).
+      SITE_URL: ${SITE_URL:-}
+      # "staging" adds noindex to every response; production hosts below are
+      # always indexable so a copied staging setting can never hide the live site.
+      SITE_ENV: ${SITE_ENV:-production}
+      PRODUCTION_HOSTS: ${PRODUCTION_HOSTS:-}
+    # Not published to the host: reached only through the frontend nginx.
+
+  frontend:
+    build:
+      context: ./frontend
+      target: runtime
+      args:
+        VITE_API_URL: /api
+        VITE_ASSET_URL: ""
+        VITE_UMAMI_URL: ${VITE_UMAMI_URL:-/umami}
+        VITE_UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+      ssr:
         condition: service_healthy
       umami:
         condition: service_healthy

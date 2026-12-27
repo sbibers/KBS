@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import type { Service } from "@/types/models";
 import { pick } from "@/utils/localized";
+import { RequiredMark } from "./Field";
 
 interface ServicePickerProps {
   services: Service[];
@@ -12,6 +13,7 @@ interface ServicePickerProps {
   emptyOption?: string;
   error?: string;
   language: string;
+  required?: boolean;
 }
 
 export const ServicePicker = ({
@@ -23,6 +25,7 @@ export const ServicePicker = ({
   emptyOption,
   error,
   language,
+  required = false,
 }: ServicePickerProps) => {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -92,6 +95,7 @@ export const ServicePicker = ({
     <div ref={containerRef} className="relative flex flex-col gap-1.5">
       <label id={`${fieldId}-label`} className="text-sm font-semibold text-space-800">
         {label}
+        {required && <RequiredMark />}
       </label>
       <button
         type="button"
@@ -101,6 +105,7 @@ export const ServicePicker = ({
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-invalid={!!error}
+        aria-required={required || undefined}
         aria-describedby={error ? `${fieldId}-error` : undefined}
         aria-activedescendant={open ? `${fieldId}-option-${activeIndex}` : undefined}
         onClick={() => (open ? setOpen(false) : openList())}

@@ -11,7 +11,8 @@ export const createSettingsSchema = z.object({
     addressAr: z.string().min(1).optional(),
     linkedin: z.string().url().optional(),
     facebook: z.string().url().optional(),
-    instagram: z.string().url().optional()
+    instagram: z.string().url().optional(),
+    trainingApplicationsOpen: z.boolean().optional()
 });
 
 export const updateSettingsSchema = createSettingsSchema.partial();

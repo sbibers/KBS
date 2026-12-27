@@ -48,17 +48,20 @@ const policyChecks = [
   { key: "special", test: (v: string) => /[^A-Za-z0-9]/.test(v) },
 ] as const;
 
-const PasswordToggle = ({ visible, onToggle }: { visible: boolean; onToggle: () => void }) => (
+const PasswordToggle = ({ visible, onToggle }: { visible: boolean; onToggle: () => void }) => {
+  const { t } = useTranslation();
+  return (
   <button
     type="button"
     onClick={onToggle}
     tabIndex={-1}
     className="text-space-800/40 transition-colors hover:text-space-800"
-    aria-label={visible ? "Hide password" : "Show password"}
+    aria-label={visible ? t("a11y.hidePassword") : t("a11y.showPassword")}
   >
     {visible ? <EyeOff size={17} /> : <Eye size={17} />}
   </button>
-);
+  );
+};
 
 export const SecurityPage = () => {
   const { t } = useTranslation();

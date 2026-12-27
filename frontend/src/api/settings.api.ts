@@ -13,6 +13,7 @@ export interface SettingsPayload {
   linkedin?: string;
   facebook?: string;
   instagram?: string;
+  trainingApplicationsOpen?: boolean;
 }
 
 export const settingsApi = {

@@ -1,6 +1,19 @@
 # KBS Website and Content Management System
 
-KBS is a bilingual English/Arabic company website with a protected content-management dashboard. It serves public services, projects, news, careers, contact forms, and job applications. Administrators manage content, submissions, images, settings, audit logs, security, and self-hosted analytics.
+KBS is a bilingual English/Arabic company website with a protected content-management dashboard. It serves public services, training applications, careers, packages, the price assessment, contact forms, and job applications. Administrators manage content, submissions, images, settings, audit logs, security, and self-hosted analytics.
+
+## Public website: languages, SEO, and server-side rendering
+
+- **URLs per language.** English pages live at the root (`/about`) and Arabic pages under `/ar` (`/ar/about`). Every page links to both versions with `hreflang` (`x-default` = English). The language switcher opens the same page in the other language and remembers the choice; a visitor who chose Arabic is sent from `/` to `/ar`.
+- **Server-side rendering.** The `ssr` service (`frontend/server/server.mjs`) renders every public page to complete HTML with live API data, a per-page title/description, canonical URL, Open Graph image (`/og-image.jpg`), and the Organization schema. Unknown pages return **404**; old links such as `/services/1002` and `/pricing` return **301**. It also serves `/robots.txt` and `/sitemap.xml` (all pages + every service, in both languages). Nginx serves static files directly and falls back to the client-rendered app if the `ssr` service is ever unavailable.
+- **Readable service URLs.** Services use slugs (`/services/tax-advisory`). Administrators can edit the slug in *Admin → Services*; leaving it empty generates one from the English name.
+- **Staging vs production.** Set `SITE_ENV=staging` on a staging server: every response then carries `X-Robots-Tag: noindex, nofollow` and a `noindex` meta tag. Hostnames listed in `PRODUCTION_HOSTS` are **never** noindexed, so a staging setting copied to the live server by mistake cannot hide the real site. `SITE_URL` is the canonical public origin used in canonical links and the sitemap.
+
+## Training applications
+
+The public `/training` page accepts applications with a PDF CV (max 5 MB, checked by type and file signature). CVs are stored in `uploads/private/training-cvs` inside the `backend_uploads` volume, are **not** publicly reachable, and can only be downloaded from *Admin → Training applications* by a `SUPER_ADMIN`. The same admin page opens or closes applications; while closed, the public page shows "Applications are currently closed" and the API refuses submissions (403).
+
+Every public form requires the "I agree to the Privacy Policy" checkbox. Update `PRIVACY_POLICY_LAST_UPDATED` in `frontend/src/content/officialContent.ts` to the website launch date.
 
 ## Stack
 
@@ -268,6 +281,11 @@ Self-hosted Umami requires a username and password login to obtain a bearer toke
 | `UMAMI_USERNAME` | Self-hosted reporting username | No |
 | `UMAMI_PASSWORD` | Self-hosted reporting password | Yes |
 | `VITE_UMAMI_URL` | Public collection base URL baked into Vite | No |
+| `SITE_URL` | Canonical public origin for canonical/hreflang links and the sitemap (empty = the request's own domain) | No |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Outgoing email server; empty `SMTP_HOST` disables email | `SMTP_PASS` |
+| `TRAINING_APPLICATIONS_EMAIL` | Recipient of training applications, subject "طلب تدريب" (default `info@kbs.jo`) | No |
+| `SITE_ENV` | `production` (indexable, default) or `staging` (noindex everywhere) | No |
+| `PRODUCTION_HOSTS` | Hostnames that are always indexable, even with `SITE_ENV=staging` | No |
 
 The frontend build receives `VITE_UMAMI_WEBSITE_ID` from `UMAMI_WEBSITE_ID` in Compose. For standalone frontend builds, set both variables explicitly in the frontend environment.
 
@@ -306,7 +324,10 @@ Frontend:
 ```bash
 cd frontend
 npm install
-npm run build
+npm run build        # dist/client (browser) + dist/server (server rendering)
+npm run lint
+npm start            # SSR server on :4000 (needs the backend; set SSR_API_URL if not localhost:5000)
+npm run test:ssr     # smoke test against https://localhost:8443 (or pass another URL)
 ```
 
 Backend:

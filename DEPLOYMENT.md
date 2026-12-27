@@ -198,6 +198,32 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 
 After a major Umami upgrade, verify its migrations, refresh PostgreSQL statistics if the release notes request it, and re-test every analytics endpoint.
 
+## 9. Google indexing (SEO) go-live checklist
+
+The public site is server-rendered by the `ssr` service: Google receives complete HTML for every page, in English (`/…`) and Arabic (`/ar/…`), with titles, descriptions, canonical and hreflang links, structured data, `robots.txt`, and `sitemap.xml`. Google can only see this once **this version is deployed** — the older client-only build served an empty page to crawlers.
+
+1. **Deploy this version** (commit, push, `git pull` on the server, then the `up -d --build` command above). Confirm `docker compose ps` shows `ssr` as healthy.
+2. **Set the domain** in the server `.env`, then recreate `ssr` (`... up -d ssr`):
+   ```env
+   SITE_URL=https://www.your-domain.com          # the ONE address Google should index
+   PRODUCTION_HOSTS=your-domain.com,www.your-domain.com
+   SITE_ENV=production
+   ```
+   Every host in `PRODUCTION_HOSTS` other than the `SITE_URL` host is permanently redirected (301) to `SITE_URL`, so Google never indexes two copies of the site. Never set `SITE_ENV=staging` on the live server (the production hosts are protected anyway).
+3. **Nginx and DNS:** replace `yourdomain.com` in `nginx/nginx.conf` with the real domain, and point both the bare and `www` DNS records at the server.
+4. **Cloudflare:** SSL mode *Full (strict)*; do not block verified bots (keep *Bot Fight Mode* off or allow "Known bots"); no rule that challenges `/robots.txt` or `/sitemap.xml`.
+5. **Audit the live site** from any machine with Node 20+:
+   ```bash
+   cd frontend && npm run seo:audit -- https://www.your-domain.com
+   ```
+   It must end with `0 problem(s)`. It fetches every sitemap URL as Googlebot (no JavaScript) and checks status codes, noindex, canonical, hreflang pairs, titles, descriptions, headings, real text content, structured data, 404 handling, and cloaking.
+6. **Google Search Console** (https://search.google.com/search-console):
+   - Add a **Domain** property and verify it with the DNS TXT record Google gives you.
+   - *Sitemaps* → submit `https://www.your-domain.com/sitemap.xml`.
+   - *URL Inspection* → test `/` and `/ar` → **Request indexing**; "View tested page" must show the page text.
+   - After a few days, check *Indexing → Pages* for errors. New sites usually appear within days to a few weeks.
+7. Optional: add the same sitemap in Bing Webmaster Tools (it can import from Search Console).
+
 ## Troubleshooting
 
 | Symptom | Resolution |

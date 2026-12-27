@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { servicesApi } from "@/api/services.api";
@@ -13,6 +12,8 @@ import { pick } from "@/utils/localized";
 import { resolveServiceImage } from "@/utils/serviceImage";
 import { placeholders } from "@/utils/placeholders";
 import { officialServices } from "@/content/officialContent";
+import { LocalizedLink as Link } from "@/components/routing/LocalizedLink";
+import { servicePath } from "@/utils/serviceSlug";
 
 const ROTATION_INTERVAL = 5000;
 
@@ -150,7 +151,7 @@ export const ServicesPreview = () => {
                 {description}
               </p>
               <Link
-                to={`/services/${activeService.id}`}
+                to={servicePath(activeService)}
                 className="mt-8 inline-flex items-center gap-2 rounded-full bg-green-500 px-6 py-3 text-sm font-bold text-white transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-green-600 hover:shadow-premium-sm motion-reduce:transform-none"
               >
                 {t("home.services.learnMore")}
@@ -166,18 +167,18 @@ export const ServicesPreview = () => {
                   <button
                     type="button"
                     onClick={showPrevious}
-                    aria-label="Previous service"
+                    aria-label={t("a11y.previousService")}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-space-950/30 text-white backdrop-blur-md transition-colors hover:border-green-400/50 hover:bg-white/10"
                   >
-                    <ArrowLeft size={18} className="rtl:rotate-180" />
+                    <ArrowLeft size={18} className="rtl:rotate-180" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={showNext}
-                    aria-label="Next service"
+                    aria-label={t("a11y.nextService")}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-space-950/30 text-white backdrop-blur-md transition-colors hover:border-green-400/50 hover:bg-white/10"
                   >
-                    <ArrowRight size={18} className="rtl:rotate-180" />
+                    <ArrowRight size={18} className="rtl:rotate-180" aria-hidden="true" />
                   </button>
                 </div>
 
@@ -187,7 +188,7 @@ export const ServicesPreview = () => {
                       key={service.id}
                       type="button"
                       onClick={() => setActiveIndex(index)}
-                      aria-label={`Show ${pick(service.titleEn, service.titleAr, i18n.language)}`}
+                      aria-label={t("a11y.showService", { name: pick(service.titleEn, service.titleAr, i18n.language) })}
                       aria-current={index === activeIndex ? "true" : undefined}
                       className={`h-2 rounded-full transition-[width,background-color] duration-300 ${
                         index === activeIndex ? "w-7 bg-green-400" : "w-2 bg-white/45 hover:bg-white/75"

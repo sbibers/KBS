@@ -24,6 +24,7 @@ import aboutRoutes from "./routes/about/about.routes";
 import pageHeroRoutes from "./routes/pageHero/pageHero.routes";
 import assessmentRoutes from "./routes/assessment/assessment.routes";
 import pricingRoutes from "./routes/pricing/pricing.routes";
+import trainingRoutes from "./routes/training/training.routes";
 import { notFoundHandler, errorHandler } from "./middleware/error.middleware";
 
 
@@ -53,7 +54,9 @@ app.use(cors({
     credentials: true
 }));
 app.use(express.json());
-app.use("/uploads", express.static(path.join(process.cwd(), "uploads"), {
+// Only the media library is public. Private files (training CVs) live under
+// uploads/private and are served exclusively by authenticated admin routes.
+app.use("/uploads/images", express.static(path.join(process.cwd(), "uploads", "images"), {
     dotfiles: "deny"
 }));
 
@@ -189,6 +192,12 @@ app.use(
 app.use(
     "/api/packages",
     pricingRoutes
+);
+
+// Accounting training applications (public submit with CV, admin review)
+app.use(
+    "/api/training-applications",
+    trainingRoutes
 );
 
 

@@ -15,6 +15,7 @@ import { useSeo } from "@/hooks/useSeo";
 import { pick } from "@/utils/localized";
 import { placeholders } from "@/utils/placeholders";
 import { trackEvent } from "@/analytics/umami";
+import { PrivacyConsent, RequiredLegend } from "@/components/forms/FormParts";
 
 type LeadDetails = { companyName: string; contactPersonName: string; email: string; phone: string };
 
@@ -27,7 +28,7 @@ const isAnswered = (question: AssessmentQuestion, value: AssessmentAnswerValue |
 
 export const PriceAssessmentPage = () => {
   const { t, i18n } = useTranslation();
-  useSeo(t("assessment.title"), t("assessment.subtitle"));
+  useSeo(t("seo.assessment.title"), t("seo.assessment.description"));
   const rtl = i18n.language.startsWith("ar");
   const BackIcon = rtl ? ArrowRight : ArrowLeft;
   const NextIcon = rtl ? ArrowLeft : ArrowRight;
@@ -36,6 +37,8 @@ export const PriceAssessmentPage = () => {
   const [answers, setAnswers] = useState<Record<number, AssessmentAnswerValue>>({});
   const [lead, setLead] = useState<LeadDetails>({ companyName: "", contactPersonName: "", email: "", phone: "" });
   const [fieldError, setFieldError] = useState("");
+  const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [privacyError, setPrivacyError] = useState("");
   const [submittedResult, setSubmittedResult] = useState<Awaited<ReturnType<typeof assessmentsApi.submit>> | null>(null);
 
   const sectionsQuery = useQuery({ queryKey: ["assessment-sections"], queryFn: assessmentsApi.listPublicSections });
@@ -79,6 +82,8 @@ export const PriceAssessmentPage = () => {
     setAnswers({});
     setLead({ companyName: "", contactPersonName: "", email: "", phone: "" });
     setFieldError("");
+    setPrivacyConsent(false);
+    setPrivacyError("");
     setSubmittedResult(null);
     window.setTimeout(() => document.getElementById("assessment-workspace")?.scrollIntoView({ behavior: "smooth" }), 50);
   };
@@ -101,6 +106,12 @@ export const PriceAssessmentPage = () => {
       setFieldError(t("common.invalidEmail"));
       return;
     }
+    if (!privacyConsent) {
+      setPrivacyError(t("forms.privacyRequired"));
+      setFieldError(t("forms.fixErrors"));
+      return;
+    }
+    setPrivacyError("");
     setFieldError("");
     mutation.mutate();
   };
@@ -142,7 +153,7 @@ export const PriceAssessmentPage = () => {
           </FadeIn>
         )}
 
-        {!selected && sectionsQuery.isLoading && <LoadingState />}
+        {!selected && sectionsQuery.isPending && !sectionsQuery.isError && <LoadingState />}
         {!selected && sectionsQuery.isError && <ErrorState onRetry={() => sectionsQuery.refetch()} />}
         {!selected && sectionsQuery.data?.length === 0 && <EmptyState label={t("assessment.noSections")} />}
         {!selected && sectionsQuery.data && sectionsQuery.data.length > 0 && (
@@ -224,11 +235,23 @@ export const PriceAssessmentPage = () => {
                     <span className="text-xs font-bold uppercase tracking-[0.16em] text-green-700">{t("assessment.leadEyebrow")}</span>
                     <h3 className="mt-2 text-2xl font-extrabold text-space-950">{t("assessment.leadTitle")}</h3>
                     <p className="mt-3 leading-7 text-on-surface-variant">{t("assessment.leadHelp")}</p>
+                    <RequiredLegend className="mt-3" />
                     <div className="mt-7 grid gap-5 sm:grid-cols-2">
-                      <Input label={`${t("assessment.companyName")} *`} value={lead.companyName} onChange={(e) => setLead({ ...lead, companyName: e.target.value })} />
-                      <Input label={`${t("assessment.contactPerson")} *`} value={lead.contactPersonName} onChange={(e) => setLead({ ...lead, contactPersonName: e.target.value })} />
-                      <Input label={`${t("contact.email")} *`} type="email" value={lead.email} onChange={(e) => setLead({ ...lead, email: e.target.value })} />
-                      <Input label={t("contact.phone")} dir="ltr" value={lead.phone} onChange={(e) => setLead({ ...lead, phone: e.target.value })} />
+                      <Input id="lead-company" required autoComplete="organization" label={t("assessment.companyName")} value={lead.companyName} onChange={(e) => setLead({ ...lead, companyName: e.target.value })} />
+                      <Input id="lead-contact" required autoComplete="name" label={t("assessment.contactPerson")} value={lead.contactPersonName} onChange={(e) => setLead({ ...lead, contactPersonName: e.target.value })} />
+                      <Input id="lead-email" required autoComplete="email" label={t("contact.email")} type="email" value={lead.email} onChange={(e) => setLead({ ...lead, email: e.target.value })} />
+                      <Input id="lead-phone" type="tel" autoComplete="tel" label={t("contact.phone")} dir="ltr" value={lead.phone} onChange={(e) => setLead({ ...lead, phone: e.target.value })} />
+                    </div>
+                    <div className="mt-6">
+                      <PrivacyConsent
+                        id="lead-privacy"
+                        checked={privacyConsent}
+                        error={privacyError}
+                        onChange={(event) => {
+                          setPrivacyConsent(event.target.checked);
+                          if (event.target.checked) setPrivacyError("");
+                        }}
+                      />
                     </div>
                   </div>
                 )}
@@ -236,7 +259,7 @@ export const PriceAssessmentPage = () => {
                 {fieldError && <p role="alert" className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{fieldError}</p>}
                 <div className="mt-8 flex flex-wrap justify-between gap-3 border-t border-space-800/8 pt-6">
                   <Button variant="ghost" disabled={questionIndex === 0} onClick={() => { setFieldError(""); setQuestionIndex((current) => Math.max(0, current - 1)); }}><BackIcon size={16} /> {t("common.back")}</Button>
-                  {!onLeadStep ? <Button onClick={goNext}>{t("assessment.next")} <NextIcon size={16} /></Button> : <Button loading={mutation.isPending} onClick={submit}>{t("assessment.submit")} <Send size={16} /></Button>}
+                  {!onLeadStep ? <Button data-floating-avoid onClick={goNext}>{t("assessment.next")} <NextIcon size={16} /></Button> : <Button data-floating-avoid loading={mutation.isPending} onClick={submit}>{t("assessment.submit")} <Send size={16} /></Button>}
                 </div>
               </div>
             </Card>

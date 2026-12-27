@@ -17,14 +17,16 @@ import { Section } from "@/components/ui/Section";
 import { officialServices } from "@/content/officialContent";
 import { useToast } from "@/context/ToastContext";
 import { pick } from "@/utils/localized";
+import { FormAlert, PrivacyConsent, RequiredLegend, privacyConsentSchema } from "@/components/forms/FormParts";
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
-    name: z.string().min(1, t("common.requiredField")),
+    name: z.string().trim().min(1, t("common.requiredField")),
     email: z.string().min(1, t("common.requiredField")).email(t("common.invalidEmail")),
     phone: z.string().optional(),
     serviceId: z.string().min(1, t("common.requiredField")),
-    message: z.string().min(1, t("common.requiredField")),
+    message: z.string().trim().min(1, t("common.requiredField")),
+    privacyConsent: privacyConsentSchema(t),
   });
 
 type FormValues = z.infer<ReturnType<typeof buildSchema>>;
@@ -48,11 +50,12 @@ export const ServiceRequestForm = ({ embedded = false }: ServiceRequestFormProps
     control,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, submitCount },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", phone: "", serviceId: "", message: "" },
+    defaultValues: { name: "", email: "", phone: "", serviceId: "", message: "", privacyConsent: false },
   });
+  const hasErrors = Object.keys(errors).length > 0;
 
   const mutation = useMutation({
     mutationFn: (values: FormValues) => {
@@ -68,6 +71,7 @@ export const ServiceRequestForm = ({ embedded = false }: ServiceRequestFormProps
       });
     },
     onSuccess: () => {
+      mutation.reset();
       setSubmitted(true);
       show(t("home.request.success"), "success");
       trackEvent("service_request_submit", {
@@ -76,13 +80,13 @@ export const ServiceRequestForm = ({ embedded = false }: ServiceRequestFormProps
       });
       reset();
     },
-    onError: (error: { message: string }) => show(error.message, "error"),
+    onError: (error: { message: string }) => show(error.message || t("forms.submitFailed"), "error"),
   });
 
   return (
     <>
       {submitted ? (
-        <div className={embedded
+        <div role="status" className={embedded
           ? "flex min-h-96 flex-col items-center justify-center gap-4 rounded-3xl border border-green-100 bg-green-50/80 p-8 text-center"
           : "editorial-card flex min-h-80 flex-col items-center justify-center gap-4 rounded-2xl border-green-100 bg-green-50 p-8 text-center"}
         >
@@ -102,13 +106,20 @@ export const ServiceRequestForm = ({ embedded = false }: ServiceRequestFormProps
         >
           {!embedded && <div className="h-1 bg-linear-to-r from-green-600 via-green-500 to-fawn-500" />}
           <div className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${embedded ? "" : "p-6 sm:p-8"}`}>
+            <RequiredLegend className="sm:col-span-2" />
             <Input
+              id="request-name"
+              required
+              autoComplete="name"
               label={t("home.request.name")}
               error={errors.name?.message}
               className={embeddedFieldClass}
               {...register("name")}
             />
             <Input
+              id="request-email"
+              required
+              autoComplete="email"
               label={t("home.request.email")}
               type="email"
               error={errors.email?.message}
@@ -116,6 +127,9 @@ export const ServiceRequestForm = ({ embedded = false }: ServiceRequestFormProps
               {...register("email")}
             />
             <Input
+              id="request-phone"
+              type="tel"
+              autoComplete="tel"
               label={t("home.request.phone")}
               dir="ltr"
               className={embeddedFieldClass}
@@ -134,11 +148,14 @@ export const ServiceRequestForm = ({ embedded = false }: ServiceRequestFormProps
                     placeholder={t("home.request.chooseService")}
                     error={errors.serviceId?.message}
                     language={i18n.language}
+                    required
                   />
                 )}
               />
             ) : (
               <Select
+                id="request-service"
+                required
                 label={t("home.request.service")}
                 error={errors.serviceId?.message}
                 className={embeddedFieldClass}
@@ -154,6 +171,8 @@ export const ServiceRequestForm = ({ embedded = false }: ServiceRequestFormProps
             )}
             <div className="sm:col-span-2">
               <Textarea
+                id="request-message"
+                required
                 label={t("home.request.problem")}
                 placeholder={t("home.request.problemPlaceholder")}
                 error={errors.message?.message}
@@ -161,8 +180,22 @@ export const ServiceRequestForm = ({ embedded = false }: ServiceRequestFormProps
                 {...register("message")}
               />
             </div>
+            <div className="sm:col-span-2">
+              <PrivacyConsent id="request-privacy" error={errors.privacyConsent?.message} {...register("privacyConsent")} />
+            </div>
+            {submitCount > 0 && hasErrors && (
+              <div className="sm:col-span-2">
+                <FormAlert tone="error">{t("forms.fixErrors")}</FormAlert>
+              </div>
+            )}
+            {mutation.isError && (
+              <div className="sm:col-span-2">
+                <FormAlert tone="error">{mutation.error.message || t("forms.submitFailed")}</FormAlert>
+              </div>
+            )}
             <div className="flex sm:col-span-2 sm:justify-end">
               <Button
+                data-floating-avoid
                 type="submit"
                 size={embedded ? "lg" : "md"}
                 loading={mutation.isPending}

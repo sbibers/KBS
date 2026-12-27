@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Field";
 import { LoadingState, ErrorState } from "@/components/ui/States";
 import { useSeo } from "@/hooks/useSeo";
+import { intlLocale } from "@/utils/localized";
 
 const actionTone: Record<string, "success" | "warning" | "danger"> = {
   CREATE: "success",
@@ -34,6 +35,7 @@ const entityPageKeys: Record<string, string> = {
   ABOUT_PAGE: "about",
   EMPLOYEE: "about",
   PAGE_HERO: "media",
+  TRAINING_APPLICATION: "training",
 };
 
 const humanizeEntity = (entity: string) =>
@@ -47,7 +49,7 @@ const toDateInputValue = (date: Date) => {
 };
 
 const formatAuditTimestamp = (iso: string, language: string) =>
-  new Intl.DateTimeFormat(language.startsWith("ar") ? "ar-JO" : "en-US", {
+  new Intl.DateTimeFormat(intlLocale(language), {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(iso));

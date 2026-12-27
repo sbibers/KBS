@@ -11,22 +11,21 @@
     "home": "Home",
     "about": "About Us",
     "services": "Services",
+    "training": "Training",
     "packages": "Packages & Pricing",
     "assessment": "Price & Business Assessment",
-    "projects": "Projects",
-    "news": "Reporting",
     "careers": "Careers",
     "contact": "Contact Us",
-    "adminLogin": "Admin Login"
+    "adminLogin": "Admin Login",
+    "privacy": "Privacy Policy"
   },
   "publicNavbar": {
     "home": "Home",
     "about": "About",
     "services": "Services",
+    "training": "Training",
     "packages": "Packages",
     "assessment": "Assessment",
-    "projects": "Projects",
-    "news": "Insights",
     "careers": "Careers",
     "contact": "Contact"
   },
@@ -87,21 +86,28 @@
     "subtitle": "A specialized accounting and business advisory firm",
     "aboutEyebrow": "About Us",
     "aboutHeading": "Accounting & Business Advisory",
-    "whyEyebrow": "Why KBS?",
     "whyHeading": "Why KBS?",
     "whyIntro": "A strategic partnership approach focused on long-term business value.",
-    "teamEyebrow": "Our Team",
-    "teamHeading": "Experience behind every engagement",
-    "teamIntro": "KBS is backed by a team of experienced accountants and financial consultants with expertise across various industries. Combining technical knowledge with practical experience, our professionals deliver integrated financial solutions that help clients achieve their business objectives with confidence and efficiency.",
-    "noTeam": "Team profiles to be added",
     "qualityEyebrow": "Quality & Compliance",
     "qualityHeading": "Built on standards clients can trust",
     "qualityBody": "We are committed to delivering accounting and financial services in accordance with high professional standards, applicable local regulations, and international best practices. Through strong governance and effective internal controls, we focus on service quality, accurate financial reporting, regulatory compliance, and building lasting client confidence.",
     "qualityPillars": {
-      "professional": { "title": "Professional standards", "description": "Work delivered to recognised professional benchmarks." },
-      "regulatory": { "title": "Regulatory alignment", "description": "Local regulations and international best practice applied." },
-      "governance": { "title": "Governance & controls", "description": "Strong governance with effective internal controls." },
-      "confidence": { "title": "Client confidence", "description": "Service excellence that earns lasting trust." }
+      "professional": {
+        "title": "Professional standards",
+        "description": "Work delivered to recognized professional benchmarks."
+      },
+      "regulatory": {
+        "title": "Regulatory alignment",
+        "description": "Local regulations and international best practice applied."
+      },
+      "governance": {
+        "title": "Governance & controls",
+        "description": "Strong governance with effective internal controls."
+      },
+      "confidence": {
+        "title": "Client confidence",
+        "description": "Service excellence that earns lasting trust."
+      }
     },
     "qualityStatement": "Accuracy is not a deliverable — it is the standard by which every engagement is measured.",
     "contactEyebrow": "Contact Us",
@@ -112,6 +118,39 @@
       "email": "Email",
       "phone": "Phone",
       "socialMedia": "Social media"
+    },
+    "vision": {
+      "title": "Our Vision",
+      "body": "To be the trusted financial partner for businesses by delivering innovative financial and management solutions powered by expertise and technology, enabling our clients to achieve sustainable growth and make smarter financial decisions."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "body": "To make it easier for businesses to manage their financial resources efficiently by providing integrated accounting and advisory services built on expertise, innovation, and modern technologies — ensuring compliance, enhancing financial performance, and supporting sustainable growth."
+    },
+    "values": {
+      "title": "Our Core Values",
+      "items": [
+        {
+          "title": "Integrity",
+          "description": "We uphold the highest standards of transparency, ethics, and honesty in everything we do."
+        },
+        {
+          "title": "Professionalism",
+          "description": "We are committed to delivering high-quality services that meet the highest professional standards."
+        },
+        {
+          "title": "Innovation",
+          "description": "We leverage technology and digital solutions to modernize financial management and improve business performance."
+        },
+        {
+          "title": "Partnership",
+          "description": "We build long-term relationships based on trust, collaboration, and shared success."
+        },
+        {
+          "title": "Commitment",
+          "description": "We are dedicated to delivering measurable results and sustainable value for our clients."
+        }
+      ]
     }
   },
   "common": {
@@ -150,7 +189,9 @@
     "download": "Download",
     "upload": "Upload",
     "uploading": "Uploading…",
-    "noResults": "No results found"
+    "noResults": "No results found",
+    "optional": "(optional)",
+    "invalidPhone": "Enter a valid phone number"
   },
   "home": {
     "backToTop": "Back to top",
@@ -186,7 +227,7 @@
     },
     "trust": {
       "title": "What Defines Our Practice",
-      "subtitle": "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, accounting outsourcing, tax advisory, and business consulting services. We help businesses build robust financial systems, streamline financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data. As a strategic financial partner, we deliver integrated financial solutions that combine professional expertise, modern technology, and industry best practices to support business growth, improve financial performance, and achieve long-term sustainability.",
+      "subtitle": "KBS is a specialized accounting and business advisory firm providing financial management, online accounting, accounting outsourcing, tax advisory, and business consulting services. We help businesses build robust financial systems, streamline financial operations, ensure regulatory compliance, and make informed decisions based on accurate financial data.",
       "values": {
         "trustworthiness": {
           "title": "Financial expertise",
@@ -211,7 +252,7 @@
       "title": "{{count}} service lines, one integrated practice",
       "subtitle": "From day-to-day bookkeeping to AI-enabled financial transformation, our services are designed to work together — so your finance function stays accurate, compliant, and decision-ready.",
       "viewAll": "Our Solutions & Services",
-      "learnMore": "Service Detail",
+      "learnMore": "View details",
       "bookConsultation": "Contact Us",
       "ctaCard": {
         "titleBefore": "Financial Solutions Powered by ",
@@ -226,24 +267,6 @@
       "titleBefore": "A partner chosen for ",
       "titleEmphasis": "substance",
       "titleAfter": ", not scale"
-    },
-    "contentCounts": {
-      "badge": "The Value We Deliver",
-      "titleBefore": "Outcomes our clients ",
-      "titleEmphasis": "can measure",
-      "titleAfter": "",
-      "services": "Improve efficiency",
-      "projects": "Strengthen controls",
-      "news": "Better reporting",
-      "jobs": "Reduce risks"
-    },
-    "caseStudies": {
-      "badge": "Projects",
-      "titleBefore": "Explore our latest ",
-      "titleEmphasis": "projects",
-      "titleAfter": "",
-      "viewCaseStudy": "View Project",
-      "viewMore": "View More Projects"
     },
     "approach": {
       "badge": "How We Work",
@@ -277,14 +300,6 @@
         }
       }
     },
-    "goal": {
-      "badge": "Our Mission",
-      "titleBefore": "Expertise · Innovation · Compliance · ",
-      "titleEmphasis": "Sustainable Growth",
-      "titleAfter": "",
-      "body": "To empower businesses to manage their financial resources efficiently by providing integrated accounting and advisory services built on expertise, innovation, and modern technologies — ensuring compliance, enhancing financial performance, and supporting sustainable growth.",
-      "cta": "Contact Us"
-    },
     "finalCta": {
       "titleBefore": "Start your journey toward ",
       "titleEmphasis": "smarter financial management",
@@ -292,11 +307,10 @@
       "subtitle": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
       "cta": "Contact Us"
     },
-    "projects": {
-      "eyebrow": "Our Projects"
-    },
-    "news": {
-      "eyebrow": "Financial Dashboards & Reporting"
+    "faq": {
+      "badge": "FAQ",
+      "title": "Frequently asked questions",
+      "items": []
     }
   },
   "services": {
@@ -304,8 +318,7 @@
     "subtitle": "From day-to-day bookkeeping to AI-enabled financial transformation, our services are designed to work together — so your finance function stays accurate, compliant, and decision-ready.",
     "detailNotFound": "Service not found",
     "intro": {
-      "title": "{{count}} service lines, one integrated practice",
-      "body": "From day-to-day bookkeeping to AI-enabled financial transformation, our services are designed to work together — so your finance function stays accurate, compliant, and decision-ready."
+      "title": "{{count}} service lines, one integrated practice"
     },
     "industries": {
       "badge": "Industries We Serve",
@@ -313,43 +326,7 @@
       "subtitle": "KBS provides financial and accounting solutions tailored to the needs of businesses across a range of industries.",
       "flexible": "Flexible solutions tailored to businesses of different sizes and requirements."
     },
-    "benefitsLabel": "Service Detail",
-    "benefits": {
-      "accounting": [
-        "Online Accounting",
-        "Bookkeeping",
-        "Bookkeeping Outsourcing",
-        "Transaction Processing",
-        "Data Processing",
-        "Accounts Payable & Accounts Receivable (AP/AR)",
-        "Monthly Financial Closing",
-        "Bank Reconciliation",
-        "Financial Statements & Reporting",
-        "Management Reporting"
-      ],
-      "tax": [
-        "Income Tax",
-        "Sales Tax (VAT)",
-        "Tax Compliance",
-        "Tax Planning",
-        "Tax Clearance Certificates",
-        "Tax Advisory Services"
-      ],
-      "programming": [
-        "Financial System Design",
-        "Chart of Accounts Development",
-        "Financial Process Automation",
-        "Financial Policies & Procedures",
-        "Accounting System Implementation"
-      ],
-      "generic": [
-        "Financial Dashboards",
-        "Key Performance Indicators (KPIs)",
-        "Management Reporting",
-        "Financial Performance Analysis",
-        "Decision Support"
-      ]
-    },
+    "benefitsLabel": "What's included",
     "process": {
       "badge": "How We Work",
       "titleBefore": "A structured, ",
@@ -388,38 +365,41 @@
       "titleAfter": "",
       "subtitle": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
       "button": "Contact Us"
-    }
-  },
-  "projects": {
-    "title": "Projects",
-    "subtitle": "Explore the projects added by the KBS team across different sectors and business needs.",
-    "allCategories": "All",
-    "detailNotFound": "Project not found",
-    "category": "Category",
-    "intro": {
-      "title": "Our Projects",
-      "body": "Browse our latest projects and select a category to find the work most relevant to your business."
     },
-    "cta": {
-      "titleBefore": "Start your journey toward ",
-      "titleEmphasis": "smarter financial management",
-      "titleAfter": "",
-      "subtitle": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
-      "button": "Contact Us"
-    }
-  },
-  "news": {
-    "title": "Financial Dashboards & Reporting",
-    "subtitle": "Financial dashboards, KPIs, management reporting, performance analysis, and decision support.",
-    "detailNotFound": "Article not found",
-    "publishedOn": "Published on",
-    "featured": "Featured",
-    "cta": {
-      "titleBefore": "Start your journey toward ",
-      "titleEmphasis": "smarter financial management",
-      "titleAfter": "",
-      "subtitle": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
-      "button": "Contact Us"
+    "requestService": "Request this service",
+    "whiteLabel": {
+      "badge": "White-label accounting for accounting firms",
+      "title": "Your brand. Your clients. Our team behind the scenes.",
+      "body": "Our team works under your firm's identity and from your firm's email, with no direct contact with your clients.",
+      "benefits": [
+        {
+          "title": "Increased Capacity",
+          "description": "Support more clients and expand accounting operations without placing additional pressure on the existing team."
+        },
+        {
+          "title": "Cost Efficiency",
+          "description": "Improve operational efficiency while reducing the need to expand local payroll and back-office resources."
+        },
+        {
+          "title": "Data Security & NDA",
+          "description": "Non-disclosure agreements (NDAs) with partner firms. Strict confidentiality for your clients' data."
+        }
+      ],
+      "softwareLabel": "Software",
+      "standardsLabel": "Standards"
+    },
+    "healthcare": {
+      "badge": "Healthcare",
+      "title": "Clear financial management for healthcare providers",
+      "body": "KBS provides specialized accounting and financial management solutions for healthcare businesses and medical practices in Jordan.",
+      "items": [
+        "Accounting & Bookkeeping",
+        "Tax Compliance Support",
+        "Expense Management",
+        "Clinic Profitability Analysis",
+        "Payroll Management",
+        "Monthly Management Reports"
+      ]
     }
   },
   "careers": {
@@ -430,8 +410,8 @@
       "titleBefore": "Build expertise through ",
       "titleEmphasis": "work that matters",
       "titleAfter": "",
-      "body": "A career at KBS combines hands-on client work, continuous learning, and close collaboration with experienced professionals. You will contribute to real business outcomes while developing the judgement, technical depth, and confidence needed for long-term professional growth.",
-      "note": "We value sound judgement, ownership, curiosity, and a commitment to high professional standards."
+      "body": "A career at KBS combines hands-on client work, continuous learning, and close collaboration with experienced professionals. You will contribute to real business outcomes while developing the judgment, technical depth, and confidence needed for long-term professional growth.",
+      "note": "We value sound judgment, ownership, curiosity, and a commitment to high professional standards."
     },
     "noOpenings": "There are no available jobs right now. Please check again soon.",
     "viewJobs": "View available jobs",
@@ -495,7 +475,8 @@
     "cvUrl": "CV link (Google Drive, Dropbox, LinkedIn…)",
     "cvUrlHelp": "Paste a shareable link to your CV/resume.",
     "message": "Message (optional)",
-    "success": "Your application has been submitted. We'll be in touch soon."
+    "success": "Your application has been submitted. We'll be in touch soon.",
+    "notFound": "This job is no longer available."
   },
   "contact": {
     "title": "Contact Us",
@@ -512,13 +493,16 @@
     "info": "Contact Us",
     "address": "Website",
     "workingHours": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
-    "followUs": "Contact Us",
+    "followUs": "Follow us",
     "followDescription": "Let us help you build a strong financial foundation that supports your business growth and long-term success.",
     "opensNewTab": "opens in a new tab",
-    "mapTitle": "Website",
+    "mapTitle": "Map of the KBS office location",
     "formTitle": "Contact Us",
     "sendMessage": "Send a message",
-    "requestService": "Request a service"
+    "requestService": "Request a service",
+    "kbsPhone": "Phone",
+    "officeAddress": "Office address",
+    "openInMaps": "Open in Google Maps"
   },
   "footer": {
     "rights": "All rights reserved.",
@@ -540,10 +524,9 @@
       "dashboard": "Dashboard",
       "about": "About Us",
       "services": "Services",
-      "projects": "Projects",
-      "news": "News",
       "jobs": "Jobs",
       "applications": "Applications",
+      "training": "Training applications",
       "serviceRequests": "Service Requests",
       "messages": "Messages",
       "images": "Media Library",
@@ -560,10 +543,9 @@
       "title": "Dashboard",
       "welcome": "Welcome back",
       "servicesCount": "Services",
-      "projectsCount": "Projects",
-      "newsCount": "News Articles",
       "jobsCount": "Open Jobs",
       "applicationsCount": "Applications",
+      "trainingCount": "Training applications",
       "messagesCount": "Messages",
       "recentActivity": "Recent Activity"
     },
@@ -644,7 +626,10 @@
       "location": "Location",
       "employmentType": "Employment type",
       "value": "Value",
-      "icon": "Icon (optional)"
+      "icon": "Icon (optional)",
+      "slug": "URL slug (English)",
+      "slugHint": "Used in the page address, e.g. /services/tax-advisory. Lowercase letters, numbers, and hyphens. Leave empty to generate it from the English name.",
+      "slugInvalid": "Use lowercase letters, numbers, and single hyphens, with at least one letter."
     },
     "about": {
       "title": "About Us",
@@ -718,8 +703,7 @@
         "home": "Home page",
         "about": "About Us page",
         "services": "Services page",
-        "projects": "Projects page",
-        "reporting": "Reporting page",
+        "training": "Training page",
         "careers": "Careers page",
         "contact": "Contact Us page",
         "assessment": "Price & Assessment page",
@@ -920,7 +904,8 @@
         "PRICING_MARKET": "Pricing market",
         "PRICING_GROUP": "Package group",
         "PRICING_PACKAGE": "Package",
-        "PRICING_CONTENT": "Pricing content"
+        "PRICING_CONTENT": "Pricing content",
+        "TRAINING_APPLICATION": "Training application"
       },
       "pages": {
         "about": "About",
@@ -935,16 +920,239 @@
         "settings": "Settings",
         "security": "Security",
         "dashboard": "Dashboard",
-        "websiteContent": "Website Content"
+        "websiteContent": "Website Content",
+        "training": "Training"
       },
       "admin": "Admin",
       "when": "When"
+    },
+    "training": {
+      "title": "Training applications",
+      "statusTitle": "Applications status",
+      "open": "Open",
+      "closed": "Closed",
+      "openHelp": "The public Training form currently accepts new applications.",
+      "closedHelp": "The public Training form is closed. Visitors see: Applications are currently closed.",
+      "openAction": "Open applications",
+      "closeAction": "Close applications",
+      "universityMajor": "University and major",
+      "studyYear": "Study / graduation year",
+      "motivation": "Why train at KBS",
+      "downloadCv": "Download CV",
+      "noApplications": "No training applications yet.",
+      "statuses": {
+        "NEW": "New",
+        "REVIEWED": "Reviewed",
+        "ACCEPTED": "Accepted",
+        "REJECTED": "Rejected"
+      }
     }
   },
   "errors": {
     "notFound": "Page not found",
-    "notFoundBody": "The page you're looking for doesn't exist.",
+    "notFoundBody": "The page you're looking for doesn't exist or has moved.",
     "goHome": "Go back home",
     "unauthorized": "You need to sign in to view this page."
+  },
+  "forms": {
+    "requiredLegend": "Fields marked with * are required.",
+    "required": "required",
+    "privacyConsentBefore": "I agree to the ",
+    "privacyConsentLink": "Privacy Policy",
+    "privacyConsentAfter": "",
+    "privacyRequired": "You must agree to the Privacy Policy before sending.",
+    "fixErrors": "Some fields need your attention. Please review the messages below each field.",
+    "submitFailed": "We couldn't send the form. Please check your connection and try again."
+  },
+  "a11y": {
+    "home": "KBS home page",
+    "mainNavigation": "Main navigation",
+    "footerNavigation": "Footer navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Switch language to Arabic",
+    "previousService": "Previous service",
+    "nextService": "Next service",
+    "showService": "Show {{name}}",
+    "whatsapp": "Chat with KBS on WhatsApp (opens in a new tab)",
+    "close": "Close",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "training": {
+    "title": "Start your accounting career with KBS",
+    "subtitle": "Learn accounting in practice, guided by experienced accountants and financial consultants, and receive a KBS certificate when you complete the training.",
+    "apply": "Apply for training",
+    "audience": {
+      "title": "Who is it for?",
+      "items": [
+        {
+          "title": "Accounting students",
+          "description": "Apply what you learn at university to practical accounting work."
+        },
+        {
+          "title": "Recent graduates",
+          "description": "Build practical skills that help you prepare for work."
+        },
+        {
+          "title": "Career starters",
+          "description": "See what accountants do and start with the basics."
+        }
+      ]
+    },
+    "learn": {
+      "title": "What will you learn?",
+      "items": [
+        {
+          "title": "Bookkeeping",
+          "description": "Record daily transactions and organize financial records."
+        },
+        {
+          "title": "Reconciliation and monthly closing",
+          "description": "Match bank accounts and close the financial month."
+        },
+        {
+          "title": "Tax",
+          "description": "The basics of income tax and sales tax."
+        },
+        {
+          "title": "Payroll",
+          "description": "Calculate salaries and social security contributions."
+        },
+        {
+          "title": "Financial statements and reports",
+          "description": "Prepare financial statements and understand the numbers."
+        },
+        {
+          "title": "Accounting software",
+          "description": "Use digital tools in accounting work."
+        }
+      ]
+    },
+    "join": {
+      "title": "How do you join?",
+      "items": [
+        {
+          "title": "Apply",
+          "description": "Fill in the form and attach your CV."
+        },
+        {
+          "title": "We contact you",
+          "description": "We review your application and explain the training details."
+        },
+        {
+          "title": "Start training",
+          "description": "Learn and practice with guidance from the KBS team."
+        },
+        {
+          "title": "Get your certificate",
+          "description": "Receive a KBS certificate when you complete the training."
+        }
+      ]
+    },
+    "form": {
+      "title": "Apply to train at KBS",
+      "fullName": "Full name",
+      "phone": "Phone",
+      "email": "Email",
+      "universityMajor": "University and major",
+      "studyYear": "Study year or graduation year",
+      "cv": "CV (PDF)",
+      "cvHint": "PDF only, up to 5 MB.",
+      "cvChoose": "Choose file",
+      "cvNone": "No file selected",
+      "cvRequired": "Attach your CV as a PDF file",
+      "cvInvalidType": "The CV must be a PDF file",
+      "cvTooLarge": "The CV must be 5 MB or smaller",
+      "motivation": "Why do you want to train at KBS?",
+      "submit": "Send application",
+      "successTitle": "Application received",
+      "success": "We received your application. We will review it and contact you.",
+      "closedTitle": "Applications are currently closed",
+      "closed": "Applications are currently closed. Follow us to hear when they reopen."
+    },
+    "banner": {
+      "text": "Studying accounting or recently graduated? Train with KBS.",
+      "button": "Learn about the training"
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: {{date}}",
+    "intro": "This policy explains how Khalil A. Business Solutions Enterprise (KBS) handles the information you send through this website.",
+    "sections": [
+      {
+        "title": "Information we collect",
+        "items": [
+          "Contact and service request forms: name, email, phone number if you provide it, requested service and your message.",
+          "Training form: name, phone, email, university and major, study or graduation year, and CV.",
+          "The website saves your chosen language on your device."
+        ]
+      },
+      {
+        "title": "How we use it",
+        "body": "We use your information to answer your request, provide the service you asked for, and review training applications and contact you about them."
+      },
+      {
+        "title": "Sharing",
+        "body": "We do not sell your information. It is seen by KBS staff handling your request, technical providers that help us run the website and email, and authorities where the law requires it."
+      },
+      {
+        "title": "Storage and protection",
+        "body": "We keep your information for as long as needed for the purpose it was collected for, or as the law requires, and take appropriate steps to protect it."
+      },
+      {
+        "title": "Your rights",
+        "body": "You can ask to see, correct or delete your information, or withdraw your consent, under Jordan's Personal Data Protection Law No. 24 of 2023."
+      },
+      {
+        "title": "Contact us",
+        "body": "For any privacy request or question:",
+        "email": true
+      }
+    ]
+  },
+  "seo": {
+    "home": {
+      "title": "Accounting, Tax & Business Advisory in Jordan",
+      "description": "KBS provides accounting, bookkeeping, tax advisory, payroll, virtual CFO, and business consulting services that keep your finances accurate, compliant, and decision-ready."
+    },
+    "about": {
+      "title": "About KBS",
+      "description": "Learn about KBS, a specialized accounting and business advisory firm, its vision, mission, core values, and commitment to quality and compliance."
+    },
+    "services": {
+      "title": "Accounting & Financial Services",
+      "description": "Explore KBS services: accounting and outsourcing, catch-up bookkeeping, tax advisory, virtual CFO, payroll, financial systems, dashboards, and white-label accounting for firms."
+    },
+    "training": {
+      "title": "Accounting Training",
+      "description": "Start your accounting career with KBS. Practical training in bookkeeping, tax, payroll, and financial reporting, with a KBS certificate on completion."
+    },
+    "careers": {
+      "title": "Careers at KBS",
+      "description": "Join KBS and build your career with a professional team working across accounting, tax, financial advisory, and modern financial technology."
+    },
+    "contact": {
+      "title": "Contact KBS",
+      "description": "Contact KBS to discuss your accounting, tax, or financial management needs, or request a service. Our team will get back to you."
+    },
+    "assessment": {
+      "title": "Price & Business Assessment",
+      "description": "Answer a short assessment so KBS can understand your business needs and recommend the right level of accounting support."
+    },
+    "packages": {
+      "title": "Packages & Pricing",
+      "description": "Accounting and tax packages designed around your transaction volume, team size, and compliance needs."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How KBS collects, uses, shares, and protects the information you send through this website, and your rights under Jordanian law."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you're looking for doesn't exist."
+    },
+    "serviceFallback": "Learn about this KBS service and what it includes."
   }
 }

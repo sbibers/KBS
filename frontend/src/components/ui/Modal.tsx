@@ -2,6 +2,7 @@ import { type ReactNode, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface ModalProps {
   open: boolean;
@@ -12,6 +13,7 @@ interface ModalProps {
 }
 
 export const Modal = ({ open, title, onClose, children, maxWidth = "max-w-lg" }: ModalProps) => {
+  const { t } = useTranslation();
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -47,7 +49,7 @@ export const Modal = ({ open, title, onClose, children, maxWidth = "max-w-lg" }:
               <button
                 onClick={onClose}
                 className="rounded-lg p-1.5 text-space-800/50 hover:bg-space-800/5 hover:text-space-800"
-                aria-label="Close"
+                aria-label={t("a11y.close")}
               >
                 <X size={18} />
               </button>

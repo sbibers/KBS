@@ -84,6 +84,30 @@ services:
           memory: 512M
 
   # ---------------------------------------------------------------------------
+  # ssr (server-side rendering of public pages)
+  # SITE_ENV comes from .env: "production" on the live server, "staging" on a
+  # staging server. Hostnames in PRODUCTION_HOSTS are never noindexed.
+  # ---------------------------------------------------------------------------
+  ssr:
+    restart: always
+    build:
+      args:
+        VITE_API_URL: /api
+        VITE_ASSET_URL: ""
+        VITE_UMAMI_URL: ${VITE_UMAMI_URL:-/umami}
+        VITE_UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  # ---------------------------------------------------------------------------
   # frontend (nginx serving SPA + proxying to backend)
   # ---------------------------------------------------------------------------
   frontend:

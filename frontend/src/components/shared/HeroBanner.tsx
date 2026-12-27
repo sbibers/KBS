@@ -9,7 +9,8 @@ import { cn } from "@/utils/cn";
 
 interface HeroBannerProps {
   image: string;
-  page: Exclude<PageHeroKey, "HOME">;
+  /** Page whose hero image an administrator can replace; omit for fixed artwork. */
+  page?: Exclude<PageHeroKey, "HOME">;
   title: string;
   subtitle?: string;
   children?: ReactNode;
@@ -36,7 +37,7 @@ export const HeroBanner = ({
   const isCenter = align === "center";
   const reduceMotion = useReducedMotion();
   const { hero } = usePageHero(page);
-  const selectedImage = hero?.media?.fileType?.startsWith("image/") ? assetUrl(hero.media.url) : null;
+  const selectedImage = page && hero?.media?.fileType?.startsWith("image/") ? assetUrl(hero.media.url) : null;
 
   return (
     <div
@@ -53,6 +54,8 @@ export const HeroBanner = ({
         className={cn("absolute inset-0 h-full w-full object-cover", imageClassName)}
       />
       <div className="absolute inset-0 bg-linear-to-t from-space-950 via-space-950/60 to-space-950/25" />
+      {/* Keeps the transparent header readable on light photos. */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-space-950/75 to-transparent" />
       <div className="bg-grid-fawn absolute inset-0 opacity-20" />
       <div className="ambient-orb pointer-events-none absolute -right-20 top-28 h-64 w-64 rounded-full bg-green-500/10 blur-3xl" />
       <div className="ambient-orb ambient-orb-delayed pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-fawn-400/10 blur-3xl" />

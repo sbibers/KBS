@@ -2,6 +2,7 @@ import { api } from "./axios";
 import type { Service } from "@/types/models";
 
 export interface ServicePayload {
+  slug?: string | null;
   titleEn: string;
   titleAr: string;
   descriptionEn: string;

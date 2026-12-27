@@ -83,6 +83,11 @@ model PageHero {
 
 model Service {
   id            Int      @id @default(autoincrement())
+  // Human-readable public URL segment (/services/<slug>). Always populated by
+  // the service layer and the backfill migration; nullable only so legacy
+  // inserts that bypass the API keep working (the frontend then falls back
+  // to the numeric id).
+  slug          String?  @unique @db.VarChar(120)
   titleEn       String   @db.VarChar(255)
   titleAr       String   @db.VarChar(255)
   descriptionEn String
@@ -259,9 +264,34 @@ model Settings {
   linkedin      String?  @db.VarChar(255)
   facebook      String?  @db.VarChar(255)
   instagram     String?  @db.VarChar(255)
+  // Controls whether the public Training form accepts new applications.
+  trainingApplicationsOpen Boolean @default(true)
   updatedAt     DateTime @updatedAt
 
   logo Image? @relation(fields: [logoId], references: [id])
+}
+
+// ======================
+// TRAINING APPLICATIONS
+// ======================
+
+model TrainingApplication {
+  id              Int               @id @default(autoincrement())
+  fullName        String            @db.VarChar(150)
+  phone           String            @db.VarChar(50)
+  email           String            @db.VarChar(150)
+  universityMajor String            @db.VarChar(255)
+  studyYear       String            @db.VarChar(50)
+  motivation      String?
+  // CVs are stored outside the publicly served uploads/images directory and
+  // are only downloadable through the authenticated admin API.
+  cvFilename      String            @db.VarChar(255)
+  cvOriginalName  String            @db.VarChar(255)
+  cvSize          Int
+  status          ApplicationStatus @default(NEW)
+  createdAt       DateTime          @default(now())
+
+  @@index([createdAt])
 }
 
 // ======================

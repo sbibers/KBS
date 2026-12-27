@@ -1,39 +1,62 @@
-import { StrictMode, Suspense } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { MotionConfig } from "framer-motion";
-import "./locales/i18n";
+import { QueryClient, hydrate } from "@tanstack/react-query";
 import "./index.css";
-import App from "./App.tsx";
-import { AuthProvider } from "./context/AuthContext";
-import { ToastProvider } from "./context/ToastContext";
-import { LoadingState } from "./components/ui/States";
+import { AppProviders } from "./AppProviders";
+import { initClientI18n } from "./locales/i18n";
+import { readSsrPayload } from "./ssr/runtime";
+import { ARABIC_PREFIX, LANG_STORAGE_KEY, isAdminPath, langFromPath, normalizeLang } from "./routing/lang";
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: 1,
-      refetchOnWindowFocus: false,
-      staleTime: 60_000,
+const readStoredLang = () => {
+  try {
+    return normalizeLang(window.localStorage.getItem(LANG_STORAGE_KEY));
+  } catch {
+    return null;
+  }
+};
+
+const start = () => {
+  const { pathname, search, hash } = window.location;
+  const storedLang = readStoredLang();
+
+  // Visitors who chose Arabic (or browse in Arabic without a saved choice)
+  // land on the Arabic home page. Only the bare root is redirected, so every
+  // shared deep link opens in the language it was written in.
+  if (pathname === "/" && (storedLang ?? normalizeLang(navigator.language)) === "ar") {
+    window.location.replace(`${ARABIC_PREFIX}${search}${hash}`);
+    return;
+  }
+
+  const lang = isAdminPath(pathname) ? storedLang ?? normalizeLang(navigator.language) ?? "en" : langFromPath(pathname);
+  const i18n = initClientI18n(lang);
+
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: 1,
+        refetchOnWindowFocus: false,
+        staleTime: 60_000,
+      },
     },
-  },
-});
+  });
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <Suspense fallback={<LoadingState />}>
-      <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
-          <AuthProvider>
-            <ToastProvider>
-              <MotionConfig reducedMotion="user">
-                <App />
-              </MotionConfig>
-            </ToastProvider>
-          </AuthProvider>
-        </BrowserRouter>
-      </QueryClientProvider>
-    </Suspense>
-  </StrictMode>
-);
+  const payload = readSsrPayload();
+  if (payload?.state) hydrate(queryClient, payload.state);
+
+  const app = (
+    <AppProviders
+      queryClient={queryClient}
+      i18n={i18n}
+      router={(children) => <BrowserRouter>{children}</BrowserRouter>}
+    />
+  );
+
+  const container = document.getElementById("root")!;
+  if (payload && container.firstElementChild) {
+    hydrateRoot(container, app);
+  } else {
+    createRoot(container).render(app);
+  }
+};
+
+start();

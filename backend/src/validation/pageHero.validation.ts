@@ -6,6 +6,7 @@ export const PAGE_HERO_KEYS = [
     "SERVICES",
     "PROJECTS",
     "REPORTING",
+    "TRAINING",
     "CAREERS",
     "CONTACT",
     "ASSESSMENT",

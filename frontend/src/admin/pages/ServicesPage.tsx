@@ -22,6 +22,12 @@ import { getServiceDetails, splitServiceDetails } from "@/utils/serviceDetails";
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
+    slug: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .max(120)
+      .refine((value) => value === "" || (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && !/^\d+$/.test(value)), t("admin.form.slugInvalid")),
     titleEn: z.string().min(1, t("common.requiredField")),
     titleAr: z.string().min(1, t("common.requiredField")),
     descriptionEn: z.string().min(1, t("common.requiredField")),
@@ -86,6 +92,7 @@ export const AdminServicesPage = () => {
       ? Math.max(...data.map((service) => service.displayOrder), -1) + 1
       : 0;
     reset({
+      slug: "",
       titleEn: "",
       titleAr: "",
       descriptionEn: "",
@@ -101,6 +108,7 @@ export const AdminServicesPage = () => {
     setEditing(service);
     setImageId(service.imageId ?? null);
     reset({
+      slug: service.slug ?? "",
       titleEn: service.titleEn,
       titleAr: service.titleAr,
       descriptionEn: service.descriptionEn,
@@ -138,6 +146,7 @@ export const AdminServicesPage = () => {
   const columns: Column<Service>[] = [
     { header: t("admin.table.title"), key: "titleEn", render: (row) => row.titleEn },
     { header: t("admin.table.titleAr"), key: "titleAr", render: (row) => row.titleAr },
+    { header: t("admin.form.slug"), key: "slug", render: (row) => <span dir="ltr">{row.slug ?? "—"}</span> },
     { header: t("admin.form.displayOrder"), key: "displayOrder", render: (row) => row.displayOrder },
     {
       header: t("common.status"),
@@ -166,6 +175,8 @@ export const AdminServicesPage = () => {
         <form
           onSubmit={handleSubmit((values) =>
             saveMutation.mutate({
+              // Empty slug: the server generates one from the English name.
+              slug: values.slug || null,
               titleEn: values.titleEn,
               titleAr: values.titleAr,
               descriptionEn: values.descriptionEn,
@@ -183,6 +194,14 @@ export const AdminServicesPage = () => {
             <Input label={t("admin.form.serviceNameEn")} error={errors.titleEn?.message} {...register("titleEn")} />
             <Input label={t("admin.form.serviceNameAr")} error={errors.titleAr?.message} dir="rtl" {...register("titleAr")} />
           </div>
+          <Input
+            label={t("admin.form.slug")}
+            hint={t("admin.form.slugHint")}
+            error={errors.slug?.message}
+            dir="ltr"
+            placeholder="tax-advisory"
+            {...register("slug")}
+          />
           <Textarea
             label={t("admin.form.serviceDescriptionEn")}
             error={errors.descriptionEn?.message}

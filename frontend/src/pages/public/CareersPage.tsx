@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { MapPin, Clock, ArrowRight, ArrowLeft } from "lucide-react";
@@ -8,8 +7,9 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { HeroBanner } from "@/components/shared/HeroBanner";
 import { EmphasisHeading } from "@/components/ui/EmphasisHeading";
 import { StaggerGroup, StaggerChild, FadeIn } from "@/components/animation/FadeIn";
-import { LoadingState, ErrorState, EmptyState } from "@/components/ui/States";
-import { Badge } from "@/components/ui/Card";
+import { ErrorState } from "@/components/ui/States";
+import { LocalizedLink } from "@/components/routing/LocalizedLink";
+import { TrainingBanner } from "@/components/shared/TrainingBanner";
 import { Button } from "@/components/ui/Button";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { pick } from "@/utils/localized";
@@ -26,11 +26,13 @@ const whyValues = [
 
 export const CareersPage = () => {
   const { t, i18n } = useTranslation();
-  useSeo(t("careers.title"), t("careers.subtitle"));
+  useSeo(t("seo.careers.title"), t("seo.careers.description"));
   const isRtl = i18n.language.startsWith("ar");
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
-  const { data, isLoading, isError, refetch } = useQuery({ queryKey: ["jobs"], queryFn: jobsApi.list });
+  const { data, isError, refetch } = useQuery({ queryKey: ["jobs"], queryFn: jobsApi.list });
+  const openJobs = (data ?? []).filter((job) => job.status === "OPEN");
+  const hasOpenings = openJobs.length > 0;
 
   return (
     <div>
@@ -41,14 +43,16 @@ export const CareersPage = () => {
         subtitle={t("careers.subtitle")}
         imageClassName="object-[72%_center] rtl:object-[28%_center] sm:object-[68%_center] sm:rtl:object-[32%_center] lg:object-center"
       >
-        <div className="flex w-fit">
-          <a href="#openings">
-            <Button size="lg">
-              {t("careers.viewJobs")}
-              <ArrowIcon size={18} />
-            </Button>
-          </a>
-        </div>
+        {hasOpenings && (
+          <div className="flex w-fit">
+            <a href="#openings">
+              <Button size="lg" tabIndex={-1}>
+                {t("careers.viewJobs")}
+                <ArrowIcon size={18} aria-hidden="true" />
+              </Button>
+            </a>
+          </div>
+        )}
       </HeroBanner>
 
       <Section fullBleed className="bg-surface">
@@ -69,22 +73,23 @@ export const CareersPage = () => {
         </div>
       </Section>
 
-      <Section fullBleed id="openings" className="bg-surface-container-low" contentClassName="max-w-4xl">
-        <FadeIn className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
-            {t("careers.openings.title")}
-          </h2>
-          <p className="mt-4 leading-relaxed text-on-surface-variant">{t("careers.openings.subtitle")}</p>
-        </FadeIn>
-        {isLoading && <LoadingState />}
-        {isError && <ErrorState onRetry={() => refetch()} />}
-        {!isLoading && !isError && data && data.length === 0 && (
-          <EmptyState label={t("careers.noOpenings")} />
-        )}
+      {isError && (
+        <Section fullBleed className="bg-surface-container-low" contentClassName="max-w-4xl">
+          <ErrorState onRetry={() => refetch()} />
+        </Section>
+      )}
 
-        {!isLoading && !isError && data && data.length > 0 && (
+      {/* The list and its hero button only exist while there are open vacancies. */}
+      {hasOpenings && (
+        <Section fullBleed id="openings" className="scroll-mt-24 bg-surface-container-low" contentClassName="max-w-4xl">
+          <FadeIn className="mx-auto mb-12 max-w-2xl text-center">
+            <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
+              {t("careers.openings.title")}
+            </h2>
+            <p className="mt-4 leading-relaxed text-on-surface-variant">{t("careers.openings.subtitle")}</p>
+          </FadeIn>
           <StaggerGroup className="flex flex-col gap-4">
-            {data.map((job) => {
+            {openJobs.map((job) => {
               const title = pick(job.titleEn, job.titleAr, i18n.language);
               const description = pick(job.descriptionEn, job.descriptionAr, i18n.language);
               return (
@@ -92,31 +97,27 @@ export const CareersPage = () => {
                   <div className="editorial-card rounded-2xl p-6 sm:p-8">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-xl font-bold text-on-surface">{title}</h3>
-                          {job.status === "CLOSED" && <Badge tone="neutral">{t("careers.closed")}</Badge>}
-                        </div>
+                        <h3 className="text-xl font-bold text-on-surface">{title}</h3>
                         <div className="mt-2 flex flex-wrap gap-4 text-sm text-on-surface-variant">
                           {job.location && (
                             <span className="flex items-center gap-1.5">
-                              <MapPin size={14} /> {job.location}
+                              <MapPin size={14} aria-hidden="true" /> {job.location}
                             </span>
                           )}
                           {job.employmentType && (
                             <span className="flex items-center gap-1.5">
-                              <Clock size={14} /> {job.employmentType}
+                              <Clock size={14} aria-hidden="true" /> {job.employmentType}
                             </span>
                           )}
                         </div>
                       </div>
-                      {job.status === "OPEN" && (
-                        <Link to={`/careers/${job.id}/apply`}>
-                          <Button size="sm">
-                            {t("careers.applyNow")}
-                            <ArrowIcon size={16} />
-                          </Button>
-                        </Link>
-                      )}
+                      <LocalizedLink to={`/careers/${job.id}/apply`}>
+                        <Button size="sm" tabIndex={-1}>
+                          <span className="sr-only">{title}: </span>
+                          {t("careers.applyNow")}
+                          <ArrowIcon size={16} aria-hidden="true" />
+                        </Button>
+                      </LocalizedLink>
                     </div>
                     <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-on-surface-variant">{description}</p>
                   </div>
@@ -124,8 +125,10 @@ export const CareersPage = () => {
               );
             })}
           </StaggerGroup>
-        )}
-      </Section>
+        </Section>
+      )}
+
+      <TrainingBanner className="bg-surface-container-low" />
 
       <Section fullBleed className="bg-space-950">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
@@ -192,12 +195,12 @@ export const CareersPage = () => {
                     after={t("careers.cta.titleAfter")}
                   />
                   <p className="mt-4 leading-7 text-white/70">{t("careers.cta.subtitle")}</p>
-                  <Link to="/contact" className="mt-6 inline-block">
-                    <Button>
+                  <LocalizedLink to="/contact" className="mt-6 inline-block">
+                    <Button tabIndex={-1}>
                       {t("careers.cta.button")}
-                      <ArrowIcon size={17} />
+                      <ArrowIcon size={17} aria-hidden="true" />
                     </Button>
-                  </Link>
+                  </LocalizedLink>
                 </div>
               </div>
             </div>

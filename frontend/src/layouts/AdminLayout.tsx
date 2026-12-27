@@ -6,9 +6,11 @@ import { AdminSidebar } from "@/components/layout/AdminSidebar";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { useAuth } from "@/context/AuthContext";
 import { useDirection } from "@/hooks/useDirection";
+import { useTranslation } from "react-i18next";
 
 export const AdminLayout = () => {
   useDirection();
+  const { t } = useTranslation();
   const { isAuthenticated } = useAuth();
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -53,7 +55,7 @@ export const AdminLayout = () => {
           <button
             className="rounded-lg p-2 text-space-800 lg:hidden"
             onClick={() => setOpen(true)}
-            aria-label="Open menu"
+            aria-label={t("a11y.openMenu")}
           >
             <Menu size={20} />
           </button>

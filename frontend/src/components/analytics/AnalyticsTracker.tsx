@@ -96,14 +96,10 @@ export const AnalyticsTracker = () => {
           page_path: locationPath,
         });
 
-        if (/^\/services\/[^/]+\/?$/.test(url.pathname)) {
+        const serviceMatch = url.pathname.match(/^(?:\/ar)?\/services\/([^/]+)\/?$/);
+        if (serviceMatch) {
           trackEvent("click_service", {
-            service_id: url.pathname.split("/")[2],
-            page_path: locationPath,
-          });
-        } else if (/^\/projects\/[^/]+\/?$/.test(url.pathname)) {
-          trackEvent("open_project", {
-            project_id: url.pathname.split("/")[2],
+            service_id: serviceMatch[1],
             page_path: locationPath,
           });
         }

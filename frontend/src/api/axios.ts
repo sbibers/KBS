@@ -5,10 +5,20 @@ export const ASSET_URL = import.meta.env.VITE_ASSET_URL ?? "http://localhost:500
 
 const TOKEN_KEY = "kbs_admin_token";
 
+// localStorage does not exist during server rendering (and can throw when
+// storage is blocked), so every access is guarded.
+const storage = () => {
+  try {
+    return typeof window === "undefined" ? null : window.localStorage;
+  } catch {
+    return null;
+  }
+};
+
 export const tokenStorage = {
-  get: () => localStorage.getItem(TOKEN_KEY),
-  set: (token: string) => localStorage.setItem(TOKEN_KEY, token),
-  clear: () => localStorage.removeItem(TOKEN_KEY),
+  get: () => storage()?.getItem(TOKEN_KEY) ?? null,
+  set: (token: string) => storage()?.setItem(TOKEN_KEY, token),
+  clear: () => storage()?.removeItem(TOKEN_KEY),
 };
 
 export const api = axios.create({

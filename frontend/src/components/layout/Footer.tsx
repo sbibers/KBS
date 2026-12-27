@@ -1,24 +1,13 @@
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, Mail, Phone, Globe2 } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Logo } from "./Logo";
+import { publicNavLinks } from "./Navbar";
 import { Button } from "@/components/ui/Button";
+import { LocalizedLink } from "@/components/routing/LocalizedLink";
 import { SocialIcon, type SocialNetwork } from "@/components/shared/SocialIcon";
 import { settingsApi } from "@/api/settings.api";
 import { officialContact } from "@/content/officialContent";
-
-const menuLinks = [
-  { to: "/", key: "home" },
-  { to: "/about", key: "about" },
-  { to: "/services", key: "services" },
-  { to: "/packages", key: "packages" },
-  { to: "/price-assessment", key: "assessment" },
-  { to: "/projects", key: "projects" },
-  { to: "/news", key: "news" },
-  { to: "/careers", key: "careers" },
-  { to: "/contact", key: "contact" },
-];
 
 export const Footer = () => {
   const { t } = useTranslation();
@@ -54,30 +43,30 @@ export const Footer = () => {
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">{t("brand.message")}</p>
-            <Link to="/contact" className="mt-6 inline-block">
-              <Button size="sm">{t("nav.contact")}</Button>
-            </Link>
+            <LocalizedLink to="/contact" className="mt-6 inline-block">
+              <Button size="sm" tabIndex={-1}>{t("nav.contact")}</Button>
+            </LocalizedLink>
           </div>
 
-          <div>
-            <h4 className="text-lg font-bold text-fawn-400">{t("footer.menu")}</h4>
+          <nav aria-label={t("a11y.footerNavigation")}>
+            <h2 className="text-lg font-bold text-fawn-400">{t("footer.menu")}</h2>
             <ul className="mt-5 space-y-3">
-              {menuLinks.map((link) => (
+              {[...publicNavLinks, { to: "/privacy-policy", key: "privacy" } as const].map((link) => (
                 <li key={link.to}>
-                  <Link
+                  <LocalizedLink
                     to={link.to}
                     className="inline-flex rounded-sm text-sm text-white/65 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-white motion-reduce:transform-none rtl:hover:-translate-x-0.5"
                   >
                     {t(`nav.${link.key}`)}
-                  </Link>
+                  </LocalizedLink>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {socials.length > 0 && (
             <div>
-              <h4 className="text-lg font-bold text-fawn-400">{t("footer.socials")}</h4>
+              <h2 className="text-lg font-bold text-fawn-400">{t("footer.socials")}</h2>
               <ul className="mt-5 space-y-2.5">
                 {socials.map(({ label, href, network }) => (
                   <li key={network}>
@@ -105,28 +94,17 @@ export const Footer = () => {
           )}
 
           <div>
-            <h4 className="text-lg font-bold text-fawn-400">{t("footer.contactInfo")}</h4>
+            <h2 className="text-lg font-bold text-fawn-400">{t("footer.contactInfo")}</h2>
             <ul className="mt-5 space-y-3 text-sm text-white/65">
               <li className="flex items-center gap-2.5">
-                <Mail size={16} className="shrink-0 text-green-400" />
+                <Mail size={16} className="shrink-0 text-green-400" aria-hidden="true" />
                 <a href={`mailto:${email}`} className="rounded-sm transition-colors duration-300 hover:text-white">
                   {email}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Globe2 size={16} className="shrink-0 text-green-400" />
-                <a
-                  href={`https://${officialContact.website}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-sm transition-colors duration-300 hover:text-white"
-                >
-                  {officialContact.website}
-                </a>
-              </li>
               {phones.map((phone) => (
                 <li key={phone} className="flex items-center gap-2.5">
-                  <Phone size={16} className="shrink-0 text-green-400" />
+                  <Phone size={16} className="shrink-0 text-green-400" aria-hidden="true" />
                   <a
                     href={`tel:${phone.replace(/\s/g, "")}`}
                     className="rounded-sm transition-colors duration-300 hover:text-white"
@@ -140,11 +118,16 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
           <p>
             &copy; {new Date().getFullYear()} {t("brand.fullName")}. {t("footer.rights")}
           </p>
-          <p className="italic text-fawn-400/80">{t("brand.tagline")}</p>
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-5">
+            <LocalizedLink to="/privacy-policy" className="font-semibold text-white/70 underline-offset-2 hover:text-white hover:underline">
+              {t("nav.privacy")}
+            </LocalizedLink>
+            <p className="italic text-fawn-400/80">{t("brand.tagline")}</p>
+          </div>
         </div>
       </div>
     </footer>

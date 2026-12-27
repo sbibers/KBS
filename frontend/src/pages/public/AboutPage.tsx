@@ -1,16 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, Globe2, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Eye, Mail, Phone, Target } from "lucide-react";
 import { aboutApi } from "@/api/about.api";
-import { assetUrl } from "@/api/axios";
 import { settingsApi } from "@/api/settings.api";
 import { FadeIn, StaggerChild, StaggerGroup } from "@/components/animation/FadeIn";
 import { HeroBanner } from "@/components/shared/HeroBanner";
-import { MediaImage } from "@/components/ui/MediaImage";
 import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SocialIcon, type SocialNetwork } from "@/components/shared/SocialIcon";
-import { EmptyState, ErrorState, LoadingState } from "@/components/ui/States";
+import { ErrorState, LoadingState } from "@/components/ui/States";
 import { placeholders } from "@/utils/placeholders";
 import { pick } from "@/utils/localized";
 import { useSeo } from "@/hooks/useSeo";
@@ -29,9 +27,10 @@ const splitWhyPoint = (value: string) => {
 
 export const AboutPage = () => {
   const { t, i18n } = useTranslation();
-  useSeo(t("about.title"), t("about.subtitle"));
+  useSeo(t("seo.about.title"), t("seo.about.description"));
+  const coreValues = t("about.values.items", { returnObjects: true }) as Array<{ title: string; description: string }>;
 
-  const { data, isLoading, isError, refetch } = useQuery({
+  const { data, isPending, isError, refetch } = useQuery({
     queryKey: ["about"],
     queryFn: aboutApi.get,
   });
@@ -55,14 +54,6 @@ export const AboutPage = () => {
     },
   };
   const contactItems = [
-    {
-      key: "website",
-      label: t("about.contactDetails.website"),
-      value: officialContact.website,
-      href: `https://${officialContact.website}`,
-      icon: <Globe2 size={21} />,
-      external: true,
-    },
     {
       key: "email",
       label: t("about.contactDetails.email"),
@@ -100,7 +91,7 @@ export const AboutPage = () => {
         imageClassName="object-[72%_center] rtl:object-[28%_center] sm:object-[68%_center] sm:rtl:object-[32%_center] lg:object-center"
       />
 
-      {isLoading && (
+      {isPending && !isError && (
         <Section fullBleed className="bg-surface">
           <LoadingState />
         </Section>
@@ -112,7 +103,7 @@ export const AboutPage = () => {
         </Section>
       )}
 
-      {!isLoading && !isError && data && (
+      {!isPending && !isError && data && (
         <>
           <Section fullBleed className="bg-surface">
             <FadeIn className="mx-auto max-w-4xl text-center">
@@ -131,8 +122,7 @@ export const AboutPage = () => {
           <Section fullBleed className="bg-space-950">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
               <div className="relative lg:sticky lg:top-28 lg:self-start">
-                <SectionLabel light>{t("about.whyEyebrow")}</SectionLabel>
-                <h2 className="mt-5 max-w-xl text-balance text-3xl font-extrabold leading-tight text-white sm:text-5xl">
+                <h2 className="max-w-xl text-balance text-3xl font-extrabold leading-tight text-white sm:text-5xl">
                   {t("about.whyHeading")}
                 </h2>
                 <p className="mt-5 max-w-xl leading-7 text-white/65">{t("about.whyIntro")}</p>
@@ -161,50 +151,37 @@ export const AboutPage = () => {
           </Section>
 
           <Section fullBleed className="bg-surface">
-            <FadeIn className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-green-600">{t("about.teamEyebrow")}</p>
-              <h2 className="mt-4 text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">
-                {t("about.teamHeading")}
-              </h2>
-              <p className="mt-4 text-balance leading-relaxed text-on-surface-variant">{t("about.teamIntro")}</p>
-            </FadeIn>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {(["vision", "mission"] as const).map((key, index) => (
+                <FadeIn key={key} delay={index * 0.06} className="h-full">
+                  <article className="editorial-card relative h-full overflow-hidden rounded-3xl p-7 sm:p-9">
+                    <span aria-hidden="true" className="absolute start-0 top-0 h-1 w-20 bg-green-500" />
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-50 text-green-600">
+                      {key === "vision" ? <Eye size={22} aria-hidden="true" /> : <Target size={22} aria-hidden="true" />}
+                    </span>
+                    <h2 className="mt-6 text-2xl font-extrabold text-on-surface sm:text-3xl">{t(`about.${key}.title`)}</h2>
+                    <p className="mt-4 text-base leading-8 text-on-surface-variant sm:text-lg">{t(`about.${key}.body`)}</p>
+                  </article>
+                </FadeIn>
+              ))}
+            </div>
 
-            {data.employees.length === 0 ? (
-              <div className="mt-12">
-                <EmptyState label={t("about.noTeam")} />
-              </div>
-            ) : (
-              <StaggerGroup className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {data.employees.map((employee) => {
-                  const image = assetUrl(employee.image?.url);
-                  const name = pick(employee.nameEn, employee.nameAr, i18n.language);
-                  const position = pick(employee.positionEn, employee.positionAr, i18n.language);
-                  const biography = pick(employee.biographyEn, employee.biographyAr, i18n.language);
-                  return (
-                    <StaggerChild key={employee.id}>
-                      <article className="editorial-card h-full overflow-hidden rounded-2xl">
-                        <div className="aspect-[4/3] bg-space-800/5">
-                          {image ? (
-                            <MediaImage src={image} alt={name} className="h-full w-full object-cover" loading="lazy" />
-                          ) : (
-                            <div className="flex h-full items-center justify-center text-5xl font-extrabold text-green-600/30">
-                              {name.charAt(0).toUpperCase()}
-                            </div>
-                          )}
-                        </div>
-                        <div className="p-6">
-                          <h3 className="text-xl font-bold text-on-surface">{name}</h3>
-                          <p className="mt-1 text-sm font-semibold text-green-600">{position}</p>
-                          <p className="mt-4 line-clamp-5 text-sm leading-relaxed text-on-surface-variant">
-                            {biography}
-                          </p>
-                        </div>
-                      </article>
-                    </StaggerChild>
-                  );
-                })}
-              </StaggerGroup>
-            )}
+            <FadeIn className="mx-auto mt-16 max-w-2xl text-center">
+              <h2 className="text-balance text-3xl font-extrabold text-on-surface sm:text-4xl">{t("about.values.title")}</h2>
+            </FadeIn>
+            <StaggerGroup className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+              {coreValues.map((value, index) => (
+                <StaggerChild key={value.title} className="h-full">
+                  <article className="editorial-card h-full rounded-2xl p-6">
+                    <span className="text-xs font-bold tracking-[0.18em] text-green-700">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-4 text-lg font-bold text-on-surface">{value.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-on-surface-variant">{value.description}</p>
+                  </article>
+                </StaggerChild>
+              ))}
+            </StaggerGroup>
           </Section>
 
           <Section fullBleed className="bg-space-950">

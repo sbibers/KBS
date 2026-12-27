@@ -7,6 +7,7 @@ const prisma = new PrismaClient();
 const OFFICIAL_SERVICES = Object.freeze([
     {
         id: 1001,
+        slug: "accounting-outsourcing",
         titleEn: "Accounting & Outsourcing Services",
         titleAr: "خدمات المحاسبة والاستعانة بمصادر خارجية",
         descriptionEn: "Flexible accounting and outsourcing solutions for day-to-day financial operations and accurate, organized financial records.",
@@ -17,26 +18,29 @@ const OFFICIAL_SERVICES = Object.freeze([
     },
     {
         id: 1009,
+        slug: "catch-up-bookkeeping",
         titleEn: "Catch-Up Bookkeeping & Accounting Cleanup",
-        titleAr: "استدراك مسك الدفاتر وتنظيف الحسابات",
+        titleAr: "تحديث الدفاتر المتأخرة وتصحيح الحسابات",
         descriptionEn: "We organize incomplete, outdated, or disorganized accounting records and bring the books up to date for accurate financial reporting.",
         descriptionAr: "ننظم السجلات المحاسبية غير المكتملة أو القديمة أو غير المرتبة، ونحدّث الدفاتر لضمان دقة التقارير المالية.",
         detailsEn: "Catch-Up Bookkeeping\nAccounting Cleanup\nAccount Reconciliation\nHistorical Transaction Review\nFinancial Records Organization",
-        detailsAr: "استدراك مسك الدفاتر\nتنظيف الحسابات\nتسوية الحسابات\nمراجعة المعاملات التاريخية\nتنظيم السجلات المالية",
+        detailsAr: "تحديث الدفاتر المتأخرة\nتصحيح الحسابات\nتسوية الحسابات\nمراجعة المعاملات التاريخية\nتنظيم السجلات المالية",
         displayOrder: 1
     },
     {
         id: 1002,
+        slug: "tax-advisory",
         titleEn: "Tax Compliance & Advisory",
         titleAr: "الامتثال والاستشارات الضريبية",
         descriptionEn: "Income tax, sales tax (VAT), tax planning, clearance certificates, and advisory support.",
-        descriptionAr: "ضريبة الدخل، وضريبة المبيعات (القيمة المضافة)، والتخطيط الضريبي، وشهادات المخالصة، والدعم الاستشاري.",
+        descriptionAr: "ضريبة الدخل، وضريبة المبيعات (القيمة المضافة)، والتخطيط الضريبي، وبراءة الذمة الضريبية، والدعم الاستشاري.",
         detailsEn: "Income Tax\nSales Tax (VAT)\nTax Compliance\nTax Planning\nTax Clearance Certificates\nTax Advisory Services",
-        detailsAr: "ضريبة الدخل\nضريبة المبيعات (القيمة المضافة)\nالامتثال الضريبي\nالتخطيط الضريبي\nشهادات المخالصة الضريبية\nخدمات الاستشارات الضريبية",
+        detailsAr: "ضريبة الدخل\nضريبة المبيعات (القيمة المضافة)\nالامتثال الضريبي\nالتخطيط الضريبي\nبراءة الذمة الضريبية\nخدمات الاستشارات الضريبية",
         displayOrder: 2
     },
     {
         id: 1003,
+        slug: "virtual-cfo",
         titleEn: "Virtual CFO Services",
         titleAr: "خدمات المدير المالي الافتراضي",
         descriptionEn: "Budgeting, financial planning, cash flow management, executive reporting, and KPI dashboards.",
@@ -47,9 +51,10 @@ const OFFICIAL_SERVICES = Object.freeze([
     },
     {
         id: 1004,
+        slug: "payroll-management",
         titleEn: "Payroll Management",
         titleAr: "إدارة الرواتب",
-        descriptionEn: "Payroll processing, social security calculations, reporting, and labour law compliance.",
+        descriptionEn: "Payroll processing, social security calculations, reporting, and labor law compliance.",
         descriptionAr: "معالجة الرواتب، وحسابات الضمان الاجتماعي، وإعداد التقارير، والامتثال لقانون العمل.",
         detailsEn: "Payroll Processing\nSocial Security Calculations\nPayroll Reports\nEmployee Reporting\nCompliance with Labor & Social Security Regulations",
         detailsAr: "معالجة الرواتب\nحسابات الضمان الاجتماعي\nتقارير الرواتب\nتقارير الموظفين\nالامتثال لأنظمة العمل والضمان الاجتماعي",
@@ -57,6 +62,7 @@ const OFFICIAL_SERVICES = Object.freeze([
     },
     {
         id: 1005,
+        slug: "financial-systems",
         titleEn: "Financial Systems Design & Development",
         titleAr: "تصميم وتطوير الأنظمة المالية",
         descriptionEn: "System design, chart of accounts, process automation, policies, and system implementation.",
@@ -67,6 +73,7 @@ const OFFICIAL_SERVICES = Object.freeze([
     },
     {
         id: 1006,
+        slug: "business-advisory",
         titleEn: "Business Advisory",
         titleAr: "استشارات الأعمال",
         descriptionEn: "Restructuring, cost analysis, pricing strategy, internal controls, SOPs, and efficiency gains.",
@@ -77,6 +84,7 @@ const OFFICIAL_SERVICES = Object.freeze([
     },
     {
         id: 1007,
+        slug: "financial-dashboards-reporting",
         titleEn: "Financial Dashboards & Reporting",
         titleAr: "لوحات المعلومات والتقارير المالية",
         descriptionEn: "Financial dashboards, KPIs, management reporting, performance analysis, and decision support.",
@@ -87,6 +95,7 @@ const OFFICIAL_SERVICES = Object.freeze([
     },
     {
         id: 1008,
+        slug: "ai-finance-solutions",
         titleEn: "AI-Powered Finance Solutions",
         titleAr: "حلول مالية مدعومة بالذكاء الاصطناعي",
         descriptionEn: "Process automation, AI-driven reporting, digital transformation, and cloud-based solutions.",
@@ -136,7 +145,7 @@ const OFFICIAL_ABOUT = {
         },
         {
             en: "Accounting outsourcing and back-office support capabilities.",
-            ar: "قدرات في الاستعانة بمصادر خارجية للمحاسبة ودعم الأعمال الخلفية."
+            ar: "قدرات في الاستعانة بمصادر خارجية للمحاسبة ودعم العمليات الإدارية."
         },
         {
             en: "Cloud-based and technology-driven financial solutions.",
@@ -149,10 +158,6 @@ const OFFICIAL_ABOUT = {
         {
             en: "Strong commitment to financial and tax compliance.",
             ar: "التزام قوي بالامتثال المالي والضريبي."
-        },
-        {
-            en: "A strategic partnership approach focused on long-term business value.",
-            ar: "نهج شراكة استراتيجية يركز على قيمة الأعمال طويلة الأجل."
         }
     ]
 };
@@ -164,7 +169,6 @@ const LEGACY_ABOUT_TEXT_EN =
 const OFFICIAL_STATISTICS = [
     { id: 1001, titleEn: "Years of Experience", titleAr: "عاماً من الخبرة", value: "20+" },
     { id: 1002, titleEn: "Service Lines", titleAr: "مسارات خدمية", value: "9" },
-    { id: 1003, titleEn: "Integrated Practice", titleAr: "ممارسة متكاملة", value: "1" },
     { id: 1004, titleEn: "Stage Engagement Methodology", titleAr: "مراحل لمنهجية العمل", value: "6" }
 ];
 
@@ -178,6 +182,8 @@ const OFFICIAL_SETTINGS = {
     facebook: "https://web.facebook.com/Khalil.A.Business.Solutions.Enterprise"
 };
 
+// The slug is only written when a service is first created, so a slug an
+// administrator customized later is never overwritten by a re-seed.
 const toServiceData = (service, includeId = false) => {
     const data = {
         titleEn: service.titleEn,
@@ -189,7 +195,7 @@ const toServiceData = (service, includeId = false) => {
         displayOrder: service.displayOrder,
         status: true
     };
-    return includeId ? { id: service.id, ...data } : data;
+    return includeId ? { id: service.id, slug: service.slug, ...data } : data;
 };
 
 async function seedOfficialServices() {

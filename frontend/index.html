@@ -5,20 +5,24 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="KBS is a specialized accounting and business advisory firm providing financial management, online accounting, tax advisory, and business consulting services."
-    />
+    <meta name="theme-color" content="#0b1626" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+    <!--ssr-head-start-->
     <title>KBS Accounting &amp; Business Advisory</title>
+    <meta
+      name="description"
+      content="KBS is a specialized accounting and business advisory firm providing financial management, online accounting, tax advisory, and business consulting services."
+    />
+    <!--ssr-head-end-->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--ssr-html--></div>
+    <!--ssr-payload-->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

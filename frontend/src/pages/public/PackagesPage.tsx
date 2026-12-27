@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import { Check, Globe2, Users, ArrowLeftRight, ArrowRight } from "lucide-react";
 import { packagesApi } from "@/api/packages.api";
 import type { PricingPackageFeature } from "@/types/models";
@@ -11,12 +10,13 @@ import { Button } from "@/components/ui/Button";
 import { LoadingState, ErrorState, EmptyState } from "@/components/ui/States";
 import { FadeIn } from "@/components/animation/FadeIn";
 import { useSeo } from "@/hooks/useSeo";
-import { pick } from "@/utils/localized";
+import { intlLocale, pick } from "@/utils/localized";
+import { LocalizedLink as Link } from "@/components/routing/LocalizedLink";
 import { placeholders } from "@/utils/placeholders";
 
 export const PackagesPage = () => {
   const { t, i18n } = useTranslation();
-  useSeo(t("packages.title"), t("packages.subtitle"));
+  useSeo(t("seo.packages.title"), t("seo.packages.description"));
   const locationQuery = useQuery({ queryKey: ["pricing-location"], queryFn: packagesApi.location });
 
   const pricingQuery = useQuery({
@@ -26,7 +26,7 @@ export const PackagesPage = () => {
   });
 
   const language = i18n.language;
-  const formatMoney = (amount: string, currency: string) => new Intl.NumberFormat(language, {
+  const formatMoney = (amount: string, currency: string) => new Intl.NumberFormat(intlLocale(language), {
     style: "currency", currency, currencyDisplay: "code", minimumFractionDigits: 0, maximumFractionDigits: 2,
   }).format(Number(amount));
 
@@ -41,7 +41,7 @@ export const PackagesPage = () => {
       />
       <Section fullBleed className="bg-surface">
         <div className="mx-auto max-w-7xl">
-          {locationQuery.isLoading || pricingQuery.isLoading ? <LoadingState /> : null}
+          {(locationQuery.isPending && !locationQuery.isError) || pricingQuery.isLoading ? <LoadingState /> : null}
           {locationQuery.isError && <ErrorState onRetry={() => locationQuery.refetch()} />}
           {pricingQuery.isError && <ErrorState onRetry={() => pricingQuery.refetch()} />}
 

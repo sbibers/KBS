@@ -6,14 +6,15 @@ import { z } from "zod";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Globe2,
   Mail,
+  MapPin,
   MessageSquareText,
   Phone,
   Send,
   Sparkles,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { messagesApi, SERVICE_REQUEST_SUBJECT_PREFIX } from "@/api/messages.api";
 import { servicesApi } from "@/api/services.api";
 import { settingsApi } from "@/api/settings.api";
@@ -30,15 +31,18 @@ import { useSeo } from "@/hooks/useSeo";
 import { placeholders } from "@/utils/placeholders";
 import { officialContact, officialServices } from "@/content/officialContent";
 import { trackEvent } from "@/analytics/umami";
+import { FormAlert, PrivacyConsent, RequiredLegend, privacyConsentSchema } from "@/components/forms/FormParts";
+import { findServiceBySegment } from "@/utils/serviceSlug";
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
-    name: z.string().min(1, t("common.requiredField")),
+    name: z.string().trim().min(1, t("common.requiredField")),
     email: z.string().min(1, t("common.requiredField")).email(t("common.invalidEmail")),
     phone: z.string().optional(),
     subject: z.string().optional(),
     serviceId: z.string().optional(),
-    message: z.string().min(1, t("common.requiredField")),
+    message: z.string().trim().min(1, t("common.requiredField")),
+    privacyConsent: privacyConsentSchema(t),
   }).superRefine((values, context) => {
     if (!values.serviceId && !values.subject?.trim()) {
       context.addIssue({
@@ -53,7 +57,9 @@ type FormValues = z.infer<ReturnType<typeof buildSchema>>;
 
 export const ContactPage = () => {
   const { t, i18n } = useTranslation();
-  useSeo(t("contact.title"), t("contact.subtitle"));
+  useSeo(t("seo.contact.title"), t("seo.contact.description"));
+  const [searchParams] = useSearchParams();
+  const { hash } = useLocation();
   const { show } = useToast();
   const [submitted, setSubmitted] = useState(false);
   const [submittedType, setSubmittedType] = useState<"message" | "request">("message");
@@ -61,6 +67,8 @@ export const ContactPage = () => {
   const { data: settings } = useQuery({ queryKey: ["settings"], queryFn: settingsApi.get });
   const { data: servicesData } = useQuery({ queryKey: ["services"], queryFn: servicesApi.list });
   const services = servicesData && servicesData.length > 0 ? servicesData : officialServices;
+  // "Request this service" links arrive as /contact?service=<slug>#contact-form.
+  const requestedServiceId = findServiceBySegment(services, searchParams.get("service") ?? undefined).service?.id;
 
   const schema = buildSchema(t);
   const {
@@ -68,13 +76,39 @@ export const ContactPage = () => {
     control,
     handleSubmit,
     watch,
-    formState: { errors },
+    setValue,
+    getValues,
+    formState: { errors, submitCount },
     reset,
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", phone: "", subject: "", serviceId: "", message: "" },
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      subject: "",
+      serviceId: requestedServiceId ? String(requestedServiceId) : "",
+      message: "",
+      privacyConsent: false,
+    },
   });
   const selectedServiceId = watch("serviceId");
+  const hasErrors = Object.keys(errors).length > 0;
+
+  // Apply a requested service that resolved after the first render (e.g. once
+  // the live service list loads), without overriding the visitor's choice.
+  useEffect(() => {
+    if (requestedServiceId && !getValues("serviceId")) setValue("serviceId", String(requestedServiceId));
+  }, [requestedServiceId, getValues, setValue]);
+
+  useEffect(() => {
+    if (hash === "#contact-form") {
+      const frame = window.requestAnimationFrame(() =>
+        document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth", block: "start" })
+      );
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [hash]);
 
   const mutation = useMutation({
     mutationFn: (values: FormValues) => {
@@ -108,10 +142,13 @@ export const ContactPage = () => {
       });
       reset();
     },
-    onError: (error: { message: string }) => show(error.message, "error"),
+    onError: (error: { message: string }) => show(error.message || t("forms.submitFailed"), "error"),
   });
 
   const email = settings?.email || officialContact.email;
+  const address = i18n.language.startsWith("ar")
+    ? settings?.addressAr || officialContact.address.ar
+    : settings?.addressEn || officialContact.address.en;
   const phones = [settings?.phone || officialContact.phone];
   const socials: Array<{ label: string; href: string; network: SocialNetwork }> = [
     {
@@ -161,9 +198,9 @@ export const ContactPage = () => {
                 <p className="mt-4 max-w-sm text-sm leading-7 text-white/60">{t("contact.workingHours")}</p>
 
                 <div className="mt-8 space-y-3">
-                  <a href={`https://${officialContact.website}`} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 text-white transition-all hover:-translate-y-0.5 hover:border-green-400/35 hover:bg-white/10 motion-reduce:transform-none">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-400/15 text-green-400"><Globe2 size={19} /></span>
-                    <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase tracking-wider text-white/40">{t("contact.website")}</span><span className="mt-0.5 block truncate text-sm font-semibold">{officialContact.website}</span></span>
+                  <a href={officialContact.address.mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t("contact.officeAddress")}: ${address} — ${t("contact.opensNewTab")}`} className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 text-white transition-all hover:-translate-y-0.5 hover:border-green-400/35 hover:bg-white/10 motion-reduce:transform-none">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-400/15 text-green-400"><MapPin size={19} aria-hidden="true" /></span>
+                    <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase tracking-wider text-white/40">{t("contact.officeAddress")}</span><span className="mt-0.5 block text-sm font-semibold leading-6">{address}</span></span>
                     <ArrowUpRight size={16} className="text-white/30 transition-colors group-hover:text-green-400 rtl:-scale-x-100" />
                   </a>
                   <a href={`mailto:${email}`} className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 text-white transition-all hover:-translate-y-0.5 hover:border-green-400/35 hover:bg-white/10 motion-reduce:transform-none">
@@ -174,7 +211,7 @@ export const ContactPage = () => {
                   {phones.map((phone) => (
                     <a key={phone} href={`tel:${phone.replace(/\s/g, "")}`} className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 text-white transition-all hover:-translate-y-0.5 hover:border-green-400/35 hover:bg-white/10 motion-reduce:transform-none">
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-400/15 text-green-400"><Phone size={19} /></span>
-                      <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase tracking-wider text-white/40">{t("contact.phone")}</span><span dir="ltr" className="mt-0.5 block w-fit text-sm font-semibold">{phone}</span></span>
+                      <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase tracking-wider text-white/40">{t("contact.kbsPhone")}</span><span dir="ltr" className="mt-0.5 block w-fit text-sm font-semibold">{phone}</span></span>
                       <ArrowUpRight size={16} className="text-white/30 transition-colors group-hover:text-green-400 rtl:-scale-x-100" />
                     </a>
                   ))}
@@ -193,11 +230,11 @@ export const ContactPage = () => {
               </div>
             </aside>
 
-            <div className="rounded-b-[2rem] p-6 sm:p-9 lg:col-span-3 lg:rounded-e-[2rem] lg:rounded-s-none lg:p-11">
+            <div id="contact-form" className="scroll-mt-28 rounded-b-[2rem] p-6 sm:p-9 lg:col-span-3 lg:rounded-e-[2rem] lg:rounded-s-none lg:p-11">
               {submitted ? (
-                <div className="flex min-h-[36rem] flex-col items-center justify-center gap-4 rounded-3xl border border-green-100 bg-green-50/80 px-6 py-16 text-center">
+                <div role="status" className="flex min-h-[36rem] flex-col items-center justify-center gap-4 rounded-3xl border border-green-100 bg-green-50/80 px-6 py-16 text-center">
                   <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white text-green-600 shadow-premium-sm"><CheckCircle2 size={42} /></span>
-                  <h2 className="text-2xl font-extrabold text-on-surface">{t("contact.formTitle")}</h2>
+                  <h2 className="text-2xl font-extrabold text-on-surface">{submittedType === "request" ? t("home.request.successTitle") : t("contact.formTitle")}</h2>
                   <p className="max-w-sm text-on-surface-variant">{submittedType === "request" ? t("home.request.success") : t("contact.success")}</p>
                   <Button variant="outline" size="sm" onClick={() => setSubmitted(false)}>{t("common.back")}</Button>
                 </div>
@@ -212,20 +249,24 @@ export const ContactPage = () => {
                       </div>
                     </div>
                     <p className="mt-4 max-w-2xl leading-7 text-on-surface-variant">{t("home.request.subtitle")}</p>
+                    <RequiredLegend className="mt-4" />
                   </div>
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <Input label={t("contact.name")} error={errors.name?.message} className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("name")} />
-                    <Input label={t("contact.email")} type="email" error={errors.email?.message} className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("email")} />
-                    <Input label={t("contact.phone")} dir="ltr" className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("phone")} />
+                    <Input id="contact-name" required autoComplete="name" label={t("contact.name")} error={errors.name?.message} className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("name")} />
+                    <Input id="contact-email" required autoComplete="email" label={t("contact.email")} type="email" error={errors.email?.message} className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("email")} />
+                    <Input id="contact-phone" type="tel" autoComplete="tel" label={t("contact.phone")} dir="ltr" className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("phone")} />
                     <Controller name="serviceId" control={control} render={({ field }) => (
                       <ServicePicker services={services} value={field.value ?? ""} onChange={field.onChange} label={t("contact.service")} placeholder={t("contact.noService")} emptyOption={t("contact.noService")} error={errors.serviceId?.message} language={i18n.language} />
                     )} />
                   </div>
-                  {!selectedServiceId && <Input label={t("contact.subject")} error={errors.subject?.message} className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("subject")} />}
-                  <Textarea label={t("contact.message")} error={errors.message?.message} className="min-h-36 border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("message")} />
+                  {!selectedServiceId && <Input id="contact-subject" required label={t("contact.subject")} error={errors.subject?.message} className="border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("subject")} />}
+                  <Textarea id="contact-message" required label={t("contact.message")} error={errors.message?.message} className="min-h-36 border-space-800/10 bg-surface/70 hover:border-space-800/20 focus:bg-white" {...register("message")} />
+                  <PrivacyConsent id="contact-privacy" error={errors.privacyConsent?.message} {...register("privacyConsent")} />
+                  {submitCount > 0 && hasErrors && <FormAlert tone="error">{t("forms.fixErrors")}</FormAlert>}
+                  {mutation.isError && <FormAlert tone="error">{mutation.error.message || t("forms.submitFailed")}</FormAlert>}
                   <div className="flex sm:justify-end">
-                    <Button type="submit" size="lg" loading={mutation.isPending} className="w-full shadow-premium-sm sm:w-auto">
+                    <Button data-floating-avoid type="submit" size="lg" loading={mutation.isPending} className="w-full shadow-premium-sm sm:w-auto">
                       {selectedServiceId ? t("home.request.submit") : mutation.isPending ? t("common.submitting") : t("common.submit")}
                       <Send size={17} className="rtl:-scale-x-100" />
                     </Button>
@@ -233,6 +274,37 @@ export const ContactPage = () => {
                 </form>
               )}
             </div>
+          </div>
+        </FadeIn>
+      </Section>
+
+      <Section fullBleed id="office-location" className="bg-surface-container-low">
+        <FadeIn>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-green-700">{t("contact.officeAddress")}</p>
+              <h2 className="mt-2 text-2xl font-extrabold text-on-surface sm:text-3xl">{address}</h2>
+            </div>
+            <a
+              href={officialContact.address.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-space-800/15 bg-white px-5 py-2.5 text-sm font-semibold text-space-800 transition-colors hover:border-green-500/40 hover:text-green-700"
+            >
+              <MapPin size={16} aria-hidden="true" />
+              {t("contact.openInMaps")}
+              <span className="sr-only"> — {t("contact.opensNewTab")}</span>
+            </a>
+          </div>
+          <div className="overflow-hidden rounded-[2rem] border border-space-800/10 bg-white shadow-card">
+            <iframe
+              title={t("contact.mapTitle")}
+              src={officialContact.address.embedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              className="block h-[22rem] w-full border-0 sm:h-[28rem]"
+            />
           </div>
         </FadeIn>
       </Section>

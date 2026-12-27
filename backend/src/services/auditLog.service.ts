@@ -27,7 +27,8 @@ export type AuditEntity =
     | "PRICING_MARKET"
     | "PRICING_GROUP"
     | "PRICING_PACKAGE"
-    | "PRICING_CONTENT";
+    | "PRICING_CONTENT"
+    | "TRAINING_APPLICATION";
 
 
 export const createAuditLog = async (

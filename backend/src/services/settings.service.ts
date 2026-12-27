@@ -73,7 +73,8 @@ export const upsertSettings = async (
             addressAr: data.addressAr,
             linkedin: data.linkedin,
             facebook: data.facebook,
-            instagram: data.instagram
+            instagram: data.instagram,
+            trainingApplicationsOpen: data.trainingApplicationsOpen
         }
     });
 

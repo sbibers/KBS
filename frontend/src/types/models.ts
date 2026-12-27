@@ -8,7 +8,7 @@ export interface ImageRecord {
   createdAt: string;
 }
 
-export type PageHeroKey = "HOME" | "ABOUT" | "SERVICES" | "PROJECTS" | "REPORTING" | "CAREERS" | "CONTACT" | "ASSESSMENT" | "PACKAGES";
+export type PageHeroKey = "HOME" | "ABOUT" | "SERVICES" | "TRAINING" | "CAREERS" | "CONTACT" | "ASSESSMENT" | "PACKAGES";
 
 export interface PageHero {
   id: number;
@@ -20,6 +20,8 @@ export interface PageHero {
 
 export interface Service {
   id: number;
+  /** Public URL segment: /services/<slug>. */
+  slug?: string | null;
   titleEn: string;
   titleAr: string;
   descriptionEn: string;
@@ -127,6 +129,7 @@ export interface Settings {
   linkedin: string | null;
   facebook: string | null;
   instagram: string | null;
+  trainingApplicationsOpen?: boolean;
   updatedAt: string;
 }
 
@@ -379,4 +382,19 @@ export interface PricingLocation {
   detectedCountryCode: string | null;
   source: "development_override" | "cloudflare" | "unsupported";
   detectedCountrySupported: boolean;
+}
+
+export interface TrainingApplication {
+  id: number;
+  fullName: string;
+  phone: string;
+  email: string;
+  universityMajor: string;
+  studyYear: string;
+  motivation: string | null;
+  cvFilename: string;
+  cvOriginalName: string;
+  cvSize: number;
+  status: ApplicationStatus;
+  createdAt: string;
 }

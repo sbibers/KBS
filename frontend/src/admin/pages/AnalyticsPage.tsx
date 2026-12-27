@@ -30,6 +30,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { EmptyState, ErrorState } from "@/components/ui/States";
 import { useSeo } from "@/hooks/useSeo";
+import { intlLocale } from "@/utils/localized";
 
 const REFRESH_INTERVAL = 60_000;
 const REALTIME_REFRESH_INTERVAL = 10_000;
@@ -153,7 +154,7 @@ const HorizontalBars = ({
             <span className="min-w-0 truncate font-semibold text-space-800" title={item.label}>
               {item.label}
             </span>
-            <span className="shrink-0 font-bold text-space-900">{item.value.toLocaleString(i18n.language)}</span>
+            <span className="shrink-0 font-bold text-space-900">{item.value.toLocaleString(intlLocale(i18n.language))}</span>
           </div>
           {item.detail && <p className="mb-1.5 truncate text-[11px] text-space-800/40">{item.detail}</p>}
           <div className="h-2 overflow-hidden rounded-full bg-space-800/6">
@@ -185,7 +186,7 @@ const TrafficChart = ({ data, emptyLabel }: { data: TrafficPoint[]; emptyLabel: 
   if (data.length === 0) return <EmptyState label={emptyLabel} icon={<BarChart3 size={24} />} />;
 
   const formatDate = (date: string) =>
-    new Intl.DateTimeFormat(i18n.language, { month: "short", day: "numeric" }).format(new Date(`${date}T00:00:00`));
+    new Intl.DateTimeFormat(intlLocale(i18n.language), { month: "short", day: "numeric" }).format(new Date(`${date}T00:00:00`));
 
   return (
     <div>
@@ -230,8 +231,8 @@ const formatDuration = (seconds: number, locale: string) => {
   const rounded = Math.round(seconds);
   const minutes = Math.floor(rounded / 60);
   const remainder = rounded % 60;
-  const minute = new Intl.NumberFormat(locale, { style: "unit", unit: "minute", unitDisplay: "narrow" });
-  const second = new Intl.NumberFormat(locale, { style: "unit", unit: "second", unitDisplay: "narrow" });
+  const minute = new Intl.NumberFormat(intlLocale(locale), { style: "unit", unit: "minute", unitDisplay: "narrow" });
+  const second = new Intl.NumberFormat(intlLocale(locale), { style: "unit", unit: "second", unitDisplay: "narrow" });
   return `${minute.format(minutes)} ${second.format(remainder)}`;
 };
 
@@ -266,7 +267,7 @@ export const AnalyticsPage = () => {
   };
 
   const rangeLabel = useMemo(() => {
-    const formatter = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" });
+    const formatter = new Intl.DateTimeFormat(intlLocale(i18n.language), { dateStyle: "medium" });
     return `${formatter.format(new Date(`${dateRange.startDate}T00:00:00`))} – ${formatter.format(new Date(`${dateRange.endDate}T00:00:00`))}`;
   }, [dateRange.endDate, dateRange.startDate, i18n.language]);
 
@@ -281,8 +282,8 @@ export const AnalyticsPage = () => {
   const realtime = useQuery({ queryKey: ["analytics", "realtime"], queryFn: analyticsApi.realtime, ...realtimeQueryOptions });
   const queries = [overview, pages, sources, countries, devices, browsers, events, realtime];
   const isFetching = queries.some((query) => query.isFetching);
-  const number = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 });
-  const percent = new Intl.NumberFormat(i18n.language, { style: "percent", maximumFractionDigits: 1 });
+  const number = new Intl.NumberFormat(intlLocale(i18n.language), { maximumFractionDigits: 0 });
+  const percent = new Intl.NumberFormat(intlLocale(i18n.language), { style: "percent", maximumFractionDigits: 1 });
 
   const retryAll = () => {
     queries.forEach((query) => void query.refetch());
