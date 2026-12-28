@@ -192,7 +192,7 @@ export const officialIndustries = [
  * "Last updated" date of the Privacy Policy (YYYY-MM-DD).
  * Set this to the website launch date when the site goes live.
  */
-export const PRIVACY_POLICY_LAST_UPDATED = "2026-12-27";
+export const PRIVACY_POLICY_LAST_UPDATED = "2026-12-28";
 
 export const officialContact = {
   email: "info@kbsjo.com",
