@@ -47,11 +47,11 @@ export const Navbar = () => {
     <div className="fixed inset-x-0 top-0 z-50">
       <header
         className={cn(
-          "w-full border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+          "w-full transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
           backgroundVisible
-            ? "border-white/10 bg-space-900/95 shadow-premium-sm backdrop-blur-lg"
+            ? "bg-space-900/95 shadow-premium-sm backdrop-blur-lg"
             : // A dark top fade keeps the white menu readable on light photos and light pages.
-              "border-transparent bg-linear-to-b from-space-950/80 via-space-950/45 to-transparent shadow-none hover:border-white/10 hover:bg-space-900/95 hover:shadow-premium-sm hover:backdrop-blur-lg"
+              "bg-linear-to-b from-space-950/80 via-space-950/45 to-transparent shadow-none hover:bg-space-900/95 hover:shadow-premium-sm hover:backdrop-blur-lg"
         )}
       >
         <nav
