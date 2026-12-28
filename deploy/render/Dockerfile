@@ -17,8 +17,8 @@ WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend ./
-# No website ID: analytics is switched off on this host.
-ENV VITE_API_URL=/api VITE_ASSET_URL= VITE_UMAMI_URL= VITE_UMAMI_WEBSITE_ID=
+# Visits are recorded by the KBS API itself (ANALYTICS_STORAGE=database).
+ENV VITE_API_URL=/api VITE_ASSET_URL= VITE_UMAMI_URL=/api/visits VITE_UMAMI_WEBSITE_ID=kbs
 RUN npm run build
 
 FROM node:22-bookworm-slim

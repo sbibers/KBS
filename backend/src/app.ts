@@ -20,6 +20,7 @@ import messageRoutes from "./routes/message/message.routes";
 import statisticsRoutes from "./routes/statistics/statistics.routes";
 import auditLogRoutes from "./routes/auditLog/auditLog.routes";
 import analyticsRoutes from "./routes/analytics/analytics.routes";
+import collectRoutes from "./routes/analytics/collect.routes";
 import aboutRoutes from "./routes/about/about.routes";
 import pageHeroRoutes from "./routes/pageHero/pageHero.routes";
 import assessmentRoutes from "./routes/assessment/assessment.routes";
@@ -190,6 +191,12 @@ app.use(
 app.use(
     "/api/admin/analytics",
     analyticsRoutes
+);
+
+// Anonymous visitor events (used when ANALYTICS_STORAGE=database)
+app.use(
+    "/api/visits",
+    collectRoutes
 );
 
 // Configurable Price & Business Assessment (public flow + protected admin CRUD)

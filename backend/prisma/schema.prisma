@@ -661,3 +661,25 @@ model StoredFile {
 
   @@id([key, part])
 }
+
+// ======================
+// VISITOR ANALYTICS (ANALYTICS_STORAGE=database)
+// ======================
+
+model AnalyticsEvent {
+  id        BigInt   @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  // Keyed hash that changes every month; the visitor cannot be identified.
+  visitorId String   @db.Char(32)
+  visitId   String   @db.Uuid
+  // Null for a page view, otherwise the event name.
+  name      String?  @db.VarChar(50)
+  path      String   @db.VarChar(300)
+  referrer  String?  @db.VarChar(255)
+  country   String?  @db.Char(2)
+  device    String   @db.VarChar(10)
+  browser   String   @db.VarChar(20)
+
+  @@index([createdAt])
+  @@index([visitorId, createdAt])
+}

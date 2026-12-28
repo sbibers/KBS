@@ -125,7 +125,7 @@ const isValidBaseUrl = (value: string | undefined) => {
 const startOfUtcDay = (value: string) => new Date(`${value}T00:00:00.000Z`).getTime();
 const endOfUtcDay = (value: string) => new Date(`${value}T23:59:59.999Z`).getTime();
 
-const timestampsFor = (range: AnalyticsDateRange) => {
+export const timestampsFor = (range: AnalyticsDateRange) => {
     const now = new Date();
     const today = now.toISOString().slice(0, 10);
     const startAt = range.startDate === "29daysAgo"

@@ -8,6 +8,7 @@ PUBLIC_URL="${SITE_URL:-${RENDER_EXTERNAL_URL:-}}"
 : "${DATABASE_URL:?Set DATABASE_URL}"
 : "${JWT_SECRET:?Set JWT_SECRET}"
 PUBLIC_PORT="${PORT:-10000}"
+export ANALYTICS_STORAGE="${ANALYTICS_STORAGE:-database}"
 
 cd /srv/backend
 node prisma/wait-for-database.js
