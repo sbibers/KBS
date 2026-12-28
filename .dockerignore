@@ -1,0 +1,14 @@
+# Only for images built from the repository root (deploy/render/Dockerfile).
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+**/node_modules
+**/dist
+**/coverage
+backend/uploads
+backend/tests
+nginx
+*.key
+*.crt

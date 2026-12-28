@@ -648,3 +648,16 @@ model SeedImport {
   key         String   @id @db.VarChar(100)
   completedAt DateTime @default(now())
 }
+
+// ======================
+// UPLOAD COPIES (UPLOAD_STORAGE=database)
+// ======================
+
+model StoredFile {
+  key       String   @db.VarChar(300)
+  part      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@id([key, part])
+}

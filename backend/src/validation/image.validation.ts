@@ -15,4 +15,6 @@ export const ALLOWED_IMAGE_EXTENSIONS = [
     ".webm"
 ];
 
-export const MAX_IMAGE_SIZE_BYTES = 50 * 1024 * 1024;
+// Hosts with little memory can lower the limit with MAX_IMAGE_SIZE_MB.
+export const MAX_IMAGE_SIZE_MB = Number(process.env.MAX_IMAGE_SIZE_MB) || 50;
+export const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;

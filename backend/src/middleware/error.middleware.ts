@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import multer from "multer";
 import { Prisma } from "@prisma/client";
 import { AppError } from "../utils/AppError";
+import { MAX_IMAGE_SIZE_MB } from "../validation/image.validation";
 
 export const notFoundHandler = (req: Request, res: Response) => {
     res.status(404).json({
@@ -23,7 +24,7 @@ export const errorHandler = (
 
     if (err instanceof multer.MulterError) {
         const message = err.code === "LIMIT_FILE_SIZE"
-            ? "File too large. Maximum size is 50MB."
+            ? `File too large. Maximum size is ${MAX_IMAGE_SIZE_MB}MB.`
             : err.message;
 
         return res.status(400).json({

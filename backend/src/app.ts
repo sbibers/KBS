@@ -26,6 +26,8 @@ import assessmentRoutes from "./routes/assessment/assessment.routes";
 import pricingRoutes from "./routes/pricing/pricing.routes";
 import trainingRoutes from "./routes/training/training.routes";
 import { notFoundHandler, errorHandler } from "./middleware/error.middleware";
+import { UPLOAD_DIR } from "./middleware/upload.middleware";
+import { restoreStoredFile } from "./services/storedFile.service";
 
 
 const app = express();
@@ -56,6 +58,14 @@ app.use(cors({
 app.use(express.json());
 // Only the media library is public. Private files (training CVs) live under
 // uploads/private and are served exclusively by authenticated admin routes.
+app.use("/uploads/images", async (req, res, next) => {
+    // Refill the local cache on hosts that keep uploads in the database.
+    const filename = req.path.slice(1);
+    if (/^[\w-]+\.\w+$/.test(filename)) {
+        await restoreStoredFile("images", path.join(UPLOAD_DIR, filename));
+    }
+    next();
+});
 app.use("/uploads/images", express.static(path.join(process.cwd(), "uploads", "images"), {
     dotfiles: "deny"
 }));

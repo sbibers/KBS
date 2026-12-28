@@ -4,6 +4,7 @@ import { ApplicationStatus } from "@prisma/client";
 import { prisma } from "../config/database";
 import { AppError } from "../utils/AppError";
 import { createAuditLog } from "./auditLog.service";
+import { deleteStoredFile, restoreStoredFile, saveStoredFile } from "./storedFile.service";
 import { CV_UPLOAD_DIR } from "../middleware/cvUpload.middleware";
 import type { CreateTrainingApplicationInput } from "../validation/training.validation";
 
@@ -20,6 +21,7 @@ export const createTrainingApplication = async (
     data: CreateTrainingApplicationInput,
     file: Express.Multer.File
 ) => {
+    await saveStoredFile("training-cvs", file.path);
     return await prisma.trainingApplication.create({
         data: {
             fullName: data.fullName,
@@ -33,6 +35,10 @@ export const createTrainingApplication = async (
             cvSize: file.size
         },
         select: { id: true, cvOriginalName: true }
+    }).catch(async (error: unknown) => {
+        // Never keep a CV without its application.
+        await deleteStoredFile("training-cvs", file.path);
+        throw error;
     });
 };
 
@@ -56,6 +62,7 @@ const findOrThrow = async (id: number) => {
 export const getTrainingCvFile = async (id: number) => {
     const application = await findOrThrow(id);
     const filePath = path.join(CV_UPLOAD_DIR, path.basename(application.cvFilename));
+    await restoreStoredFile("training-cvs", filePath);
     if (!fs.existsSync(filePath)) {
         throw new AppError("CV file not found", 404);
     }
@@ -79,6 +86,7 @@ export const updateTrainingApplicationStatus = async (
 export const deleteTrainingApplication = async (id: number, adminId: number) => {
     const application = await findOrThrow(id);
     await prisma.trainingApplication.delete({ where: { id } });
+    await deleteStoredFile("training-cvs", application.cvFilename);
     await fs.promises
         .unlink(path.join(CV_UPLOAD_DIR, path.basename(application.cvFilename)))
         .catch(() => undefined);

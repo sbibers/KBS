@@ -5,6 +5,7 @@ import { prisma } from "../config/database";
 import { AppError } from "../utils/AppError";
 import { UPLOAD_DIR } from "../middleware/upload.middleware";
 import { createAuditLog } from "./auditLog.service";
+import { deleteStoredFile, saveStoredFile } from "./storedFile.service";
 
 
 export const createImage = async (
@@ -20,8 +21,13 @@ export const createImage = async (
         uploadedById
     };
 
+    await saveStoredFile("images", file.path);
+
     const image = await prisma.image.create({
         data
+    }).catch(async (error: unknown) => {
+        await deleteStoredFile("images", file.path);
+        throw error;
     });
 
     await createAuditLog(uploadedById, "CREATE", "IMAGE", image.id);
@@ -120,6 +126,7 @@ export const deleteImage = async (
     await createAuditLog(adminId, "DELETE", "IMAGE", id);
 
     const filePath = path.join(UPLOAD_DIR, image.filename);
+    await deleteStoredFile("images", filePath);
 
     try {
         await fs.promises.unlink(filePath);
